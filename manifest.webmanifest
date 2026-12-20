@@ -1,7 +1,7 @@
 {
   "name": "Zen Idle – Gravity Garden",
   "short_name": "Zen Idle",
-  "description": "Ein ruhiges Gravity-Idle-Spiel mit fallenden Kugeln und Upgrades.",
+  "description": "Ein ruhiges Gravity-Idle-Spiel mit fallenden Kugeln, Upgrades und Offline-Fortschritt.",
   "lang": "de-DE",
   "start_url": "./",
   "scope": "./",

@@ -1,4 +1,4 @@
-# Zen Idle – Gravity Garden (Version 1.0)
+# Zen Idle – Gravity Garden (Version 1.2)
 
 Ein eigenständiges, browserbasiertes Gravity-Idle-Spiel. Die Spielmechanik nutzt fallende Kugeln, Kollisionen mit Hindernissen, Auszahlungskammern, Upgrades und Offline-Fortschritt.
 
@@ -19,11 +19,11 @@ Ein eigenständiges, browserbasiertes Gravity-Idle-Spiel. Die Spielmechanik nutz
 ## Funktionen
 
 - Physikbasierte Kugeln mit Schwerkraft, Kollisionen, Trails und Auszahlungszonen.
-- Sieben Upgrade-Linien mit Einzel-, Zehner- und MAX-Kauf.
+- Acht Upgrade-Linien mit Einzel-, Zehner- und MAX-Kauf.
 - Vier freischaltbare Gravitationskammern mit eigenen Peg-Mustern und Auszahlungen.
-- Glückskugeln, Doppelimpuls und Gravitationsfeld.
+- Glückskugeln, Doppelimpuls, Gravitationsfeld und den seltenen Echo-Tipper (verdoppelt jeden Abwurf).
 - Forschungsstufen, sechs Meilensteine und Prestige mit dauerhaftem Bonus.
-- Automatisches Speichern, manueller Export/Import und Offline-Einnahmen.
+- Automatisches Speichern, manueller Export/Import und Offline-Einnahmen mit sichtbarer Rückkehr-Zusammenfassung.
 - PWA-Manifest und Service Worker für Installation und Offline-Caching auf HTTPS-Hosting.
 
 ## Spielstand
@@ -34,4 +34,4 @@ Der Spielstand wird lokal im Browser (`localStorage`) gespeichert. Exportiere ih
 
 - Reines HTML, CSS und JavaScript; keine externen Abhängigkeiten.
 - Zielplattformen: aktuelle mobile und Desktop-Browser.
-- Offline-Einnahmen werden beim nächsten Öffnen anhand der gespeicherten Zeit berechnet; das Spiel simuliert nicht permanent im Hintergrund.
+- Offline-Einnahmen werden beim nächsten Öffnen anhand der gespeicherten Zeit und der zuletzt gespeicherten Produktionsrate berechnet. Standardmäßig werden bis zu 8 Stunden angerechnet; das Zeitlimit steigt mit den Traumfluss-Stufen auf 8, 12, 16, 20, 24 und maximal 26 Stunden. Die Offline-Effizienz startet bei 50 % und steigt in 10-Prozentpunkten pro Stufe bis auf 100 % auf Stufe 5 (Stufen 0–5: 50 %, 60 %, 70 %, 80 %, 90 %, 100 %). Das Spiel simuliert nicht permanent im Hintergrund. Der Echo-Tipper ist ein sehr teures Endgame-Upgrade (10.000.000 ◈), das erst nach Freischaltung aller vier Kammern gekauft werden kann. Er verdoppelt jeden Abwurf und bleibt auch nach Prestige aktiv.
