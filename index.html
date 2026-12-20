@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a0e13">
-  <meta name="description" content="Zen Idle – a calm gravity idle game with parallel map production, falling balls, upgrades and relaxing chambers.">
+  <meta name="description" content="Zen Idle – a calm gravity idle game with two independent map economies, falling balls, upgrades and offline progress.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Zen Idle">
@@ -91,10 +91,6 @@
     .prestige h3{margin:0;font-size:12px}.prestige p{font-size:9px;line-height:1.5;color:var(--muted);margin:9px 0 11px}
     .prestige button{width:100%;padding:10px;border:1px solid #62527f;border-radius:10px;background:linear-gradient(180deg,#3b3155,#29233c);color:#e0d2ff;font-size:10px;font-weight:900}
     .prestige button:disabled{opacity:.45;cursor:not-allowed}
-    .milestone-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 11px 12px}
-    .milestone{padding:9px 10px;border:1px solid #2d3b47;border-radius:11px;background:#111a22;min-width:0}
-    .milestone.done{border-color:#477661;background:#172821}
-    .milestone strong{display:block;font-size:9px}.milestone span{display:block;margin-top:4px;font-size:8px;line-height:1.35;color:#9aabba}
     .help-modal{max-height:min(82vh,760px);overflow:hidden}.help-content{overflow:auto;max-height:58vh;padding-right:4px}.help-content section{padding:10px 0;border-bottom:1px solid #293945}.help-content h3{margin:0 0 5px;font-size:12px;color:#c9e8dd}.help-content p{margin:5px 0;color:#aab9c5;font-size:10px;line-height:1.55}.icon-button#helpBtn{font-weight:950;color:#a9efcf}.arena-stat strong#doubleStatus{font-size:10px;color:#a8e8c8}.bottom-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:13px 3px 0;color:#718291;font-size:8px;letter-spacing:.08em;font-weight:750}
     .bottom-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
     .text-btn{background:#111a22;border:1px solid #2c3c49;border-radius:9px;color:#a9bac5;padding:7px 9px;font-size:8px;font-weight:850}
@@ -106,6 +102,7 @@
     .modal h2{margin:0;font-size:17px}.modal p{color:#a6b6c1;font-size:11px;line-height:1.55;margin:9px 0 15px}
     .modal-actions{display:flex;gap:8px}.modal-actions button{flex:1;padding:10px;border-radius:10px;border:1px solid #405360;background:#17252f;color:#c5d5df;font-size:10px;font-weight:850}.modal-actions .primary{background:#8ee4c1;color:#092016;border-color:#8ee4c1}
     .offline-modal{text-align:center;padding:24px 20px}.offline-modal .kicker{color:#9be8c7}.offline-modal h2{margin-top:8px}.offline-amount{font-size:30px;font-weight:950;letter-spacing:-.04em;color:var(--gold);margin:15px 0 7px;font-variant-numeric:tabular-nums}.offline-modal .modal-actions{margin-top:16px}
+    .earnings-breakdown{display:flex;flex-direction:column;gap:7px;margin:12px 0 4px;text-align:left}.earnings-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border:1px solid #314451;border-radius:10px;background:#111b24;font-size:10px}.earnings-row span{color:#aabac4}.earnings-row strong{color:#baf0d7;font-variant-numeric:tabular-nums}.chamber-state{white-space:normal;line-height:1.45}.chamber-rate{display:block;color:#9be8c7;font-size:8px;margin-top:3px;font-weight:800}.chamber-pending{display:block;color:#e8cf96;font-size:8px;margin-top:2px;font-weight:800}.map-return-note{font-size:9px;color:#95aab7}
     .settings-list{display:flex;flex-direction:column;gap:8px;margin:14px 0}
     .setting-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:#111a22;border:1px solid #2c3c49;border-radius:11px;font-size:10px}
     .setting-row button{border:1px solid #4d7e6a;background:#1a3028;color:#a8edca;border-radius:8px;padding:6px 10px;font-size:9px;font-weight:850}
@@ -122,7 +119,7 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#9be8c7" stroke-width="1.4"/><circle cx="12" cy="12" r="3.1" fill="#9be8c7"/><path d="M12 1.5v3.2M12 19.3v3.2M1.5 12h3.2M19.3 12h3.2" stroke="#9be8c7" stroke-width="1.3" stroke-linecap="round"/></svg></div>
       <div><h1>ZEN IDLE</h1><small>GRAVITY GARDEN</small></div>
-      <span class="version">V 1.4</span>
+      <span class="version">V 1.5</span>
     </div>
     <div class="top-right">
       <button class="icon-button" id="helpBtn" aria-label="Help and FAQ" title="Help and FAQ">?</button><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -131,7 +128,7 @@
   </header>
 
   <section class="stats-strip" aria-label="Game statistics">
-    <div class="stat"><span>INCOME / MIN</span><strong id="incomeMinute">0 ◈</strong></div>
+    <div class="stat"><span>TOTAL INCOME / MIN</span><strong id="incomeMinute">0 ◈</strong></div>
     <div class="stat"><span>TOTAL EARNED</span><strong id="lifetime">0 ◈</strong></div>
     <div class="stat"><span>GRAVITY CORES</span><strong id="coreCount">0 ✦</strong></div>
     <div class="stat"><span>RESEARCH LEVEL</span><strong id="level">Level 1</strong></div>
@@ -150,7 +147,7 @@
 
     <aside class="side">
       <section class="panel">
-        <div class="section-head"><div><div class="kicker">UPGRADES</div><h2>Upgrades</h2></div><div class="subtle">Improve your flow</div></div>
+        <div class="section-head"><div><div class="kicker" id="upgradeMapKicker">OBSIDIAN GARDEN · UPGRADES</div><h2>Upgrades</h2></div><div class="subtle">Each map levels up separately</div></div>
         <div class="buy-modes" role="group" aria-label="Purchase amount"><button class="mode active" data-mode="1">×1</button><button class="mode" data-mode="10">×10</button><button class="mode" data-mode="max">MAX</button></div>
         <div class="upgrade-list" id="upgradeList"></div>
       </section>
@@ -165,21 +162,15 @@
         <div class="chamber-list" id="chamberList"></div>
       </section>
 
-      <div class="lower-grid">
-        <section class="panel prestige">
-          <div class="prestige-top"><div class="prestige-gem">✦</div><div><div class="kicker">PERMANENT BONUS</div><h3>Gravity Prestige</h3></div></div>
-          <p>Start a new cycle and convert your progress into Gravity Cores. Each Core permanently increases your income by 10%.</p>
-          <button id="prestigeBtn" disabled>100,000 ◈ until Prestige</button>
-        </section>
-        <section class="panel">
-          <div class="section-head"><div><div class="kicker">ACHIEVEMENTS</div><h2>Milestones</h2></div><div class="subtle" id="milestoneCount">0 / 6</div></div>
-          <div class="milestone-list" id="milestoneList"></div>
-        </section>
-      </div>
+      <section class="panel prestige">
+        <div class="prestige-top"><div class="prestige-gem">✦</div><div><div class="kicker">PERMANENT BONUS</div><h3>Gravity Prestige</h3></div></div>
+        <p>Start a new cycle and convert your progress into Gravity Cores. Each Core permanently increases your income by 10%.</p>
+        <button id="prestigeBtn" disabled>100,000 ◈ until Prestige</button>
+      </section>
     </aside>
   </div>
 
-  <footer class="bottom-row"><span>ZEN IDLE · GRAVITY GARDEN · V 1.4</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
+  <footer class="bottom-row"><span>ZEN IDLE · GRAVITY GARDEN · V 1.5</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
@@ -187,13 +178,13 @@
     <div class="kicker">ZEN IDLE · PLAYER GUIDE</div>
     <h2 id="helpTitle">Help & FAQ</h2>
     <div class="help-content">
-      <section><h3>How to play</h3><p>Balls fall through the peg field and land in one of five payout zones. Each zone has its own multiplier. Tap anywhere inside the arena to drop an extra bonus ball.</p></section>
-      <section><h3>Upgrades</h3><p>Use your ◈ to improve ball value, drop speed, lucky balls, payout multipliers, double drops and gravity steering. Use ×1, ×10 or MAX to choose how many levels to buy.</p></section>
-      <section><h3>Dream Flow — offline earnings</h3><p>Dream Flow improves the income calculated while the game is closed. Level 0 starts at 50%. Each level adds 10 percentage points: Level 1 = 60%, Level 2 = 70%, Level 3 = 80%, Level 4 = 90%, Level 5 = 100%.</p><p>The offline time cap also grows: 8, 12, 16, 20, 24 and 26 hours. At Level 5, you receive 100% of your calculated production for up to 26 hours. The game does not need to stay open.</p></section>
-      <section><h3>The two maps</h3><p><strong>Obsidian Garden</strong> is your starting map, with a calm graphite look. <strong>Aurora Foundry</strong> unlocks when your lifetime earnings reach 25,000 ◈. It has a different peg layout, atmosphere and payout multipliers. You can switch between unlocked maps at any time.</p><p><strong>Both unlocked maps keep producing income at the same time while the game is open.</strong> The selected map shows the live falling-ball animation. The other map keeps running in the background through a production simulation, so switching maps never pauses its income.</p></section>
-      <section><h3>Auto Double</h3><p>Auto Double is a late-game upgrade. It becomes available after Aurora Foundry is unlocked and costs 10,000,000 ◈. Once purchased, it automatically triggers a two-ball bonus burst every 2 seconds. It does <strong>not</strong> permanently double every regular drop. Auto Double remains unlocked after Prestige.</p></section>
-      <section><h3>Prestige</h3><p>After earning at least 100,000 ◈ in your current run, you can start Prestige. Your current balance and regular upgrade levels reset, while Gravity Cores grant a permanent +10% income each. Unlocked maps, completed milestones and Auto Double are kept.</p></section>
-      <section><h3>Saving & offline progress</h3><p>Your save is stored in this browser and is saved automatically about every 12 seconds, when you leave the page and when you use Save Now. Offline earnings are calculated when you return, using your last saved production rate and Dream Flow level.</p><p>Use Export Save to create a backup. Import it from Settings to restore progress on this or another device. Browser data is local, so keep a backup before clearing it.</p></section>
+      <section><h3>How to play</h3><p>Balls fall through the peg field and land in one of five payout zones. Each zone has its own multiplier. Tap the arena or the DOUBLE TAP button to launch an extra bonus ball.</p></section>
+      <section><h3>Independent map upgrades</h3><p>Each map has its own upgrade levels, production speed, ball value, multipliers, Dream Flow and Auto Double. Upgrading Obsidian Garden does not upgrade Aurora Foundry. Your ◈ balance is shared, but every map must be upgraded separately.</p><p>Use ×1, ×10 or MAX to choose how many levels to buy for the currently selected map.</p></section>
+      <section><h3>Two maps, two economies</h3><p><strong>Obsidian Garden</strong> is the starting map. <strong>Aurora Foundry</strong> unlocks at 25,000 ◈ lifetime earnings. Each map has a different peg layout and payout multipliers.</p><p>Every unlocked map continues producing income while you play on the other one. When you return to a map, its personal return summary shows how much it earned while you were away. The amount is already included in your shared balance.</p></section>
+      <section><h3>Dream Flow — offline earnings</h3><p>Dream Flow is upgraded separately on each map. Level 0 starts at 50%. Levels 1–5 provide 60%, 70%, 80%, 90% and 100% offline efficiency. The offline time cap grows from 8 to 26 hours: 8, 12, 16, 20, 24 and 26 hours.</p><p>When you return after closing the game, you receive one Welcome Back summary with the combined offline earnings from every unlocked map. Each map uses its own production rate, Dream Flow level and time cap.</p></section>
+      <section><h3>Auto Double</h3><p>Auto Double is a late-game upgrade that costs 10,000,000 ◈ on each map. It automatically launches a two-ball bonus burst every 2 seconds on that map. It does not permanently double every regular drop. Auto Double remains unlocked through Prestige on each map where it was purchased.</p></section>
+      <section><h3>Prestige</h3><p>After earning at least 100,000 ◈ in the current run, Prestige grants permanent Gravity Cores. Each Core adds 10% income. Your map unlocks and purchased Auto Double upgrades remain, while the other upgrade levels reset separately on each map.</p></section>
+      <section><h3>Saving & offline progress</h3><p>Your progress is saved automatically about every 12 seconds, when you leave the page and when you use Save Now. Offline earnings are calculated separately for each unlocked map using its saved production rate, Dream Flow level and offline time cap.</p><p>Use Export Save to create a backup. Import it from Settings to restore progress on this or another device. Browser data is local, so keep a backup before clearing it.</p></section>
     </div>
     <div class="modal-actions"><button class="primary" id="closeHelp">GOT IT</button></div>
   </div>
@@ -204,8 +195,19 @@
     <div class="kicker">YOUR GARDEN KEPT GROWING</div>
     <h2 id="offlineTitle">Welcome back</h2>
     <div class="offline-amount" id="offlineEarned">+0 ◈</div>
-    <p id="offlineText">Your garden kept generating income while you were away.</p>
+    <p id="offlineText">Your maps kept generating income while you were away.</p>
+    <div class="earnings-breakdown" id="offlineBreakdown"></div>
     <div class="modal-actions"><button class="primary" id="claimOffline">RETURN TO GARDEN</button></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="mapReturnModal" role="dialog" aria-modal="true" aria-labelledby="mapReturnTitle">
+  <div class="modal offline-modal">
+    <div class="kicker">YOUR MAP KEPT PRODUCING</div>
+    <h2 id="mapReturnTitle">Welcome back</h2>
+    <div class="offline-amount" id="mapReturnEarned">+0 ◈</div>
+    <p id="mapReturnText">This map continued earning while you explored the other map. The amount is already in your shared balance.</p>
+    <div class="modal-actions"><button class="primary" id="closeMapReturn">CONTINUE</button></div>
   </div>
 </div>
 <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -239,29 +241,23 @@
     for (const [label,scale] of units) if (n >= scale) return (n/scale).toLocaleString('en-US',{maximumFractionDigits:2}) + label;
     return '0';
   };
+  const defaultUpgrades = () => ({value:0,tempo:0,luck:0,mult:0,duo:0,offline:0,magnet:0,autoTap:0});
   const upgradeDefs = [
     {id:'value',icon:'●',name:'Ball Energy',desc:'Increases the base value of every ball.',base:18,growth:1.48,max:100},
     {id:'tempo',icon:'↯',name:'Gentle Current',desc:'Launches new balls more frequently.',base:55,growth:1.58,max:30},
     {id:'luck',icon:'✧',name:'Lucky Orbs',desc:'Increases the chance of a rare 3× ball.',base:110,growth:1.62,max:25},
     {id:'mult',icon:'×',name:'Resonance',desc:'Boosts every payout with an extra multiplier.',base:190,growth:1.72,max:30},
     {id:'duo',icon:'Ⅱ',name:'Double Impulse',desc:'Adds a growing chance to launch two balls at once.',base:390,growth:1.82,max:12},
-    {id:'offline',icon:'◷',name:'Dream Flow',desc:'Raises offline efficiency from 50% to 100% and extends the offline time cap.',base:300,growth:1.72,max:5},
+    {id:'offline',icon:'◷',name:'Dream Flow',desc:'Raises this map’s offline efficiency from 50% to 100%.',base:300,growth:1.72,max:5},
     {id:'magnet',icon:'⌁',name:'Gravity Field',desc:'Gently guides balls toward higher-value zones.',base:650,growth:1.9,max:15},
-    {id:'autoTap',icon:'⏱',name:'Auto Double',desc:'A two-ball bonus burst is triggered automatically every 2 seconds. Unlocks after Aurora Foundry and remains after Prestige.',base:10000000,growth:1,max:1,unlockChambers:2}
+    {id:'autoTap',icon:'⏱',name:'Auto Double',desc:'Launches a two-ball bonus burst every 2 seconds on this map.',base:10000000,growth:1,max:1,unlockChambers:2}
   ];
   const chambers = [
     {id:0,name:'Obsidian Garden',short:'Obsidian',desc:'A quiet graphite starting field.',unlock:0,bg:['#3b454d','#29343c','#111820'],peg:'#b9c9d0',bins:[.55,.8,1,1.25,1.8]},
     {id:1,name:'Aurora Foundry',short:'Aurora',desc:'A luminous mechanical garden.',unlock:25000,bg:['#244a48','#203b42','#121c2c'],peg:'#a8e8d0',bins:[.45,.8,1.1,1.65,2.6]}
   ];
-  const milestones = [
-    {id:'first',title:'First Drop',desc:'Let your first ball land.',goal:1,key:'drops',reward:25},
-    {id:'hundred',title:'Pocket Change',desc:'Earn 1,000 ◈ in total.',goal:1000,key:'lifetime',reward:100},
-    {id:'flow',title:'Finding the Flow',desc:'Reach 50 balls per minute.',goal:50,key:'bpm',reward:300},
-    {id:'chamber',title:'A New View',desc:'Unlock Aurora Foundry.',goal:1,key:'chambers',reward:750},
-    {id:'million',title:'Weightless',desc:'Earn 100,000 ◈ in total.',goal:100000,key:'lifetime',reward:5000},
-    {id:'core',title:'Stardust',desc:'Earn your first Gravity Core.',goal:1,key:'cores',reward:10000}
-  ];
-  const defaultState = () => ({cash:0,runEarned:0,totalEarned:0,cores:0,unlockedChambers:1,currentChamber:0,upgrades:{value:0,tempo:0,luck:0,mult:0,duo:0,offline:0,magnet:0,autoTap:0},claimed:[],drops:0,luckyDrops:0,highestRun:0,lastSave:Date.now(),balls:[],particles:[],spawnClock:0,parallelDropFractions:[0,0],settings:{motion:true},buyMode:'1',autoTapClock:0});
+  const makeMapState = () => ({upgrades:defaultUpgrades(),pendingEarnings:0,drops:0,luckyDrops:0,parallelDropFraction:0,autoTapClock:0});
+  const defaultState = () => ({cash:0,runEarned:0,totalEarned:0,cores:0,unlockedChambers:1,currentChamber:0,mapStates:[makeMapState(),makeMapState()],lastSave:Date.now(),balls:[],particles:[],spawnClock:0,settings:{motion:true},buyMode:'1'});
   let state = defaultState();
   let lastFrame = performance.now(), uiClock = 0, saveClock = 0, toastTimer = 0;
   let pendingPrestige = 0;
@@ -272,26 +268,28 @@
   const ballColors = ['#83e2c2','#8ec8f4','#f4d28a','#f0a3bc','#bda5ef','#f2a47e'];
 
   function currentChamber(){return chambers[state.currentChamber] || chambers[0];}
-  function valuePerBall(){return (1+state.upgrades.value*.9)*(1+state.upgrades.mult*.14)*(1+state.cores*.1);}
-  function spawnInterval(){return Math.max(330,1450*Math.pow(.925,state.upgrades.tempo));}
-  function baseBpm(){return 60000/spawnInterval()*(1+Math.min(.7,state.upgrades.duo*.055))+(state.upgrades.autoTap?60:0);}
+  function mapState(index=state.currentChamber){return state.mapStates[index] || state.mapStates[0];}
+  function mapUpgrades(index=state.currentChamber){return mapState(index).upgrades;}
+  function valuePerBall(index=state.currentChamber){const u=mapUpgrades(index);return (1+u.value*.9)*(1+u.mult*.14)*(1+state.cores*.1);}
+  function spawnInterval(index=state.currentChamber){return Math.max(330,1450*Math.pow(.925,mapUpgrades(index).tempo));}
+  function baseBpm(index=state.currentChamber){const u=mapUpgrades(index);return 60000/spawnInterval(index)*(1+Math.min(.7,u.duo*.055))+(u.autoTap?60:0);}
   function expectedMultiplier(chamberIndex){
-    const bins=chambers[chamberIndex].bins;
-    return bins.reduce((sum,mult,index)=>sum+mult*(1+state.upgrades.magnet*.012*(index>=3?1.5:1)),0)/bins.length;
+    const bins=chambers[chamberIndex].bins,u=mapUpgrades(chamberIndex);
+    return bins.reduce((sum,mult,index)=>sum+mult*(1+u.magnet*.012*(index>=3?1.5:1)),0)/bins.length;
   }
   function mapIncomePerMinute(chamberIndex){
-    const luckyChance=Math.min(.35,state.upgrades.luck*.012);
-    const expectedBallValue=valuePerBall()*(1+2*luckyChance);
-    return baseBpm()*expectedBallValue*expectedMultiplier(chamberIndex)*(1+state.cores*.1);
+    const u=mapUpgrades(chamberIndex),luckyChance=Math.min(.35,u.luck*.012);
+    const expectedBallValue=valuePerBall(chamberIndex)*(1+2*luckyChance);
+    return baseBpm(chamberIndex)*expectedBallValue*expectedMultiplier(chamberIndex)*(1+state.cores*.1);
   }
-  function totalBallsPerMinute(){return baseBpm()*state.unlockedChambers;}
+  function totalBallsPerMinute(){let total=0;for(let i=0;i<state.unlockedChambers;i++)total+=baseBpm(i);return total;}
   function incomePerMinute(){let total=0;for(let i=0;i<state.unlockedChambers;i++)total+=mapIncomePerMinute(i);return total;}
-  function nextCost(def,level=state.upgrades[def.id]){return Math.floor(def.base*Math.pow(def.growth,level));}
-  function bulkCost(def,count){let sum=0;for(let i=0;i<count;i++)sum+=nextCost(def,state.upgrades[def.id]+i);return sum;}
-  function maxAffordable(def){let n=0,cost=0;while(state.upgrades[def.id]+n<def.max){const next=nextCost(def,state.upgrades[def.id]+n);if(cost+next>state.cash)break;cost+=next;n++;}return {n,cost};}
-  function upgradeUnlocked(def){return !def.unlockChambers||state.unlockedChambers>=def.unlockChambers;}
-  function offlineUpgradeDescription(level){const efficiency=50+Math.min(5,level)*10;const caps=[8,12,16,20,24,26];return level>=5?`100% offline efficiency · up to ${caps[5]} hours away.`:`Currently ${efficiency}% → ${efficiency+10}% · offline cap: ${caps[Math.min(5,level)]} hours.`;}
-  function activeBuyCount(def){if(!upgradeUnlocked(def))return 0;if(state.buyMode==='max')return maxAffordable(def).n;return Math.min(Number(state.buyMode),def.max-state.upgrades[def.id]);}
+  function nextCost(def,level=mapUpgrades()[def.id]){return Math.floor(def.base*Math.pow(def.growth,level));}
+  function bulkCost(def,count,index=state.currentChamber){let sum=0;for(let i=0;i<count;i++)sum+=nextCost(def,mapUpgrades(index)[def.id]+i);return sum;}
+  function maxAffordable(def,index=state.currentChamber){let n=0,cost=0,level=mapUpgrades(index)[def.id];while(level+n<def.max){const next=nextCost(def,level+n);if(cost+next>state.cash)break;cost+=next;n++;}return {n,cost};}
+  function upgradeUnlocked(def,index=state.currentChamber){return !def.unlockChambers||state.unlockedChambers>=def.unlockChambers;}
+  function offlineUpgradeDescription(level){const efficiency=50+Math.min(5,level)*10,caps=[8,12,16,20,24,26];return level>=5?`100% offline efficiency · up to ${caps[5]} hours away.`:`Currently ${efficiency}% → ${efficiency+10}% · offline cap: ${caps[Math.min(5,level)]} hours.`;}
+  function activeBuyCount(def){if(!upgradeUnlocked(def))return 0;if(state.buyMode==='max')return maxAffordable(def).n;return Math.min(Number(state.buyMode),def.max-mapUpgrades()[def.id]);}
   function showToast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300);}
 
   function makePegs(){
@@ -318,8 +316,10 @@
   }
   function renderUpgrades(){
     const host=$('upgradeList');host.innerHTML='';
+    const u=mapUpgrades();
+    $('upgradeMapKicker').textContent=`${currentChamber().name.toUpperCase()} · UPGRADES`;
     upgradeDefs.forEach(def=>{
-      const level=state.upgrades[def.id], unlocked=upgradeUnlocked(def), maxed=level>=def.max, count=activeBuyCount(def);
+      const level=u[def.id],unlocked=upgradeUnlocked(def),maxed=level>=def.max,count=activeBuyCount(def);
       const cost=state.buyMode==='max'?maxAffordable(def).cost:bulkCost(def,Math.max(1,count));
       const canBuy=unlocked&&!maxed&&count>0&&state.cash>=cost;
       const card=document.createElement('article');card.className='upgrade';
@@ -331,15 +331,16 @@
       copy.append(title,desc,meta);
       const button=document.createElement('button');button.className='buy';button.disabled=!canBuy;
       button.innerHTML=!unlocked?'UNLOCK AURORA':maxed?'MAX':count===0?'MAX':`BUY ×${count}<small>${fmt(cost)} ◈</small>`;
-      button.setAttribute('aria-label',`Upgrade ${def.name}`);button.addEventListener('click',()=>buyUpgrade(def.id));
+      button.setAttribute('aria-label',`Upgrade ${def.name} on ${currentChamber().name}`);button.addEventListener('click',()=>buyUpgrade(def.id));
       if(!unlocked)card.classList.add('locked');card.append(icon,copy,button);host.append(card);
     });
   }
   function updateUpgradeButtons(){
     const buttons=$('upgradeList').querySelectorAll('button.buy');
     if(buttons.length!==upgradeDefs.length){renderUpgrades();return;}
+    const u=mapUpgrades();
     upgradeDefs.forEach((def,i)=>{
-      const level=state.upgrades[def.id],unlocked=upgradeUnlocked(def),maxed=level>=def.max,count=activeBuyCount(def);
+      const level=u[def.id],unlocked=upgradeUnlocked(def),maxed=level>=def.max,count=activeBuyCount(def);
       const cost=state.buyMode==='max'?maxAffordable(def).cost:bulkCost(def,Math.max(1,count));
       buttons[i].disabled=!unlocked||maxed||count===0||state.cash<cost;
       buttons[i].innerHTML=!unlocked?'UNLOCK AURORA':maxed?'MAX':count===0?'MAX':`BUY ×${count}<small>${fmt(cost)} ◈</small>`;
@@ -349,108 +350,118 @@
     });
   }
   function buyUpgrade(id){
-    const def=upgradeDefs.find(d=>d.id===id);if(!def||!upgradeUnlocked(def))return;
-    const {n,cost}=state.buyMode==='max'?maxAffordable(def):{n:Math.min(Number(state.buyMode),def.max-state.upgrades[id]),cost:bulkCost(def,Math.min(Number(state.buyMode),def.max-state.upgrades[id]))};
+    const def=upgradeDefs.find(d=>d.id===id),u=mapUpgrades();if(!def||!upgradeUnlocked(def))return;
+    const {n,cost}=state.buyMode==='max'?maxAffordable(def):{n:Math.min(Number(state.buyMode),def.max-u[id]),cost:bulkCost(def,Math.min(Number(state.buyMode),def.max-u[id]))};
     if(n<=0||state.cash<cost)return;
-    state.cash-=cost;state.upgrades[id]+=n;
-    showToast(`${def.name}: +${n} level`);renderUpgrades();updateUI();saveGame(false);
+    state.cash-=cost;u[id]+=n;
+    showToast(`${def.name} · ${currentChamber().name}: +${n} level`);renderUpgrades();updateUI();saveGame(false);
   }
   function renderChambers(){
     const host=$('chamberList');host.innerHTML='';
     chambers.forEach(c=>{
-      const unlocked=state.unlockedChambers>c.id,active=state.currentChamber===c.id;
+      const unlocked=state.unlockedChambers>c.id,active=state.currentChamber===c.id,ms=mapState(c.id);
       const b=document.createElement('button');b.className='chamber'+(active?' active':'')+(!unlocked?' locked':'');b.disabled=!unlocked;
       const name=document.createElement('span');name.className='chamber-name';name.textContent=c.name;
       const desc=document.createElement('span');desc.className='chamber-desc';desc.textContent=c.desc;
-      const status=document.createElement('span');status.className='chamber-state';status.textContent=active?'● ACTIVE · LIVE':unlocked?'● RUNNING IN BACKGROUND':`At ${fmt(c.unlock)} ◈`;
-      b.append(name,desc,status);if(unlocked)b.addEventListener('click',()=>selectChamber(c.id));host.append(b);
+      const status=document.createElement('span');status.className='chamber-state';status.dataset.mapStatus=String(c.id);
+      const rate=document.createElement('span');rate.className='chamber-rate';rate.dataset.mapRate=String(c.id);
+      const pending=document.createElement('span');pending.className='chamber-pending';pending.dataset.mapPending=String(c.id);
+      b.append(name,desc,status,rate,pending);if(unlocked)b.addEventListener('click',()=>selectChamber(c.id));host.append(b);
+    });
+    updateChamberCards();
+  }
+  function updateChamberCards(){
+    chambers.forEach(c=>{
+      const unlocked=state.unlockedChambers>c.id,active=state.currentChamber===c.id,ms=mapState(c.id);
+      const status=document.querySelector(`[data-map-status="${c.id}"]`),rate=document.querySelector(`[data-map-rate="${c.id}"]`),pending=document.querySelector(`[data-map-pending="${c.id}"]`);
+      if(!status||!rate||!pending)return;
+      status.textContent=active?'● ACTIVE · LIVE':unlocked?'● RUNNING IN BACKGROUND':`UNLOCK AT ${fmt(c.unlock)} ◈`;
+      rate.textContent=unlocked?`${fmt(mapIncomePerMinute(c.id))} ◈ / MIN`:'';
+      pending.textContent=unlocked&&!active&&ms.pendingEarnings>0?`AWAY EARNINGS · +${fmt(ms.pendingEarnings)} ◈`:'';
     });
   }
-  function selectChamber(id){if(id>=state.unlockedChambers||id===state.currentChamber)return;for(const ball of state.balls)payout(ball);state.balls=[];state.currentChamber=id;makePegs();renderChambers();updateUI();saveGame(false);showToast(`Entered ${chambers[id].name}. Both maps keep producing.`);}
+  function showMapReturn(id,earned){
+    $('mapReturnTitle').textContent=`Welcome back to ${chambers[id].name}`;
+    $('mapReturnEarned').textContent=`+${fmt(earned)} ◈`;
+    $('mapReturnText').textContent=`This map earned ${fmt(earned)} ◈ while you were exploring the other map. The amount is already included in your shared balance.`;
+    $('mapReturnModal').classList.add('open');
+  }
+  function selectChamber(id){
+    if(id>=state.unlockedChambers||id===state.currentChamber)return;
+    const earnedWhileAway=mapState(id).pendingEarnings;
+    for(const ball of state.balls)payout(ball);
+    state.balls=[];state.currentChamber=id;mapState(id).pendingEarnings=0;
+    makePegs();renderChambers();renderUpgrades();updateUI();saveGame(false);
+    if(earnedWhileAway>0.01)showMapReturn(id,earnedWhileAway);
+    else showToast(`Entered ${chambers[id].name}. Its own upgrades and income are ready.`);
+  }
   function levelInfo(){
     let level=1,prev=0,next=250;
     while(state.runEarned>=next&&level<100){prev=next;level++;next=prev+Math.floor(250*Math.pow(1.48,level-1));}
     return {level,prev,next,progress:clamp((state.runEarned-prev)/(next-prev)*100,0,100)};
   }
-  function milestoneValue(m){switch(m.key){case'drops':return state.drops;case'lifetime':return state.totalEarned;case'bpm':return totalBallsPerMinute();case'chambers':return state.unlockedChambers>1?1:0;case'cores':return state.cores;default:return 0;}}
-  function renderMilestones(){
-    const host=$('milestoneList');host.innerHTML='';let done=0;
-    milestones.forEach(m=>{
-      const claimed=state.claimed.includes(m.id);
-      if(claimed)done++;
-      const item=document.createElement('div');item.className='milestone'+(claimed?' done':'');
-      const title=document.createElement('strong');title.textContent=(claimed?'✓ ':'')+m.title;
-      const desc=document.createElement('span');desc.textContent=claimed?'Reward claimed':`${m.desc} · ${fmt(m.reward)} ◈`;
-      item.append(title,desc);host.append(item);
-    });
-    $('milestoneCount').textContent=`${done} / ${milestones.length}`;
-  }
-  function checkMilestones(){
-    let changed=false;
-    milestones.forEach(m=>{
-      if(!state.claimed.includes(m.id)&&milestoneValue(m)>=m.goal){
-        state.claimed.push(m.id);state.cash+=m.reward;state.totalEarned+=m.reward;changed=true;
-        showToast(`Achievement unlocked: ${m.title} · +${fmt(m.reward)} ◈`);
-      }
-    });
-    if(changed){renderMilestones();saveGame(false);}
-  }
   function updateUI(force=false){
-    checkMilestones();
     $('cash').textContent=fmt(state.cash)+' ◈';$('incomeMinute').textContent=fmt(incomePerMinute())+' ◈';$('lifetime').textContent=fmt(state.totalEarned)+' ◈';$('coreCount').textContent=fmt(state.cores)+' ✦';$('simulationStatus').textContent=state.unlockedChambers>1?'2 MAPS LIVE':'SIMULATION RUNNING';
     const info=levelInfo();$('level').textContent=`Level ${info.level}`;$('progressText').textContent=`Level ${info.level} · ${fmt(state.runEarned-info.prev)} / ${fmt(info.next-info.prev)}`;$('progressFill').style.width=info.progress+'%';
-    $('activeBalls').textContent=state.balls.length;$('ballValue').textContent=fmt(valuePerBall())+' ◈';$('dropCount').textContent=fmt(state.drops);
-    $('chamberKicker').textContent=`MAP ${String(state.currentChamber+1).padStart(2,'0')}`;$('chamberTitle').textContent=currentChamber().name;
-    const prestigeAt=100000;
-    const canPrestige=state.runEarned>=prestigeAt;
-    const gain=Math.max(1,Math.floor(Math.sqrt(state.runEarned/prestigeAt)*1.5));
-    $('prestigeBtn').disabled=!canPrestige;$('prestigeBtn').textContent=canPrestige?`Prestige · +${gain} Core(s)`:`${fmt(prestigeAt-state.runEarned)} ◈ until Prestige`;const autoReady=upgradeUnlocked(upgradeDefs.find(d=>d.id==='autoTap'));$('doubleStatus').textContent=state.upgrades.autoTap?'ACTIVE · 2 SEC':autoReady?'READY TO BUY':'LOCKED';
+    const u=mapUpgrades(),ms=mapState();
+    $('activeBalls').textContent=state.balls.length;$('ballValue').textContent=fmt(valuePerBall())+' ◈';$('dropCount').textContent=fmt(ms.drops);
+    $('chamberKicker').textContent=`MAP ${String(state.currentChamber+1).padStart(2,'0')}`;$('chamberTitle').textContent=currentChamber().name;$('upgradeMapKicker').textContent=`${currentChamber().name.toUpperCase()} · UPGRADES`;
+    const prestigeAt=100000,canPrestige=state.runEarned>=prestigeAt,gain=Math.max(1,Math.floor(Math.sqrt(state.runEarned/prestigeAt)*1.5));
+    $('prestigeBtn').disabled=!canPrestige;$('prestigeBtn').textContent=canPrestige?`Prestige · +${gain} Core(s)`:`${fmt(prestigeAt-state.runEarned)} ◈ until Prestige`;
+    const autoReady=upgradeUnlocked(upgradeDefs.find(d=>d.id==='autoTap'));$('doubleStatus').textContent=u.autoTap?'ACTIVE · 2 SEC':autoReady?'READY TO BUY':'LOCKED';
     if(force)renderUpgrades();else updateUpgradeButtons();
-    if(force)renderMilestones();
+    updateChamberCards();
   }
 
-  function spawnBall(xOverride=null, mode='normal'){
-    const autoDouble=mode==='autoDouble';
-    const extra=!autoDouble&&state.upgrades.duo>0&&Math.random()<Math.min(.78,state.upgrades.duo*.055);
-    const count=autoDouble?2:(extra?2:1);
+  function addIncome(amount,mapIndex,unseen=false){
+    if(!(amount>0)||!Number.isFinite(amount))return;
+    state.cash+=amount;state.runEarned+=amount;state.totalEarned+=amount;state.highestRun=Math.max(state.highestRun,state.runEarned);
+    if(unseen)mapState(mapIndex).pendingEarnings+=amount;
+  }
+  function spawnBall(xOverride=null,mode='normal'){
+    const mapIndex=state.currentChamber,u=mapUpgrades(mapIndex),autoDouble=mode==='autoDouble';
+    const extra=!autoDouble&&u.duo>0&&Math.random()<Math.min(.78,u.duo*.055),count=autoDouble?2:(extra?2:1);
     for(let i=0;i<count;i++){
       if(state.balls.length>=100)break;
-      const lucky=Math.random()<Math.min(.35,state.upgrades.luck*.012);
-      const color=lucky?'#fff0ad':ballColors[Math.floor(Math.random()*ballColors.length)];
+      const lucky=Math.random()<Math.min(.35,u.luck*.012),color=lucky?'#fff0ad':ballColors[Math.floor(Math.random()*ballColors.length)];
       const x=xOverride===null?W/2+(Math.random()-.5)*24:xOverride+i*11;
-      state.balls.push({x:clamp(x,16,W-16),y:37-i*12,vx:(Math.random()-.5)*35,vy:16,r:lucky?7.2:6.2,color,lucky,autoBonus:autoDouble,value:valuePerBall()*(lucky?3:1),trail:[]});
-      state.drops++;
-      if(lucky)state.luckyDrops++;
+      state.balls.push({mapIndex,x:clamp(x,16,W-16),y:37-i*12,vx:(Math.random()-.5)*35,vy:16,r:lucky?7.2:6.2,color,lucky,autoBonus:autoDouble,value:valuePerBall(mapIndex)*(lucky?3:1),trail:[]});
+      mapState(mapIndex).drops++;
+      if(lucky)mapState(mapIndex).luckyDrops++;
     }
   }
   function payout(ball){
-    const binWidth=W/5,index=clamp(Math.floor(ball.x/binWidth),0,4),m=currentChamber().bins[index];
-    const magnetBonus=1+state.upgrades.magnet*.012*(index>=3?1.5:1);
+    const mapIndex=Number.isInteger(ball.mapIndex)?ball.mapIndex:state.currentChamber,u=mapUpgrades(mapIndex);
+    const binWidth=W/5,index=clamp(Math.floor(ball.x/binWidth),0,4),m=chambers[mapIndex].bins[index];
+    const magnetBonus=1+u.magnet*.012*(index>=3?1.5:1);
     const amount=ball.value*m*(1+state.cores*.1)*magnetBonus;
-    state.cash+=amount;state.runEarned+=amount;state.totalEarned+=amount;state.highestRun=Math.max(state.highestRun,state.runEarned);
+    addIncome(amount,mapIndex,false);
     for(let i=0;i<5;i++)state.particles.push({x:ball.x,y:H-25,vx:(Math.random()-.5)*75,vy:-30-Math.random()*75,life:.65,max:.65,color:ball.color});
   }
   function accrueParallelMaps(dt){
     for(let map=0;map<state.unlockedChambers;map++){
-      if(map===state.currentChamber)continue; // The selected map earns through visible ball physics.
+      if(map===state.currentChamber)continue;
+      const ms=mapState(map);if(ms.upgrades.autoTap>0)ms.autoTapClock=(ms.autoTapClock+dt*1000)%2000;
       const earned=mapIncomePerMinute(map)*dt/60;
-      if(earned>0){state.cash+=earned;state.runEarned+=earned;state.totalEarned+=earned;state.highestRun=Math.max(state.highestRun,state.runEarned);}
-      state.parallelDropFractions[map]=(state.parallelDropFractions[map]||0)+baseBpm()*dt/60;
-      const completed=Math.floor(state.parallelDropFractions[map]);
-      if(completed>0){state.drops+=completed;state.parallelDropFractions[map]-=completed;}
+      addIncome(earned,map,true);
+      ms.parallelDropFraction+=baseBpm(map)*dt/60;
+      const completed=Math.floor(ms.parallelDropFraction);
+      if(completed>0){ms.drops+=completed;ms.parallelDropFraction-=completed;}
     }
   }
 
   function physics(dt){
     accrueParallelMaps(dt);
+    const mapIndex=state.currentChamber,u=mapUpgrades(mapIndex),ms=mapState(mapIndex);
     state.spawnClock+=dt*1000;
-    if(state.spawnClock>=spawnInterval()){state.spawnClock%=spawnInterval();spawnBall();}
-    if(state.upgrades.autoTap>0){state.autoTapClock+=dt*1000;if(state.autoTapClock>=2000){state.autoTapClock-=2000;spawnBall(null,'autoDouble');}}
+    const interval=spawnInterval(mapIndex);
+    if(state.spawnClock>=interval){state.spawnClock%=interval;spawnBall();}
+    if(u.autoTap>0){ms.autoTapClock+=dt*1000;while(ms.autoTapClock>=2000){ms.autoTapClock-=2000;spawnBall(null,'autoDouble');}}
     const substeps=3,sub=dt/substeps;
     for(let s=0;s<substeps;s++){
       for(let i=state.balls.length-1;i>=0;i--){
         const b=state.balls[i];b.vy+=560*sub;
-        if(state.upgrades.magnet>0){const target=W*(.5+Math.sin((b.y+state.drops*8)/95)*.22);b.vx+=(target-b.x)*(.014*state.upgrades.magnet)*sub;}
+        if(u.magnet>0){const target=W*(.5+Math.sin((b.y+ms.drops*8)/95)*.22);b.vx+=(target-b.x)*(.014*u.magnet)*sub;}
         b.x+=b.vx*sub;b.y+=b.vy*sub;b.vx*=Math.pow(.998,sub*60);
         if(b.x<b.r+5){b.x=b.r+5;b.vx=Math.abs(b.vx)*.74;}
         if(b.x>W-b.r-5){b.x=W-b.r-5;b.vx=-Math.abs(b.vx)*.74;}
@@ -500,63 +511,96 @@
   }
 
   function saveGame(show=true){
-    try{state.lastSave=Date.now();const payload={...state,offlineRate:incomePerMinute(),balls:state.balls.slice(0,100),particles:[]};localStorage.setItem(SAVE_KEY,JSON.stringify(payload));if(show)showToast('Game saved successfully.');return true;}
-    catch(e){if(show)showToast('Save failed. Check your browser storage.');return false;}
+    try{
+      state.lastSave=Date.now();
+      const payload={...state,mapRates:chambers.map((_,i)=>i<state.unlockedChambers?mapIncomePerMinute(i):0),balls:state.balls.slice(0,100),particles:[]};
+      localStorage.setItem(SAVE_KEY,JSON.stringify(payload));if(show)showToast('Game saved successfully.');return true;
+    }catch(e){if(show)showToast('Save failed. Check your browser storage.');return false;}
   }
   function formatAway(ms){
     const total=Math.max(0,Math.floor(ms/1000)),hours=Math.floor(total/3600),minutes=Math.floor((total%3600)/60);
     if(hours>0)return `${hours} hr ${minutes} min`;
     return `${minutes} min`;
   }
-  function applyOffline(lastSave,savedRate){
-    const now=Date.now(),rawAway=Math.max(0,now-(Number(lastSave)||now));
-    // Offline cap by Dream Flow level: 8, 12, 16, 20, 24 and 26 hours.
-    const offlineCaps=[8,12,16,20,24,26];
-    const capHours=offlineCaps[clamp(state.upgrades.offline,0,5)];
-    const cap=capHours*60*60*1000;
-    const away=Math.min(rawAway,cap);
-    if(away<60000)return;
-    // Dream Flow: 50% at level 0, then +10 percentage points per level, up to 100%.
-    const efficiency=Math.min(1,.5+state.upgrades.offline*.1);
-    const rate=Number.isFinite(Number(savedRate))&&Number(savedRate)>0?Number(savedRate):incomePerMinute();
-    const earned=rate/60*(away/1000)*efficiency;
-    state.cash+=earned;state.runEarned+=earned;state.totalEarned+=earned;state.highestRun=Math.max(state.highestRun,state.runEarned);
-    offlineReport={earned,away,rawAway,cap,efficiency,rate};
+  function applyOffline(lastSave,savedRates){
+    const now=Date.now(),rawAway=Math.max(0,now-(Number(lastSave)||now)),offlineCaps=[8,12,16,20,24,26],rows=[];
+    let offlineTotal=0;
+    for(let i=0;i<state.unlockedChambers;i++){
+      const u=mapUpgrades(i),capHours=offlineCaps[clamp(u.offline,0,5)],cap=capHours*60*60*1000,away=Math.min(rawAway,cap);
+      const efficiency=Math.min(1,.5+u.offline*.1);
+      let rate=Number(savedRates?.[i]);
+      if(!(Number.isFinite(rate)&&rate>0))rate=mapIncomePerMinute(i);
+      const earned=rawAway>=60000&&away>0?rate/60*(away/1000)*efficiency:0;
+      if(earned>0){addIncome(earned,i,true);offlineTotal+=earned;}
+      rows.push({map:i,name:chambers[i].name,offlineEarned:earned,summaryEarned:mapState(i).pendingEarnings,efficiency,away,capHours,rate});
+    }
+    const totalPending=rows.reduce((sum,row)=>sum+row.summaryEarned,0);
+    if(offlineTotal>0||totalPending>0.01){
+      offlineReport={rawAway,offlineTotal,total:totalPending,rows:rows.map(row=>({...row,summaryEarned:mapState(row.map).pendingEarnings}))};
+    }
   }
   function showOfflineReport(){
     if(!offlineReport)return;
-    const r=offlineReport;
-    $('offlineTitle').textContent='Welcome back';
-    $('offlineText').textContent=`Your garden kept growing while you were away for ${formatAway(r.rawAway)}. ${formatAway(r.away)} were counted at ${Math.round(r.efficiency*100)}% offline efficiency.`;
-    $('offlineEarned').textContent=`+${fmt(r.earned)} ◈`;
-    $('offlineModal').classList.add('open');
-    offlineReport=null;
-    saveGame(false);
+    const r=offlineReport;$('offlineTitle').textContent='Welcome back';
+    $('offlineText').textContent=r.rawAway>=60000?`While you were away for ${formatAway(r.rawAway)}, every unlocked map kept earning with its own upgrades and Dream Flow level.`:'Your maps have earnings waiting from your previous session.';
+    $('offlineEarned').textContent=`+${fmt(r.total)} ◈`;
+    const breakdown=$('offlineBreakdown');breakdown.innerHTML='';
+    r.rows.forEach(row=>{
+      if(row.summaryEarned<=0.01)return;
+      const line=document.createElement('div');line.className='earnings-row';
+      const label=document.createElement('span');label.textContent=row.name;
+      const amount=document.createElement('strong');amount.textContent=`+${fmt(row.summaryEarned)} ◈`;
+      line.append(label,amount);breakdown.append(line);
+    });
+    $('offlineModal').classList.add('open');offlineReport=null;saveGame(false);
+  }
+  function claimOffline(){
+    for(let i=0;i<state.unlockedChambers;i++)mapState(i).pendingEarnings=0;
+    $('offlineModal').classList.remove('open');saveGame(false);updateChamberCards();
   }
   function loadGame(){
     try{
       const raw=localStorage.getItem(SAVE_KEY);if(!raw)return;
       const d=JSON.parse(raw);if(!d||typeof d!=='object')return;
       const num=(v,min=0)=>Math.max(min,Number(v)||0);
-      state.cash=num(d.cash);state.runEarned=num(d.runEarned);state.totalEarned=num(d.totalEarned);state.cores=Math.floor(num(d.cores));state.unlockedChambers=clamp(Math.floor(num(d.unlockedChambers,1)),1,chambers.length);state.currentChamber=clamp(Math.floor(num(d.currentChamber)),0,state.unlockedChambers-1);
-      state.drops=Math.floor(num(d.drops));state.luckyDrops=Math.floor(num(d.luckyDrops));state.highestRun=num(d.highestRun);state.claimed=Array.isArray(d.claimed)?[...new Set(d.claimed.filter(x=>milestones.some(m=>m.id===x)))]:[];state.autoTapClock=clamp(num(d.autoTapClock),0,1999);state.parallelDropFractions=Array.isArray(d.parallelDropFractions)?[0,1].map(i=>clamp(num(d.parallelDropFractions[i]),0,.999999)):[0,0];
-      upgradeDefs.forEach(def=>state.upgrades[def.id]=clamp(Math.floor(num(d.upgrades?.[def.id])),0,def.max));
+      state.cash=num(d.cash);state.runEarned=num(d.runEarned);state.totalEarned=num(d.totalEarned);state.cores=Math.floor(num(d.cores));
+      state.unlockedChambers=clamp(Math.floor(num(d.unlockedChambers,1)),1,chambers.length);state.currentChamber=clamp(Math.floor(num(d.currentChamber)),0,state.unlockedChambers-1);
+      state.highestRun=num(d.highestRun);state.spawnClock=clamp(num(d.spawnClock),0,2000);state.mapStates=[makeMapState(),makeMapState()];
+      if(Array.isArray(d.mapStates)){
+        d.mapStates.slice(0,2).forEach((saved,i)=>{
+          if(!saved||typeof saved!=='object')return;
+          upgradeDefs.forEach(def=>mapUpgrades(i)[def.id]=clamp(Math.floor(num(saved.upgrades?.[def.id])),0,def.max));
+          mapState(i).pendingEarnings=num(saved.pendingEarnings);mapState(i).drops=Math.floor(num(saved.drops));mapState(i).luckyDrops=Math.floor(num(saved.luckyDrops));mapState(i).parallelDropFraction=clamp(num(saved.parallelDropFraction),0,.999999);mapState(i).autoTapClock=clamp(num(saved.autoTapClock),0,1999);
+        });
+      }else{
+        // Migrate v1.0–v1.4 saves: keep the old shared upgrade levels on Obsidian.
+        // Aurora starts with its own fresh upgrade track, as requested.
+        upgradeDefs.forEach(def=>mapUpgrades(0)[def.id]=clamp(Math.floor(num(d.upgrades?.[def.id])),0,def.max));
+        mapState(0).drops=Math.floor(num(d.drops));mapState(0).luckyDrops=Math.floor(num(d.luckyDrops));mapState(0).parallelDropFraction=Array.isArray(d.parallelDropFractions)?clamp(num(d.parallelDropFractions[0]),0,.999999):0;mapState(0).autoTapClock=clamp(num(d.autoTapClock),0,1999);
+      }
       state.settings={motion:d.settings?.motion!==false};state.buyMode=['1','10','max'].includes(String(d.buyMode))?String(d.buyMode):'1';
-      if(Array.isArray(d.balls))state.balls=d.balls.slice(0,100).filter(b=>[b.x,b.y,b.vx,b.vy,b.r,b.value].every(Number.isFinite)).map(b=>({...b,autoBonus:b.autoBonus===true,trail:Array.isArray(b.trail)?b.trail.slice(-6):[]}));
+      if(Array.isArray(d.balls))state.balls=d.balls.slice(0,100).filter(b=>[b.x,b.y,b.vx,b.vy,b.r,b.value].every(Number.isFinite)).map(b=>({...b,mapIndex:state.currentChamber,autoBonus:b.autoBonus===true,trail:Array.isArray(b.trail)?b.trail.slice(-6):[]}));
       if(state.totalEarned>=chambers[1].unlock)state.unlockedChambers=2;
-      const oldSave=Number(d.lastSave)||Date.now();applyOffline(oldSave,d.offlineRate);state.lastSave=Date.now();
+      const savedRates=Array.isArray(d.mapRates)?d.mapRates:[null,null];
+      const oldSave=Number(d.lastSave)||Date.now();applyOffline(oldSave,savedRates);state.lastSave=Date.now();
     }catch(e){console.warn('Could not load saved game',e);showToast('The saved game could not be read.');}
   }
   function doPrestige(){
     const threshold=100000;if(state.runEarned<threshold)return;
     const gain=Math.max(1,Math.floor(Math.sqrt(state.runEarned/threshold)*1.5));pendingPrestige=gain;
-    $('prestigeText').textContent=`You receive ${gain} Gravity Core(s), granting +${gain*10}% permanent income. Your balance and regular upgrades will reset. Unlocked maps and achievements will remain.${state.upgrades.autoTap?' Auto Double will remain unlocked.':''}`;
+    $('prestigeText').textContent=`You receive ${gain} Gravity Core(s), granting +${gain*10}% permanent income. Regular upgrade levels on both maps will reset. Map unlocks and each map’s purchased Auto Double will remain.`;
     $('prestigeModal').classList.add('open');
   }
   function confirmPrestige(){
     if(!pendingPrestige)return;
-    state.cores+=pendingPrestige;state.cash=0;state.runEarned=0;const permanentAutoTap=state.upgrades.autoTap;state.upgrades={value:0,tempo:0,luck:0,mult:0,duo:0,offline:0,magnet:0,autoTap:permanentAutoTap};state.balls=[];state.particles=[];state.spawnClock=0;pendingPrestige=0;
-    $('prestigeModal').classList.remove('open');makePegs();renderChambers();updateUI(true);saveGame(false);showToast('New cycle started. Your Core bonus remains!');
+    state.cores+=pendingPrestige;state.cash=0;state.runEarned=0;
+    for(let i=0;i<chambers.length;i++){
+      const keepAutoDouble=mapState(i).upgrades.autoTap;
+      mapState(i).upgrades=defaultUpgrades();mapState(i).upgrades.autoTap=keepAutoDouble;
+      mapState(i).autoTapClock=0;mapState(i).pendingEarnings=0;
+    }
+    state.balls=[];state.particles=[];state.spawnClock=0;pendingPrestige=0;
+    $('prestigeModal').classList.remove('open');makePegs();renderChambers();updateUI(true);saveGame(false);showToast('New cycle started. Your map unlocks and Auto Double remain!');
   }
   function exportSave(){
     saveGame(false);const blob=new Blob([localStorage.getItem(SAVE_KEY)||'{}'],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='zen-idle-save.json';a.click();URL.revokeObjectURL(url);showToast('Save exported.');
@@ -568,10 +612,11 @@
   }
   function resetGame(){
     if(!confirm('Are you sure you want to delete all Zen Idle progress? This cannot be undone.'))return;
-    localStorage.removeItem(SAVE_KEY);state=defaultState();makePegs();renderChambers();renderUpgrades();renderMilestones();updateUI();$('settingsModal').classList.remove('open');showToast('A fresh save has been created.');
+    localStorage.removeItem(SAVE_KEY);state=defaultState();makePegs();renderChambers();renderUpgrades();updateUI();$('settingsModal').classList.remove('open');showToast('A fresh save has been created.');
   }
 
-  $('claimOffline').addEventListener('click',()=>$('offlineModal').classList.remove('open'));
+  $('claimOffline').addEventListener('click',claimOffline);
+  $('closeMapReturn').addEventListener('click',()=>$('mapReturnModal').classList.remove('open'));
   $('helpBtn').addEventListener('click',()=>$('helpModal').classList.add('open'));$('closeHelp').addEventListener('click',()=>$('helpModal').classList.remove('open'));
   $('prestigeBtn').addEventListener('click',doPrestige);$('confirmPrestige').addEventListener('click',confirmPrestige);$('cancelPrestige').addEventListener('click',()=>$('prestigeModal').classList.remove('open'));
   $('saveBtn').addEventListener('click',()=>saveGame(true));$('exportBtn').addEventListener('click',exportSave);
@@ -581,7 +626,7 @@
   document.querySelectorAll('.mode').forEach(btn=>btn.addEventListener('click',()=>{state.buyMode=btn.dataset.mode;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b===btn));renderUpgrades();saveGame(false);}));
   canvas.addEventListener('pointerdown',event=>{const rect=canvas.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width*W;spawnBall(clamp(x,18,W-18));showToast('Bonus ball launched.');});
   $('tapPrompt').addEventListener('click',event=>{event.stopPropagation();spawnBall(W/2);showToast('Bonus ball launched.');});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('settingsModal').classList.remove('open');$('prestigeModal').classList.remove('open');$('helpModal').classList.remove('open');}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('settingsModal').classList.remove('open');$('prestigeModal').classList.remove('open');$('helpModal').classList.remove('open');$('mapReturnModal').classList.remove('open');}});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveGame(false);});window.addEventListener('pagehide',()=>saveGame(false));
 
   loadGame();makePegs();$('motionToggle').checked=state.settings.motion;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.buyMode));renderChambers();renderUpgrades();updateUI();if(offlineReport)setTimeout(showOfflineReport,350);

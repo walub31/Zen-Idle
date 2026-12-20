@@ -1,7 +1,7 @@
 {
   "name": "Zen Idle \u2013 Gravity Garden",
   "short_name": "Zen Idle",
-  "description": "A calm gravity idle game with falling balls, upgrades and offline progress.",
+  "description": "A calm gravity idle game with two independent maps, upgrades and offline progress.",
   "lang": "en-US",
   "start_url": "./",
   "scope": "./",

@@ -1,6 +1,6 @@
-# Zen Idle – Gravity Garden (Version 1.4)
+# Zen Idle – Gravity Garden (Version 1.5)
 
-A small, self-contained gravity idle game. Balls fall through a peg field, bounce through payout zones and generate currency that can be reinvested into upgrades.
+A calm, self-contained gravity idle game. Balls fall through peg fields, bounce through payout zones and generate currency that can be reinvested into map-specific upgrades.
 
 ## Run locally
 
@@ -18,29 +18,29 @@ A small, self-contained gravity idle game. Balls fall through a peg field, bounc
 
 ## Gameplay
 
-- **Two maps:** Obsidian Garden is the starting map. Aurora Foundry unlocks at 25,000 lifetime earnings and has its own peg pattern, colors and payout multipliers.
-- **Ball upgrades:** Ball Energy, Gentle Current, Lucky Orbs, Resonance, Double Impulse, Dream Flow and Gravity Field.
-- **Dream Flow:** Offline efficiency is 50%, 60%, 70%, 80%, 90% and 100% at levels 0–5. The offline time cap grows from 8 to 26 hours (8, 12, 16, 20, 24 and 26 hours).
-- **Auto Double:** A 10,000,000 ◈ late-game upgrade available after Aurora Foundry unlocks. It launches a two-ball bonus burst every 2 seconds. It does not double every normal drop and remains unlocked after Prestige.
-- **Prestige:** At 100,000 ◈ earned in the current run, Prestige grants permanent Gravity Cores. Each Core adds 10% income. Unlocked maps, achievements and Auto Double are retained.
-- **Achievements:** Six milestones grant one-time rewards. Achievement claims are saved immediately and persist across restarts and Prestige.
-- **Tap bonus:** Tap the arena to launch an extra ball manually.
-- **Help:** The in-game Help & FAQ explains the main systems.
+- **Two maps:** Obsidian Garden is the starting map. Aurora Foundry unlocks at 25,000 ◈ lifetime earnings and has a different peg pattern and payout multipliers.
+- **Independent upgrades:** Each map has its own Ball Energy, Gentle Current, Lucky Orbs, Resonance, Double Impulse, Dream Flow, Gravity Field and Auto Double levels. Upgrading one map never upgrades the other. The currency balance is shared.
+- **Parallel production:** Every unlocked map continues earning while you play on the other. Switching back shows how much that map earned while you were away. These earnings are already added to the shared wallet.
+- **Dream Flow:** This upgrade is individual to each map. Offline efficiency is 50%, 60%, 70%, 80%, 90% and 100% at levels 0–5. The per-map offline time cap is 8, 12, 16, 20, 24 and 26 hours.
+- **Welcome back summary:** When the game is reopened, one summary shows combined earnings across all unlocked maps with a separate line for each map. Each map uses its own saved production rate, Dream Flow level and time cap.
+- **Auto Double:** A 10,000,000 ◈ end-game upgrade on each map, available after Aurora Foundry unlocks. It launches a two-ball bonus burst every 2 seconds on the map where it was purchased. It is retained through Prestige.
+- **Prestige:** At 100,000 ◈ earned in the current run, Prestige grants permanent Gravity Cores. Each Core adds 10% income. Map unlocks and purchased Auto Double levels are retained; other upgrades reset independently on each map.
+- **Tap bonus:** Tap the arena or the DOUBLE TAP button to launch an extra ball manually.
+- **Help:** The in-game English Help & FAQ explains the game systems.
 
 ## Saves and offline progress
 
-The game stores progress locally in the browser (`localStorage`). It automatically saves about every 12 seconds, when the page is hidden and when the player chooses Save Now. Offline income is calculated on the next launch using the last saved income rate and the current Dream Flow efficiency/time cap. The game does not need to run continuously while closed.
+The game stores progress locally in the browser (`localStorage`). It automatically saves about every 12 seconds, when the page is hidden and when the player chooses Save Now. Offline income is calculated separately for every unlocked map when the game is reopened. Saves are local to the browser/device, so export a backup before clearing browser data or switching devices.
 
-Use **Export Save** to create a JSON backup. Import a backup in Settings. Saves are local to the browser/device, so export a backup before clearing browser data or switching devices.
+Use **Export Save** to create a JSON backup. Import a backup in Settings.
+
+## Upgrade migration
+
+Existing v1.0–v1.4 saves are supported. Their previous shared upgrade levels are transferred to Obsidian Garden. Aurora Foundry starts with a fresh, independent upgrade track, as requested. Existing currency, lifetime earnings, map unlocks, Gravity Cores and the Obsidian upgrade progress are retained.
 
 ## Technical details
 
 - Plain HTML, CSS and JavaScript; no external dependencies.
 - Responsive layout for mobile and desktop.
 - PWA manifest and service worker for installability and offline asset caching on HTTPS hosting.
-- The service worker cache is versioned to `v1-4` so deployed clients can pick up the new release.
-
-
-## Parallel map production (v1.4)
-
-Both unlocked maps continue earning while the game is open. The selected map uses live ball physics; the other unlocked map accrues its expected income in the background simulation. The income/min display and offline estimate include all unlocked maps. The centered red-pulse DOUBLE TAP button launches a manual bonus ball.
+- Service worker cache is versioned to `v1-5`.
