@@ -1,5 +1,14 @@
 # Changelog
 
+## Version 1.4
+
+- Replaced the bottom hint with a centered, animated red-outline DOUBLE TAP button that launches a manual bonus ball. It sits above the payout-zone labels and does not cover the numbers.
+- Both unlocked maps now produce income simultaneously while the game is open. The selected map uses live physics; the inactive map accrues its expected production in the background simulation.
+- The income-per-minute display and offline earnings estimate include all unlocked maps.
+- Map cards identify the inactive unlocked map as running in the background.
+- Switching maps settles in-flight balls before changing the visible arena, avoiding lost ball value.
+- Preserved existing saves and Dream Flow settings.
+
 ## Version 1.3
 
 - Reduced progression to two distinct maps: Obsidian Garden and Aurora Foundry.

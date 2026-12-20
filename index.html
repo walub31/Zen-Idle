@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a0e13">
-  <meta name="description" content="Zen Idle – a calm gravity idle game with falling balls, upgrades and relaxing chambers.">
+  <meta name="description" content="Zen Idle – a calm gravity idle game with parallel map production, falling balls, upgrades and relaxing chambers.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Zen Idle">
@@ -50,7 +50,7 @@
     .live i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px #8be4c2a8;display:block}
     .canvas-wrap{padding:0 10px 10px;position:relative}
     canvas{display:block;width:100%;height:auto;aspect-ratio:390/650;border:1px solid #43505b;border-radius:14px;background:#29343c;touch-action:manipulation}
-    .drop-overlay{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);pointer-events:none;color:#d4e4e6;background:#101b22c9;border:1px solid #78918c66;padding:6px 10px;border-radius:99px;font-size:9px;font-weight:800;letter-spacing:.05em;white-space:nowrap;backdrop-filter:blur(8px)}
+    .drop-overlay{position:absolute;left:50%;top:43%;bottom:auto;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;pointer-events:auto;color:#fff0f0;background:linear-gradient(180deg,#29181dcc,#17151bdc);border:1.5px solid #ff6872;padding:9px 16px 8px;border-radius:13px;font-size:10px;font-weight:950;letter-spacing:.13em;white-space:nowrap;backdrop-filter:blur(8px);box-shadow:0 0 0 0 #ff596a55,0 5px 20px #0007;animation:doubleTapPulse 1.8s ease-in-out infinite;touch-action:manipulation}.drop-overlay strong{font-size:12px;line-height:1.1}.drop-overlay small{font-size:7px;letter-spacing:.09em;color:#ffc4c7;font-weight:800}@keyframes doubleTapPulse{0%,100%{border-color:#ff596a;box-shadow:0 0 0 0 #ff596a22,0 4px 16px #0006}50%{border-color:#ff9a9e;box-shadow:0 0 0 5px #ff596a20,0 0 19px #ff596a66,0 4px 16px #0006}}@media(prefers-reduced-motion:reduce){.drop-overlay{animation:none}}
     .arena-foot{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:0 12px 12px}
     .arena-stat{background:#0d151c;border:1px solid #293844;border-radius:11px;padding:8px 9px;min-width:0}
     .arena-stat span{display:block;color:#8da0af;font-size:8px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;white-space:nowrap}
@@ -122,7 +122,7 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#9be8c7" stroke-width="1.4"/><circle cx="12" cy="12" r="3.1" fill="#9be8c7"/><path d="M12 1.5v3.2M12 19.3v3.2M1.5 12h3.2M19.3 12h3.2" stroke="#9be8c7" stroke-width="1.3" stroke-linecap="round"/></svg></div>
       <div><h1>ZEN IDLE</h1><small>GRAVITY GARDEN</small></div>
-      <span class="version">V 1.3</span>
+      <span class="version">V 1.4</span>
     </div>
     <div class="top-right">
       <button class="icon-button" id="helpBtn" aria-label="Help and FAQ" title="Help and FAQ">?</button><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -139,8 +139,8 @@
 
   <div class="layout">
     <section class="panel arena-panel" aria-label="Ball arena">
-      <div class="arena-head"><div><div class="kicker" id="chamberKicker">MAP 01</div><div class="arena-title" id="chamberTitle">Obsidian Garden</div></div><div class="live"><i></i> SIMULATION RUNNING</div></div>
-      <div class="canvas-wrap"><canvas id="game" width="780" height="1300" aria-label="Falling balls in a peg field"></canvas><div class="drop-overlay">TAP THE FIELD = BONUS BALL</div></div>
+      <div class="arena-head"><div><div class="kicker" id="chamberKicker">MAP 01</div><div class="arena-title" id="chamberTitle">Obsidian Garden</div></div><div class="live"><i></i> <span id="simulationStatus">SIMULATION RUNNING</span></div></div>
+      <div class="canvas-wrap"><canvas id="game" width="780" height="1300" aria-label="Falling balls in a peg field"></canvas><button class="drop-overlay" id="tapPrompt" type="button"><strong>DOUBLE TAP</strong><small>TAP TO LAUNCH A BONUS BALL</small></button></div>
       <div class="arena-foot">
         <div class="arena-stat"><span>BALLS IN PLAY</span><strong id="activeBalls">0</strong></div>
         <div class="arena-stat"><span>VALUE PER BALL</span><strong id="ballValue">1 ◈</strong></div>
@@ -179,7 +179,7 @@
     </aside>
   </div>
 
-  <footer class="bottom-row"><span>ZEN IDLE · GRAVITY GARDEN · V 1.3</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
+  <footer class="bottom-row"><span>ZEN IDLE · GRAVITY GARDEN · V 1.4</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
@@ -190,7 +190,7 @@
       <section><h3>How to play</h3><p>Balls fall through the peg field and land in one of five payout zones. Each zone has its own multiplier. Tap anywhere inside the arena to drop an extra bonus ball.</p></section>
       <section><h3>Upgrades</h3><p>Use your ◈ to improve ball value, drop speed, lucky balls, payout multipliers, double drops and gravity steering. Use ×1, ×10 or MAX to choose how many levels to buy.</p></section>
       <section><h3>Dream Flow — offline earnings</h3><p>Dream Flow improves the income calculated while the game is closed. Level 0 starts at 50%. Each level adds 10 percentage points: Level 1 = 60%, Level 2 = 70%, Level 3 = 80%, Level 4 = 90%, Level 5 = 100%.</p><p>The offline time cap also grows: 8, 12, 16, 20, 24 and 26 hours. At Level 5, you receive 100% of your calculated production for up to 26 hours. The game does not need to stay open.</p></section>
-      <section><h3>The two maps</h3><p><strong>Obsidian Garden</strong> is your starting map, with a calm graphite look. <strong>Aurora Foundry</strong> unlocks when your lifetime earnings reach 25,000 ◈. It has a different peg layout, atmosphere and payout multipliers. You can switch between unlocked maps at any time.</p></section>
+      <section><h3>The two maps</h3><p><strong>Obsidian Garden</strong> is your starting map, with a calm graphite look. <strong>Aurora Foundry</strong> unlocks when your lifetime earnings reach 25,000 ◈. It has a different peg layout, atmosphere and payout multipliers. You can switch between unlocked maps at any time.</p><p><strong>Both unlocked maps keep producing income at the same time while the game is open.</strong> The selected map shows the live falling-ball animation. The other map keeps running in the background through a production simulation, so switching maps never pauses its income.</p></section>
       <section><h3>Auto Double</h3><p>Auto Double is a late-game upgrade. It becomes available after Aurora Foundry is unlocked and costs 10,000,000 ◈. Once purchased, it automatically triggers a two-ball bonus burst every 2 seconds. It does <strong>not</strong> permanently double every regular drop. Auto Double remains unlocked after Prestige.</p></section>
       <section><h3>Prestige</h3><p>After earning at least 100,000 ◈ in your current run, you can start Prestige. Your current balance and regular upgrade levels reset, while Gravity Cores grant a permanent +10% income each. Unlocked maps, completed milestones and Auto Double are kept.</p></section>
       <section><h3>Saving & offline progress</h3><p>Your save is stored in this browser and is saved automatically about every 12 seconds, when you leave the page and when you use Save Now. Offline earnings are calculated when you return, using your last saved production rate and Dream Flow level.</p><p>Use Export Save to create a backup. Import it from Settings to restore progress on this or another device. Browser data is local, so keep a backup before clearing it.</p></section>
@@ -261,7 +261,7 @@
     {id:'million',title:'Weightless',desc:'Earn 100,000 ◈ in total.',goal:100000,key:'lifetime',reward:5000},
     {id:'core',title:'Stardust',desc:'Earn your first Gravity Core.',goal:1,key:'cores',reward:10000}
   ];
-  const defaultState = () => ({cash:0,runEarned:0,totalEarned:0,cores:0,unlockedChambers:1,currentChamber:0,upgrades:{value:0,tempo:0,luck:0,mult:0,duo:0,offline:0,magnet:0,autoTap:0},claimed:[],drops:0,luckyDrops:0,highestRun:0,lastSave:Date.now(),balls:[],particles:[],spawnClock:0,settings:{motion:true},buyMode:'1',autoTapClock:0});
+  const defaultState = () => ({cash:0,runEarned:0,totalEarned:0,cores:0,unlockedChambers:1,currentChamber:0,upgrades:{value:0,tempo:0,luck:0,mult:0,duo:0,offline:0,magnet:0,autoTap:0},claimed:[],drops:0,luckyDrops:0,highestRun:0,lastSave:Date.now(),balls:[],particles:[],spawnClock:0,parallelDropFractions:[0,0],settings:{motion:true},buyMode:'1',autoTapClock:0});
   let state = defaultState();
   let lastFrame = performance.now(), uiClock = 0, saveClock = 0, toastTimer = 0;
   let pendingPrestige = 0;
@@ -275,8 +275,17 @@
   function valuePerBall(){return (1+state.upgrades.value*.9)*(1+state.upgrades.mult*.14)*(1+state.cores*.1);}
   function spawnInterval(){return Math.max(330,1450*Math.pow(.925,state.upgrades.tempo));}
   function baseBpm(){return 60000/spawnInterval()*(1+Math.min(.7,state.upgrades.duo*.055))+(state.upgrades.autoTap?60:0);}
-  function expectedMultiplier(){const b=currentChamber().bins;return b.reduce((a,v)=>a+v,0)/b.length;}
-  function incomePerMinute(){return baseBpm()*valuePerBall()*expectedMultiplier()*(1+state.upgrades.luck*.025)*(1+state.upgrades.magnet*.018);}
+  function expectedMultiplier(chamberIndex){
+    const bins=chambers[chamberIndex].bins;
+    return bins.reduce((sum,mult,index)=>sum+mult*(1+state.upgrades.magnet*.012*(index>=3?1.5:1)),0)/bins.length;
+  }
+  function mapIncomePerMinute(chamberIndex){
+    const luckyChance=Math.min(.35,state.upgrades.luck*.012);
+    const expectedBallValue=valuePerBall()*(1+2*luckyChance);
+    return baseBpm()*expectedBallValue*expectedMultiplier(chamberIndex)*(1+state.cores*.1);
+  }
+  function totalBallsPerMinute(){return baseBpm()*state.unlockedChambers;}
+  function incomePerMinute(){let total=0;for(let i=0;i<state.unlockedChambers;i++)total+=mapIncomePerMinute(i);return total;}
   function nextCost(def,level=state.upgrades[def.id]){return Math.floor(def.base*Math.pow(def.growth,level));}
   function bulkCost(def,count){let sum=0;for(let i=0;i<count;i++)sum+=nextCost(def,state.upgrades[def.id]+i);return sum;}
   function maxAffordable(def){let n=0,cost=0;while(state.upgrades[def.id]+n<def.max){const next=nextCost(def,state.upgrades[def.id]+n);if(cost+next>state.cash)break;cost+=next;n++;}return {n,cost};}
@@ -353,17 +362,17 @@
       const b=document.createElement('button');b.className='chamber'+(active?' active':'')+(!unlocked?' locked':'');b.disabled=!unlocked;
       const name=document.createElement('span');name.className='chamber-name';name.textContent=c.name;
       const desc=document.createElement('span');desc.className='chamber-desc';desc.textContent=c.desc;
-      const status=document.createElement('span');status.className='chamber-state';status.textContent=active?'● ACTIVE':unlocked?'SELECT':`At ${fmt(c.unlock)} ◈`;
+      const status=document.createElement('span');status.className='chamber-state';status.textContent=active?'● ACTIVE · LIVE':unlocked?'● RUNNING IN BACKGROUND':`At ${fmt(c.unlock)} ◈`;
       b.append(name,desc,status);if(unlocked)b.addEventListener('click',()=>selectChamber(c.id));host.append(b);
     });
   }
-  function selectChamber(id){if(id>=state.unlockedChambers||id===state.currentChamber)return;state.currentChamber=id;state.balls=[];makePegs();renderChambers();updateUI();saveGame(false);showToast(`Entered ${chambers[id].name}.`);}
+  function selectChamber(id){if(id>=state.unlockedChambers||id===state.currentChamber)return;for(const ball of state.balls)payout(ball);state.balls=[];state.currentChamber=id;makePegs();renderChambers();updateUI();saveGame(false);showToast(`Entered ${chambers[id].name}. Both maps keep producing.`);}
   function levelInfo(){
     let level=1,prev=0,next=250;
     while(state.runEarned>=next&&level<100){prev=next;level++;next=prev+Math.floor(250*Math.pow(1.48,level-1));}
     return {level,prev,next,progress:clamp((state.runEarned-prev)/(next-prev)*100,0,100)};
   }
-  function milestoneValue(m){switch(m.key){case'drops':return state.drops;case'lifetime':return state.totalEarned;case'bpm':return baseBpm();case'chambers':return state.unlockedChambers>1?1:0;case'cores':return state.cores;default:return 0;}}
+  function milestoneValue(m){switch(m.key){case'drops':return state.drops;case'lifetime':return state.totalEarned;case'bpm':return totalBallsPerMinute();case'chambers':return state.unlockedChambers>1?1:0;case'cores':return state.cores;default:return 0;}}
   function renderMilestones(){
     const host=$('milestoneList');host.innerHTML='';let done=0;
     milestones.forEach(m=>{
@@ -388,7 +397,7 @@
   }
   function updateUI(force=false){
     checkMilestones();
-    $('cash').textContent=fmt(state.cash)+' ◈';$('incomeMinute').textContent=fmt(incomePerMinute())+' ◈';$('lifetime').textContent=fmt(state.totalEarned)+' ◈';$('coreCount').textContent=fmt(state.cores)+' ✦';
+    $('cash').textContent=fmt(state.cash)+' ◈';$('incomeMinute').textContent=fmt(incomePerMinute())+' ◈';$('lifetime').textContent=fmt(state.totalEarned)+' ◈';$('coreCount').textContent=fmt(state.cores)+' ✦';$('simulationStatus').textContent=state.unlockedChambers>1?'2 MAPS LIVE':'SIMULATION RUNNING';
     const info=levelInfo();$('level').textContent=`Level ${info.level}`;$('progressText').textContent=`Level ${info.level} · ${fmt(state.runEarned-info.prev)} / ${fmt(info.next-info.prev)}`;$('progressFill').style.width=info.progress+'%';
     $('activeBalls').textContent=state.balls.length;$('ballValue').textContent=fmt(valuePerBall())+' ◈';$('dropCount').textContent=fmt(state.drops);
     $('chamberKicker').textContent=`MAP ${String(state.currentChamber+1).padStart(2,'0')}`;$('chamberTitle').textContent=currentChamber().name;
@@ -421,7 +430,19 @@
     state.cash+=amount;state.runEarned+=amount;state.totalEarned+=amount;state.highestRun=Math.max(state.highestRun,state.runEarned);
     for(let i=0;i<5;i++)state.particles.push({x:ball.x,y:H-25,vx:(Math.random()-.5)*75,vy:-30-Math.random()*75,life:.65,max:.65,color:ball.color});
   }
+  function accrueParallelMaps(dt){
+    for(let map=0;map<state.unlockedChambers;map++){
+      if(map===state.currentChamber)continue; // The selected map earns through visible ball physics.
+      const earned=mapIncomePerMinute(map)*dt/60;
+      if(earned>0){state.cash+=earned;state.runEarned+=earned;state.totalEarned+=earned;state.highestRun=Math.max(state.highestRun,state.runEarned);}
+      state.parallelDropFractions[map]=(state.parallelDropFractions[map]||0)+baseBpm()*dt/60;
+      const completed=Math.floor(state.parallelDropFractions[map]);
+      if(completed>0){state.drops+=completed;state.parallelDropFractions[map]-=completed;}
+    }
+  }
+
   function physics(dt){
+    accrueParallelMaps(dt);
     state.spawnClock+=dt*1000;
     if(state.spawnClock>=spawnInterval()){state.spawnClock%=spawnInterval();spawnBall();}
     if(state.upgrades.autoTap>0){state.autoTapClock+=dt*1000;if(state.autoTapClock>=2000){state.autoTapClock-=2000;spawnBall(null,'autoDouble');}}
@@ -518,7 +539,7 @@
       const d=JSON.parse(raw);if(!d||typeof d!=='object')return;
       const num=(v,min=0)=>Math.max(min,Number(v)||0);
       state.cash=num(d.cash);state.runEarned=num(d.runEarned);state.totalEarned=num(d.totalEarned);state.cores=Math.floor(num(d.cores));state.unlockedChambers=clamp(Math.floor(num(d.unlockedChambers,1)),1,chambers.length);state.currentChamber=clamp(Math.floor(num(d.currentChamber)),0,state.unlockedChambers-1);
-      state.drops=Math.floor(num(d.drops));state.luckyDrops=Math.floor(num(d.luckyDrops));state.highestRun=num(d.highestRun);state.claimed=Array.isArray(d.claimed)?[...new Set(d.claimed.filter(x=>milestones.some(m=>m.id===x)))]:[];state.autoTapClock=clamp(num(d.autoTapClock),0,1999);
+      state.drops=Math.floor(num(d.drops));state.luckyDrops=Math.floor(num(d.luckyDrops));state.highestRun=num(d.highestRun);state.claimed=Array.isArray(d.claimed)?[...new Set(d.claimed.filter(x=>milestones.some(m=>m.id===x)))]:[];state.autoTapClock=clamp(num(d.autoTapClock),0,1999);state.parallelDropFractions=Array.isArray(d.parallelDropFractions)?[0,1].map(i=>clamp(num(d.parallelDropFractions[i]),0,.999999)):[0,0];
       upgradeDefs.forEach(def=>state.upgrades[def.id]=clamp(Math.floor(num(d.upgrades?.[def.id])),0,def.max));
       state.settings={motion:d.settings?.motion!==false};state.buyMode=['1','10','max'].includes(String(d.buyMode))?String(d.buyMode):'1';
       if(Array.isArray(d.balls))state.balls=d.balls.slice(0,100).filter(b=>[b.x,b.y,b.vx,b.vy,b.r,b.value].every(Number.isFinite)).map(b=>({...b,autoBonus:b.autoBonus===true,trail:Array.isArray(b.trail)?b.trail.slice(-6):[]}));
@@ -559,6 +580,7 @@
   $('motionToggle').addEventListener('change',e=>{state.settings.motion=e.target.checked;saveGame(false);});$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',e=>importSave(e.target.files?.[0]));
   document.querySelectorAll('.mode').forEach(btn=>btn.addEventListener('click',()=>{state.buyMode=btn.dataset.mode;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b===btn));renderUpgrades();saveGame(false);}));
   canvas.addEventListener('pointerdown',event=>{const rect=canvas.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width*W;spawnBall(clamp(x,18,W-18));showToast('Bonus ball launched.');});
+  $('tapPrompt').addEventListener('click',event=>{event.stopPropagation();spawnBall(W/2);showToast('Bonus ball launched.');});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('settingsModal').classList.remove('open');$('prestigeModal').classList.remove('open');$('helpModal').classList.remove('open');}});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveGame(false);});window.addEventListener('pagehide',()=>saveGame(false));
 

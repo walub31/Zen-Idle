@@ -1,4 +1,4 @@
-# Zen Idle – Gravity Garden (Version 1.3)
+# Zen Idle – Gravity Garden (Version 1.4)
 
 A small, self-contained gravity idle game. Balls fall through a peg field, bounce through payout zones and generate currency that can be reinvested into upgrades.
 
@@ -38,4 +38,9 @@ Use **Export Save** to create a JSON backup. Import a backup in Settings. Saves 
 - Plain HTML, CSS and JavaScript; no external dependencies.
 - Responsive layout for mobile and desktop.
 - PWA manifest and service worker for installability and offline asset caching on HTTPS hosting.
-- The service worker cache is versioned to `v1-3` so deployed clients can pick up the new release.
+- The service worker cache is versioned to `v1-4` so deployed clients can pick up the new release.
+
+
+## Parallel map production (v1.4)
+
+Both unlocked maps continue earning while the game is open. The selected map uses live ball physics; the other unlocked map accrues its expected income in the background simulation. The income/min display and offline estimate include all unlocked maps. The centered red-pulse DOUBLE TAP button launches a manual bonus ball.
