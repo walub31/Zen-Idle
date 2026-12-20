@@ -1,4 +1,4 @@
-# Zen Idle – Gravity Garden (Version 1.6)
+# Zen Idle – Orbital (Version 1.7)
 
 A calm, self-contained gravity idle game. Balls fall through peg fields, bounce through payout zones and generate currency that can be reinvested into map-specific upgrades.
 
@@ -43,7 +43,7 @@ Existing v1.0–v1.4 saves are supported. Their previous shared upgrade levels a
 - Plain HTML, CSS and JavaScript; no external dependencies.
 - Responsive layout for mobile and desktop.
 - PWA manifest and service worker for installability and offline asset caching on HTTPS hosting.
-- Service worker cache is versioned to `v1-6`.
+- Service worker cache is versioned to `v1-7`.
 
 ## Mobile zoom lock (v1.6)
 
@@ -51,3 +51,12 @@ Existing v1.0–v1.4 saves are supported. Their previous shared upgrade levels a
 - Disables browser pinch zoom and double-tap zoom gestures while preserving normal game taps and vertical page scrolling.
 - iOS gesture events and multi-touch pinch gestures are prevented as an additional Safari safeguard.
 - Device-level accessibility zoom settings may still override page-level controls.
+
+
+## Version 1.7 — Zen Idle: Orbital
+
+- Renamed the game identity to **Zen Idle – Orbital** across the browser title, app manifest, header and footer.
+- Removed the old “Gravity Garden” subtitle.
+- Refined the top header with a smoother framed surface, a cleaner brand lockup, a subtle orbital logo motion and tighter mobile sizing.
+- Updated the visible version label and service-worker cache to v1.7.
+- Core gameplay, map economies, upgrades, offline production and saves remain unchanged.

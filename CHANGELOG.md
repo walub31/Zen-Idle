@@ -1,5 +1,14 @@
 # Changelog
 
+## Version 1.7 — Zen Idle: Orbital
+
+- Renamed the game from “Zen Idle · Gravity Garden” to **Zen Idle – Orbital**.
+- Removed the “Gravity Garden” subtitle from the top header.
+- Redesigned the header with a smoother framed background, a cleaner title/edition lockup and a subtle orbital logo animation.
+- Tightened header spacing and typography for narrow iPhone screens while keeping the version badge and wallet visible.
+- Updated the PWA name, browser title, footer and service-worker cache to v1.7.
+- Preserved all gameplay systems, map-specific upgrades, offline income and existing save data.
+
 ## Version 1.6
 
 - Locked the game viewport to its designed scale on mobile devices.
