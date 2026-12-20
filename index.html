@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e13">
+  <meta name="description" content="Zen Idle – ein ruhiges Gravity-Idle-Spiel mit fallenden Kugeln, Upgrades und neuen Kammern.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Zen Idle">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Zen Idle · Gravity Garden</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#090d12; --bg2:#101720; --panel:#121a23; --panel2:#17222d;
+      --line:#283746; --line2:#35485a; --text:#edf4f7; --muted:#91a2b2;
+      --mint:#8be4c2; --mint2:#57cfa2; --gold:#f2d18a; --blue:#91c7ef;
+      --violet:#c3a9f6; --pink:#f3a5bd; --shadow:0 18px 48px #0005;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    body{padding:max(12px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% -18%,#324b613c,transparent 52%),linear-gradient(180deg,#0d131b 0%,#090d12 62%)}
+    button{font:inherit;cursor:pointer} button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+    .app{max-width:1120px;margin:0 auto}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 2px 15px}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#2c4650,#17232d);border:1px solid #49616a;box-shadow:inset 0 1px #ffffff18,0 8px 22px #0005;flex:none}
+    .brand-mark svg{width:25px;height:25px}
+    .brand h1{font-size:19px;letter-spacing:.09em;font-weight:850;margin:0;line-height:1.05}
+    .brand small{display:block;color:#9eb0bd;font-size:9px;letter-spacing:.2em;font-weight:800;margin-top:5px}
+    .version{border:1px solid #3d5661;color:#b9d1d2;background:#14242a;border-radius:50px;padding:5px 8px;font-size:9px;letter-spacing:.12em;font-weight:850;margin-left:2px;white-space:nowrap}
+    .top-right{display:flex;align-items:center;gap:9px}
+    .wallet{background:linear-gradient(180deg,#1d2a32,#141e26);border:1px solid #40525c;border-radius:13px;padding:8px 12px;text-align:right;min-width:110px;box-shadow:0 7px 20px #0003}
+    .wallet-label{color:var(--muted);font-size:8px;text-transform:uppercase;letter-spacing:.16em;font-weight:850}
+    .wallet-value{font-size:18px;color:var(--gold);font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+    .icon-button{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:12px;background:#17222b;color:#b8cbd5;font-size:16px}
+    .stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 13px}
+    .stat{padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:#111923b8;min-width:0}
+    .stat span{display:block;color:var(--muted);font-size:8px;text-transform:uppercase;letter-spacing:.13em;font-weight:800;white-space:nowrap}
+    .stat strong{display:block;margin-top:4px;font-size:14px;font-weight:850;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);gap:14px;align-items:start}
+    .panel{border:1px solid var(--line);background:linear-gradient(180deg,#17222cfa,#101820fa);border-radius:19px;box-shadow:var(--shadow);overflow:hidden}
+    .arena-panel{position:relative}
+    .arena-head{display:flex;align-items:center;justify-content:space-between;padding:14px 15px 11px;gap:10px}
+    .kicker{color:#8fa4b2;font-size:8px;letter-spacing:.19em;font-weight:900;text-transform:uppercase}
+    .arena-title{font-size:15px;font-weight:850;margin-top:3px}
+    .live{display:flex;align-items:center;gap:6px;color:#a8c0bc;font-size:9px;font-weight:800;white-space:nowrap}
+    .live i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px #8be4c2a8;display:block}
+    .canvas-wrap{padding:0 10px 10px;position:relative}
+    canvas{display:block;width:100%;height:auto;aspect-ratio:390/650;border:1px solid #43505b;border-radius:14px;background:#29343c;touch-action:manipulation}
+    .drop-overlay{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);pointer-events:none;color:#d4e4e6;background:#101b22c9;border:1px solid #78918c66;padding:6px 10px;border-radius:99px;font-size:9px;font-weight:800;letter-spacing:.05em;white-space:nowrap;backdrop-filter:blur(8px)}
+    .arena-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:0 12px 12px}
+    .arena-stat{background:#0d151c;border:1px solid #293844;border-radius:11px;padding:8px 9px;min-width:0}
+    .arena-stat span{display:block;color:#8da0af;font-size:8px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;white-space:nowrap}
+    .arena-stat strong{display:block;margin-top:3px;font-size:13px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+    .side{display:flex;flex-direction:column;gap:12px;min-width:0}
+    .section-head{padding:14px 15px 10px;display:flex;align-items:end;justify-content:space-between;gap:9px}
+    .section-head h2{margin:3px 0 0;font-size:17px;letter-spacing:-.03em}
+    .subtle{font-size:9px;color:var(--muted)}
+    .buy-modes{display:flex;gap:5px;padding:0 12px 10px}
+    .mode{flex:1;padding:7px 5px;border:1px solid #354554;border-radius:9px;background:#111a22;color:#9baebc;font-size:9px;font-weight:850}
+    .mode.active{background:#20342f;border-color:#528d78;color:#a6f1d0}
+    .upgrade-list{display:flex;flex-direction:column;gap:7px;padding:0 11px 12px}
+    .upgrade{display:grid;grid-template-columns:39px minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px;background:linear-gradient(180deg,#1c2933,#17212b);border:1px solid #2e404e;border-radius:13px;transition:border-color .15s,transform .15s}
+    .upgrade:active{transform:scale(.995)}
+    .upgrade-icon{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;background:#263743;border:1px solid #3b5360;font-size:17px;color:#d3e6e5}
+    .upgrade h3{margin:0;font-size:11px;font-weight:850}
+    .upgrade p{margin:3px 0 0;color:#9aabba;font-size:9px;line-height:1.35}
+    .upgrade-meta{margin-top:5px;color:#bdd2d5;font-size:8px;letter-spacing:.05em;font-weight:850}
+    .buy{min-width:88px;border:1px solid #5b9b80;border-radius:10px;padding:8px 7px;background:linear-gradient(180deg,#a4f0ce,#6dd9ac);color:#082016;font-size:9px;font-weight:950;box-shadow:0 4px 13px #66dba51b}
+    .buy small{display:block;font-size:8px;margin-top:2px;opacity:.82}
+    .buy:disabled{background:#303c46;color:#81909b;border-color:#44515b;box-shadow:none;cursor:not-allowed}
+    .lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .chamber-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 11px 12px}
+    .chamber{padding:10px;border:1px solid #314452;border-radius:12px;background:#15212b;text-align:left;color:var(--text);min-width:0}
+    .chamber.active{border-color:#7bb99e;background:linear-gradient(145deg,#20382f,#17262b);box-shadow:inset 0 0 0 1px #8be4c222}
+    .chamber.locked{opacity:.55;cursor:not-allowed}
+    .chamber-name{font-size:10px;font-weight:850;display:block}
+    .chamber-desc{font-size:8px;color:#9aabba;margin-top:4px;display:block;line-height:1.35}
+    .chamber-state{font-size:8px;color:#9de2c2;font-weight:850;margin-top:7px;display:block}
+    .progress-block{padding:13px 15px 14px}
+    .progress-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .progress-row strong{font-size:11px}.progress-row span{font-size:9px;color:var(--muted);font-variant-numeric:tabular-nums}
+    .progress-track{height:7px;background:#0b1117;border:1px solid #2c3b48;border-radius:99px;overflow:hidden;margin-top:9px}
+    .progress-fill{width:0;height:100%;background:linear-gradient(90deg,#79b9e8,#a8e7c7);border-radius:99px;transition:width .25s ease}
+    .prestige{padding:13px 15px 14px}
+    .prestige-top{display:flex;align-items:center;gap:9px}
+    .prestige-gem{width:33px;height:33px;border-radius:11px;display:grid;place-items:center;background:#302a46;border:1px solid #62527f;color:#dfcfff;font-size:16px}
+    .prestige h3{margin:0;font-size:12px}.prestige p{font-size:9px;line-height:1.5;color:var(--muted);margin:9px 0 11px}
+    .prestige button{width:100%;padding:10px;border:1px solid #62527f;border-radius:10px;background:linear-gradient(180deg,#3b3155,#29233c);color:#e0d2ff;font-size:10px;font-weight:900}
+    .prestige button:disabled{opacity:.45;cursor:not-allowed}
+    .milestone-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 11px 12px}
+    .milestone{padding:9px 10px;border:1px solid #2d3b47;border-radius:11px;background:#111a22;min-width:0}
+    .milestone.done{border-color:#477661;background:#172821}
+    .milestone strong{display:block;font-size:9px}.milestone span{display:block;margin-top:4px;font-size:8px;line-height:1.35;color:#9aabba}
+    .bottom-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:13px 3px 0;color:#718291;font-size:8px;letter-spacing:.08em;font-weight:750}
+    .bottom-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+    .text-btn{background:#111a22;border:1px solid #2c3c49;border-radius:9px;color:#a9bac5;padding:7px 9px;font-size:8px;font-weight:850}
+    .toast{position:fixed;z-index:20;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,18px);opacity:0;pointer-events:none;padding:10px 14px;border:1px solid #49606a;border-radius:12px;background:#17252e;color:#e8f4f3;box-shadow:0 10px 30px #0009;font-size:11px;font-weight:750;transition:.22s ease;max-width:calc(100vw - 28px);text-align:center}
+    .toast.show{transform:translate(-50%,0);opacity:1}
+    .modal-backdrop{position:fixed;inset:0;z-index:30;background:#03070bc9;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px)}
+    .modal-backdrop.open{display:flex}
+    .modal{width:min(100%,430px);border:1px solid #3a4d5b;border-radius:18px;background:linear-gradient(180deg,#1b2933,#111a22);box-shadow:0 24px 70px #000b;padding:18px}
+    .modal h2{margin:0;font-size:17px}.modal p{color:#a6b6c1;font-size:11px;line-height:1.55;margin:9px 0 15px}
+    .modal-actions{display:flex;gap:8px}.modal-actions button{flex:1;padding:10px;border-radius:10px;border:1px solid #405360;background:#17252f;color:#c5d5df;font-size:10px;font-weight:850}.modal-actions .primary{background:#8ee4c1;color:#092016;border-color:#8ee4c1}
+    .settings-list{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+    .setting-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:#111a22;border:1px solid #2c3c49;border-radius:11px;font-size:10px}
+    .setting-row button{border:1px solid #4d7e6a;background:#1a3028;color:#a8edca;border-radius:8px;padding:6px 10px;font-size:9px;font-weight:850}
+    .setting-row input{accent-color:#8be4c2}
+    @media(max-width:780px){.layout{grid-template-columns:1fr}.side{gap:10px}.arena-panel{position:relative}.lower-grid{grid-template-columns:1fr}.upgrade-list{display:grid;grid-template-columns:1fr 1fr}.upgrade{grid-template-columns:34px minmax(0,1fr);align-items:start;gap:7px}.upgrade-icon{width:32px;height:32px;font-size:15px}.upgrade-copy{min-height:67px}.buy{grid-column:1/-1;width:100%;display:flex;align-items:center;justify-content:center;gap:5px;padding:8px}.buy small{display:inline;margin:0}.stats-strip{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:390px){body{padding-left:8px;padding-right:8px}.brand h1{font-size:17px}.version{font-size:8px;padding:5px 6px}.wallet{min-width:93px;padding:7px 9px}.wallet-value{font-size:16px}.upgrade-list{grid-template-columns:1fr}.upgrade{grid-template-columns:37px minmax(0,1fr) auto;align-items:center}.upgrade-icon{width:35px;height:35px}.upgrade-copy{min-height:0}.buy{grid-column:auto;width:auto;display:block;min-width:78px}.buy small{display:block;margin-top:2px}}
+    @media(min-width:781px){.arena-panel{position:sticky;top:12px}.side{padding-bottom:10px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#9be8c7" stroke-width="1.4"/><circle cx="12" cy="12" r="3.1" fill="#9be8c7"/><path d="M12 1.5v3.2M12 19.3v3.2M1.5 12h3.2M19.3 12h3.2" stroke="#9be8c7" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+      <div><h1>ZEN IDLE</h1><small>GRAVITY GARDEN</small></div>
+      <span class="version">V 1.0</span>
+    </div>
+    <div class="top-right">
+      <button class="icon-button" id="settingsBtn" aria-label="Einstellungen" title="Einstellungen">⚙</button>
+      <div class="wallet"><div class="wallet-label">Dein Guthaben</div><div class="wallet-value" id="cash">0 ◈</div></div>
+    </div>
+  </header>
+
+  <section class="stats-strip" aria-label="Spielstatistik">
+    <div class="stat"><span>Verdienst / Minute</span><strong id="incomeMinute">0 ◈</strong></div>
+    <div class="stat"><span>Gesamt verdient</span><strong id="lifetime">0 ◈</strong></div>
+    <div class="stat"><span>Gravitationskerne</span><strong id="coreCount">0 ✦</strong></div>
+    <div class="stat"><span>Forschungsstufe</span><strong id="level">Stufe 1</strong></div>
+  </section>
+
+  <div class="layout">
+    <section class="panel arena-panel" aria-label="Kugel-Spielfeld">
+      <div class="arena-head"><div><div class="kicker" id="chamberKicker">KAMMER 01</div><div class="arena-title" id="chamberTitle">Basalt-Garten</div></div><div class="live"><i></i> SIMULATION LÄUFT</div></div>
+      <div class="canvas-wrap"><canvas id="game" width="780" height="1300" aria-label="Fallende Kugeln in einem Hindernisfeld"></canvas><div class="drop-overlay">ANTIPPEN = BONUS-KUGEL</div></div>
+      <div class="arena-foot">
+        <div class="arena-stat"><span>Kugeln im Feld</span><strong id="activeBalls">0</strong></div>
+        <div class="arena-stat"><span>Wert je Kugel</span><strong id="ballValue">1 ◈</strong></div>
+        <div class="arena-stat"><span>Abwürfe gesamt</span><strong id="dropCount">0</strong></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <div class="section-head"><div><div class="kicker">WEITERENTWICKLUNG</div><h2>Verbesserungen</h2></div><div class="subtle">Investiere in den Fluss</div></div>
+        <div class="buy-modes" role="group" aria-label="Kaufmenge"><button class="mode active" data-mode="1">×1</button><button class="mode" data-mode="10">×10</button><button class="mode" data-mode="max">MAX</button></div>
+        <div class="upgrade-list" id="upgradeList"></div>
+      </section>
+
+      <section class="panel progress-block">
+        <div class="progress-row"><strong>Forschungsfortschritt</strong><span id="progressText">Stufe 1 · 0 / 100</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head"><div><div class="kicker">NEUE UMGEBUNGEN</div><h2>Gravitationskammern</h2></div><div class="subtle">Wähle dein Feld</div></div>
+        <div class="chamber-list" id="chamberList"></div>
+      </section>
+
+      <div class="lower-grid">
+        <section class="panel prestige">
+          <div class="prestige-top"><div class="prestige-gem">✦</div><div><div class="kicker">DAUERHAFTER BONUS</div><h3>Gravitations-Prestige</h3></div></div>
+          <p>Beginne einen neuen Lauf und verwandle deinen Fortschritt in Gravitationskerne. Jeder Kern steigert deine Einnahmen dauerhaft um 10 %.</p>
+          <button id="prestigeBtn" disabled>Noch 100.000 ◈ bis Prestige</button>
+        </section>
+        <section class="panel">
+          <div class="section-head"><div><div class="kicker">KLEINE ETAPPEN</div><h2>Meilensteine</h2></div><div class="subtle" id="milestoneCount">0 / 6</div></div>
+          <div class="milestone-list" id="milestoneList"></div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="bottom-row"><span>ZEN IDLE · GRAVITY GARDEN · V 1.0</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">JETZT SPEICHERN</button><button class="text-btn" id="exportBtn">SPIELSTAND EXPORTIEREN</button></div></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal">
+    <h2 id="settingsTitle">Einstellungen</h2>
+    <p>Dein Fortschritt wird automatisch auf diesem Gerät gespeichert. Mit dem Export kannst du deinen Spielstand sichern oder auf ein anderes Gerät übertragen.</p>
+    <div class="settings-list">
+      <div class="setting-row"><span>Sanfte Animationen</span><label><input id="motionToggle" type="checkbox" checked> Aktiv</label></div>
+      <div class="setting-row"><span>Automatisches Speichern</span><strong>Aktiv</strong></div>
+      <div class="setting-row"><span>Spielstand importieren</span><button id="importBtn">DATEI WÄHLEN</button></div>
+      <div class="setting-row"><span>Spiel komplett zurücksetzen</span><button id="resetBtn">RESET</button></div>
+    </div>
+    <input id="importFile" type="file" accept="application/json,.json" hidden>
+    <div class="modal-actions"><button id="closeSettings">SCHLIESSEN</button><button class="primary" id="settingsSave">JETZT SPEICHERN</button></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="prestigeModal" role="dialog" aria-modal="true" aria-labelledby="prestigeTitle">
+  <div class="modal"><h2 id="prestigeTitle">Neuer Zyklus?</h2><p id="prestigeText">Deine Upgrades werden zurückgesetzt. Deine Gravitationskerne und die damit verbundenen dauerhaften Boni bleiben erhalten.</p><div class="modal-actions"><button id="cancelPrestige">WEITER SPIELEN</button><button class="primary" id="confirmPrestige">PRESTIGE STARTEN</button></div></div>
+</div>
+<script>
+(() => {
+  'use strict';
+  const SAVE_KEY = 'zenIdleGravityGarden_v1';
+  const W = 390, H = 650;
+  const $ = id => document.getElementById(id);
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+  const fmt = n => {
+    if (!Number.isFinite(n)) return '0';
+    if (Math.abs(n) < 1000) return n.toLocaleString('de-DE',{maximumFractionDigits:n<100?1:0});
+    const units = [['T',1e12],['B',1e9],['M',1e6],['K',1e3]];
+    for (const [label,scale] of units) if (n >= scale) return (n/scale).toLocaleString('de-DE',{maximumFractionDigits:2}) + label;
+    return '0';
+  };
+  const upgradeDefs = [
+    {id:'value',icon:'●',name:'Kugel-Energie',desc:'Erhöht den Grundwert jeder Kugel.',base:18,growth:1.48,max:100},
+    {id:'tempo',icon:'↯',name:'Sanfter Strom',desc:'Neue Kugeln starten häufiger.',base:55,growth:1.58,max:30},
+    {id:'luck',icon:'✧',name:'Glückskugeln',desc:'Erhöht die Chance auf seltene 3×-Kugeln.',base:110,growth:1.62,max:25},
+    {id:'mult',icon:'×',name:'Resonanz',desc:'Verstärkt jede Auszahlung zusätzlich.',base:190,growth:1.72,max:30},
+    {id:'duo',icon:'Ⅱ',name:'Doppelimpuls',desc:'Mit steigender Chance starten zwei Kugeln.',base:390,growth:1.82,max:12},
+    {id:'offline',icon:'◷',name:'Traumfluss',desc:'Mehr Einnahmen und längere Offline-Zeit.',base:300,growth:1.72,max:12},
+    {id:'magnet',icon:'⌁',name:'Gravitationsfeld',desc:'Lenkt Kugeln leicht zu höheren Zonen.',base:650,growth:1.9,max:15}
+  ];
+  const chambers = [
+    {id:0,name:'Basalt-Garten',short:'Basalt',desc:'Der ruhige Anfang.',unlock:0,bg:['#3b454d','#29343c','#161e25'],peg:'#b9c9d0',bins:[.55,.8,1,1.25,1.8]},
+    {id:1,name:'Frost-Kammer',short:'Frost',desc:'Kühle Bahnen, klare Wege.',unlock:25000,bg:['#344b5a','#263d4d','#14222f'],peg:'#b9d9e8',bins:[.5,.75,1.05,1.5,2.2]},
+    {id:2,name:'Prisma-Halle',short:'Prisma',desc:'Ein Spiel aus Licht und Winkel.',unlock:250000,bg:['#3e3654','#2b2941','#191c2c'],peg:'#d0b9ee',bins:[.45,.8,1.1,1.7,2.7]},
+    {id:3,name:'Aurora-Grotte',short:'Aurora',desc:'Der seltene Gravitationsgarten.',unlock:2500000,bg:['#244a48','#203b42','#12232b'],peg:'#a8e8d0',bins:[.4,.85,1.2,2,3.5]}
+  ];
+  const milestones = [
+    {id:'first',title:'Erster Impuls',desc:'Lass deine erste Kugel landen.',goal:1,key:'drops',reward:25},
+    {id:'hundred',title:'Kleine Sammlung',desc:'Verdiene insgesamt 1.000 ◈.',goal:1000,key:'lifetime',reward:100},
+    {id:'flow',title:'Im Fluss',desc:'Erreiche 50 Kugeln pro Minute.',goal:50,key:'bpm',reward:300},
+    {id:'chamber',title:'Neue Perspektive',desc:'Schalte die Frost-Kammer frei.',goal:1,key:'chambers',reward:750},
+    {id:'million',title:'Schwerelos',desc:'Verdiene insgesamt 100.000 ◈.',goal:100000,key:'lifetime',reward:5000},
+    {id:'core',title:'Sternenstaub',desc:'Erhalte deinen ersten Gravitationskern.',goal:1,key:'cores',reward:10000}
+  ];
+  const defaultState = () => ({cash:0,runEarned:0,totalEarned:0,cores:0,unlockedChambers:1,currentChamber:0,upgrades:{value:0,tempo:0,luck:0,mult:0,duo:0,offline:0,magnet:0},claimed:[],drops:0,luckyDrops:0,highestRun:0,lastSave:Date.now(),balls:[],particles:[],spawnClock:0,settings:{motion:true},buyMode:'1'});
+  let state = defaultState();
+  let lastFrame = performance.now(), uiClock = 0, saveClock = 0, toastTimer = 0;
+  let pendingPrestige = 0;
+  const canvas = $('game'), ctx = canvas.getContext('2d');
+  ctx.scale(canvas.width/W,canvas.height/H);
+  let pegs = [];
+  const ballColors = ['#83e2c2','#8ec8f4','#f4d28a','#f0a3bc','#bda5ef','#f2a47e'];
+
+  function currentChamber(){return chambers[state.currentChamber] || chambers[0];}
+  function valuePerBall(){return (1+state.upgrades.value*.9)*(1+state.upgrades.mult*.14)*(1+state.cores*.1);}
+  function spawnInterval(){return Math.max(330,1450*Math.pow(.925,state.upgrades.tempo));}
+  function baseBpm(){return 60000/spawnInterval()*(1+Math.min(.7,state.upgrades.duo*.055));}
+  function expectedMultiplier(){const b=currentChamber().bins;return b.reduce((a,v)=>a+v,0)/b.length;}
+  function incomePerMinute(){return baseBpm()*valuePerBall()*expectedMultiplier()*(1+state.upgrades.luck*.025)*(1+state.upgrades.magnet*.018);}
+  function nextCost(def,level=state.upgrades[def.id]){return Math.floor(def.base*Math.pow(def.growth,level));}
+  function bulkCost(def,count){let sum=0;for(let i=0;i<count;i++)sum+=nextCost(def,state.upgrades[def.id]+i);return sum;}
+  function maxAffordable(def){let n=0,cost=0;while(state.upgrades[def.id]+n<def.max){const next=nextCost(def,state.upgrades[def.id]+n);if(cost+next>state.cash)break;cost+=next;n++;}return {n,cost};}
+  function activeBuyCount(def){if(state.buyMode==='max')return maxAffordable(def).n;return Math.min(Number(state.buyMode),def.max-state.upgrades[def.id]);}
+  function showToast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300);}
+
+  function makePegs(){
+    pegs=[];
+    const rows=12, cols=9, dx=42, dy=39;
+    for(let row=0;row<rows;row++){
+      for(let col=0;col<cols;col++){
+        const offset=(row%2)*dx/2;
+        let x=23+col*dx+offset;
+        if(x>W-17)continue;
+        // Each chamber has a distinct, readable flow pattern.
+        if(state.currentChamber===1 && row%4===2 && col===4)continue;
+        if(state.currentChamber===2 && ((row+col)%7===0))continue;
+        if(state.currentChamber===3 && (row%3===0 && col%3===1))continue;
+        const y=95+row*dy;
+        pegs.push({x,y,r:row<2?5.3:5.7});
+      }
+    }
+  }
+  function unlockChambers(){
+    let changed=false;
+    chambers.forEach(c=>{if(state.totalEarned>=c.unlock && state.unlockedChambers<c.id+1){state.unlockedChambers=c.id+1;changed=true;}});
+    if(changed){renderChambers();showToast('Eine neue Gravitationskammer wurde freigeschaltet!');}
+  }
+  function renderUpgrades(){
+    const host=$('upgradeList');host.innerHTML='';
+    upgradeDefs.forEach(def=>{
+      const level=state.upgrades[def.id], maxed=level>=def.max, count=activeBuyCount(def);
+      const cost=state.buyMode==='max'?maxAffordable(def).cost:bulkCost(def,Math.max(1,count));
+      const canBuy=!maxed&&count>0&&state.cash>=cost;
+      const card=document.createElement('article');card.className='upgrade';
+      const icon=document.createElement('div');icon.className='upgrade-icon';icon.textContent=def.icon;
+      const copy=document.createElement('div');copy.className='upgrade-copy';
+      const title=document.createElement('h3');title.textContent=def.name;
+      const desc=document.createElement('p');desc.textContent=def.desc;
+      const meta=document.createElement('div');meta.className='upgrade-meta';meta.textContent=`LEVEL ${level} / ${def.max}`;
+      copy.append(title,desc,meta);
+      const button=document.createElement('button');button.className='buy';button.disabled=!canBuy;
+      button.innerHTML=maxed?'MAX':count===0?'MAX':`KAUFEN ×${count}<small>${fmt(cost)} ◈</small>`;
+      button.setAttribute('aria-label',`${def.name} verbessern`);button.addEventListener('click',()=>buyUpgrade(def.id));
+      card.append(icon,copy,button);host.append(card);
+    });
+  }
+  function updateUpgradeButtons(){
+    const buttons=$('upgradeList').querySelectorAll('button.buy');
+    if(buttons.length!==upgradeDefs.length){renderUpgrades();return;}
+    upgradeDefs.forEach((def,i)=>{
+      const level=state.upgrades[def.id],maxed=level>=def.max,count=activeBuyCount(def);
+      const cost=state.buyMode==='max'?maxAffordable(def).cost:bulkCost(def,Math.max(1,count));
+      buttons[i].disabled=maxed||count===0||state.cash<cost;
+      buttons[i].innerHTML=maxed?'MAX':count===0?'MAX':`KAUFEN ×${count}<small>${fmt(cost)} ◈</small>`;
+    });
+  }
+  function buyUpgrade(id){
+    const def=upgradeDefs.find(d=>d.id===id);if(!def)return;
+    const {n,cost}=state.buyMode==='max'?maxAffordable(def):{n:Math.min(Number(state.buyMode),def.max-state.upgrades[id]),cost:bulkCost(def,Math.min(Number(state.buyMode),def.max-state.upgrades[id]))};
+    if(n<=0||state.cash<cost)return;
+    state.cash-=cost;state.upgrades[id]+=n;
+    showToast(`${def.name}: +${n} Level`);renderUpgrades();updateUI();saveGame(false);
+  }
+  function renderChambers(){
+    const host=$('chamberList');host.innerHTML='';
+    chambers.forEach(c=>{
+      const unlocked=state.unlockedChambers>c.id,active=state.currentChamber===c.id;
+      const b=document.createElement('button');b.className='chamber'+(active?' active':'')+(!unlocked?' locked':'');b.disabled=!unlocked;
+      const name=document.createElement('span');name.className='chamber-name';name.textContent=c.name;
+      const desc=document.createElement('span');desc.className='chamber-desc';desc.textContent=c.desc;
+      const status=document.createElement('span');status.className='chamber-state';status.textContent=active?'● AKTIV':unlocked?'ÖFFNEN':`Ab ${fmt(c.unlock)} ◈`;
+      b.append(name,desc,status);if(unlocked)b.addEventListener('click',()=>selectChamber(c.id));host.append(b);
+    });
+  }
+  function selectChamber(id){if(id>=state.unlockedChambers||id===state.currentChamber)return;state.currentChamber=id;state.balls=[];makePegs();renderChambers();updateUI();saveGame(false);showToast(`${chambers[id].name} betreten.`);}
+  function levelInfo(){
+    let level=1,prev=0,next=250;
+    while(state.runEarned>=next&&level<100){prev=next;level++;next=prev+Math.floor(250*Math.pow(1.48,level-1));}
+    return {level,prev,next,progress:clamp((state.runEarned-prev)/(next-prev)*100,0,100)};
+  }
+  function milestoneValue(m){switch(m.key){case'drops':return state.drops;case'lifetime':return state.totalEarned;case'bpm':return baseBpm();case'chambers':return state.unlockedChambers>1?1:0;case'cores':return state.cores;default:return 0;}}
+  function renderMilestones(){
+    const host=$('milestoneList');host.innerHTML='';let done=0;
+    milestones.forEach(m=>{
+      const claimed=state.claimed.includes(m.id);
+      if(claimed)done++;
+      const item=document.createElement('div');item.className='milestone'+(claimed?' done':'');
+      const title=document.createElement('strong');title.textContent=(claimed?'✓ ':'')+m.title;
+      const desc=document.createElement('span');desc.textContent=claimed?'Belohnung abgeholt':`${m.desc} · ${fmt(m.reward)} ◈`;
+      item.append(title,desc);host.append(item);
+    });
+    $('milestoneCount').textContent=`${done} / ${milestones.length}`;
+  }
+  function checkMilestones(){
+    let changed=false;
+    milestones.forEach(m=>{
+      if(!state.claimed.includes(m.id)&&milestoneValue(m)>=m.goal){
+        state.claimed.push(m.id);state.cash+=m.reward;state.totalEarned+=m.reward;changed=true;
+        showToast(`Meilenstein erreicht: ${m.title} · +${fmt(m.reward)} ◈`);
+      }
+    });
+    if(changed)renderMilestones();
+  }
+  function updateUI(force=false){
+    checkMilestones();
+    $('cash').textContent=fmt(state.cash)+' ◈';$('incomeMinute').textContent=fmt(incomePerMinute())+' ◈';$('lifetime').textContent=fmt(state.totalEarned)+' ◈';$('coreCount').textContent=fmt(state.cores)+' ✦';
+    const info=levelInfo();$('level').textContent=`Stufe ${info.level}`;$('progressText').textContent=`Stufe ${info.level} · ${fmt(state.runEarned-info.prev)} / ${fmt(info.next-info.prev)}`;$('progressFill').style.width=info.progress+'%';
+    $('activeBalls').textContent=state.balls.length;$('ballValue').textContent=fmt(valuePerBall())+' ◈';$('dropCount').textContent=fmt(state.drops);
+    $('chamberKicker').textContent=`KAMMER ${String(state.currentChamber+1).padStart(2,'0')}`;$('chamberTitle').textContent=currentChamber().name;
+    const prestigeAt=100000;
+    const canPrestige=state.runEarned>=prestigeAt;
+    const gain=Math.max(1,Math.floor(Math.sqrt(state.runEarned/prestigeAt)*1.5));
+    $('prestigeBtn').disabled=!canPrestige;$('prestigeBtn').textContent=canPrestige?`Prestige starten · +${gain} Kern(e)`:`Noch ${fmt(prestigeAt-state.runEarned)} ◈ bis Prestige`;
+    if(force)renderUpgrades();else updateUpgradeButtons();
+    if(force)renderMilestones();
+  }
+
+  function spawnBall(xOverride=null){
+    const extra=state.upgrades.duo>0&&Math.random()<Math.min(.78,state.upgrades.duo*.055);
+    const count=extra?2:1;
+    for(let i=0;i<count;i++){
+      if(state.balls.length>=100)break;
+      const lucky=Math.random()<Math.min(.35,state.upgrades.luck*.012);
+      const color=lucky?'#fff0ad':ballColors[Math.floor(Math.random()*ballColors.length)];
+      const x=xOverride===null?W/2+(Math.random()-.5)*24:xOverride+(i?11:0);
+      state.balls.push({x:clamp(x,16,W-16),y:37-i*12,vx:(Math.random()-.5)*35,vy:16,r:lucky?7.2:6.2,color,lucky,value:valuePerBall()*(lucky?3:1),trail:[]});
+      state.drops++;
+      if(lucky)state.luckyDrops++;
+    }
+  }
+  function payout(ball){
+    const binWidth=W/5,index=clamp(Math.floor(ball.x/binWidth),0,4),m=currentChamber().bins[index];
+    const magnetBonus=1+state.upgrades.magnet*.012*(index>=3?1.5:1);
+    const amount=ball.value*m*(1+state.cores*.1)*magnetBonus;
+    state.cash+=amount;state.runEarned+=amount;state.totalEarned+=amount;state.highestRun=Math.max(state.highestRun,state.runEarned);
+    for(let i=0;i<5;i++)state.particles.push({x:ball.x,y:H-25,vx:(Math.random()-.5)*75,vy:-30-Math.random()*75,life:.65,max:.65,color:ball.color});
+  }
+  function physics(dt){
+    state.spawnClock+=dt*1000;
+    if(state.spawnClock>=spawnInterval()){state.spawnClock%=spawnInterval();spawnBall();}
+    const substeps=3,sub=dt/substeps;
+    for(let s=0;s<substeps;s++){
+      for(let i=state.balls.length-1;i>=0;i--){
+        const b=state.balls[i];b.vy+=560*sub;
+        if(state.upgrades.magnet>0){const target=W*(.5+Math.sin((b.y+state.drops*8)/95)*.22);b.vx+=(target-b.x)*(.014*state.upgrades.magnet)*sub;}
+        b.x+=b.vx*sub;b.y+=b.vy*sub;b.vx*=Math.pow(.998,sub*60);
+        if(b.x<b.r+5){b.x=b.r+5;b.vx=Math.abs(b.vx)*.74;}
+        if(b.x>W-b.r-5){b.x=W-b.r-5;b.vx=-Math.abs(b.vx)*.74;}
+        if(b.y<23){b.y=23;b.vy=Math.abs(b.vy)*.55;}
+        for(const p of pegs){const dx=b.x-p.x,dy=b.y-p.y,min=b.r+p.r,d2=dx*dx+dy*dy;if(d2<min*min&&d2>.0001){const d=Math.sqrt(d2),nx=dx/d,ny=dy/d;b.x=p.x+nx*(min+.35);b.y=p.y+ny*(min+.35);const dot=b.vx*nx+b.vy*ny;if(dot<0){b.vx-=1.78*dot*nx;b.vy-=1.78*dot*ny;}b.vx+=nx*8;}}
+        if(b.y>575&&b.y<637){const bw=W/5;for(let wall=1;wall<5;wall++){const wx=wall*bw;if(Math.abs(b.x-wx)<b.r+1&&b.y>582){const side=b.x<wx?-1:1;b.x=wx+side*(b.r+1);b.vx=side*Math.max(20,Math.abs(b.vx)*.58);}}}
+        b.trail.push({x:b.x,y:b.y});if(b.trail.length>6)b.trail.shift();
+        if(b.y>H-8){payout(b);state.balls.splice(i,1);}
+      }
+    }
+    for(let i=state.particles.length-1;i>=0;i--){const p=state.particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=110*dt;p.life-=dt;if(p.life<=0)state.particles.splice(i,1);}
+  }
+  function drawBackground(){
+    const chamber=currentChamber(),g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,chamber.bg[0]);g.addColorStop(.58,chamber.bg[1]);g.addColorStop(1,chamber.bg[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.save();ctx.globalAlpha=.095;ctx.strokeStyle='#c2d1d8';ctx.lineWidth=.6;for(let x=18;x<W;x+=39){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=18;y<H;y+=39){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}ctx.restore();
+    ctx.fillStyle='#0c131ac9';for(let y=110;y<552;y+=52){ctx.beginPath();ctx.moveTo(0,y-10);ctx.lineTo(13,y);ctx.lineTo(0,y+10);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(W,y-10);ctx.lineTo(W-13,y);ctx.lineTo(W,y+10);ctx.closePath();ctx.fill();}
+    const shade=ctx.createLinearGradient(0,0,0,H);shade.addColorStop(0,'#00000012');shade.addColorStop(1,'#00000072');ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);drawBackground();
+    ctx.fillStyle='#101820';ctx.strokeStyle='#82939d';ctx.globalAlpha=.92;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(W/2-28,13,56,22,8);ctx.fill();ctx.stroke();ctx.globalAlpha=1;
+    ctx.fillStyle='#a5b7c1';ctx.fillRect(W/2-13,34,26,3);
+    const pegColor=currentChamber().peg;
+    for(const p of pegs){ctx.beginPath();ctx.fillStyle='#0c141bcc';ctx.arc(p.x,p.y+1,p.r+2,0,Math.PI*2);ctx.fill();ctx.beginPath();const pg=ctx.createRadialGradient(p.x-1.6,p.y-2,1,p.x,p.y,p.r+1);pg.addColorStop(0,'#f1f7f8');pg.addColorStop(1,pegColor);ctx.fillStyle=pg;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}
+    ctx.fillStyle='#0c151d';ctx.fillRect(0,575,W,75);ctx.strokeStyle='#a8bac2';ctx.globalAlpha=.45;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,575);ctx.lineTo(W,575);ctx.stroke();
+    for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(i*W/5,579);ctx.lineTo(i*W/5,H);ctx.stroke();}ctx.globalAlpha=1;
+    currentChamber().bins.forEach((m,i)=>{const x=(i+.5)*W/5;ctx.textAlign='center';ctx.fillStyle=m>=1.8?'#a6ebc9':m>=1.2?'#b8d5e0':'#b8c4cc';ctx.font='900 12px system-ui';ctx.fillText(m.toFixed(2).replace('.',',')+'×',x,610);ctx.fillStyle='#8294a0';ctx.font='800 8px system-ui';ctx.fillText(m>=1.8?'AURORA':m>=1.2?'BONUS':'FLOW',x,625);});
+    ctx.strokeStyle='#d2e3e3';ctx.globalAlpha=.1;ctx.setLineDash([3,9]);ctx.beginPath();ctx.moveTo(W/2,43);ctx.lineTo(W/2,565);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+    for(const b of state.balls){if(state.settings.motion)b.trail.forEach((t,i)=>{ctx.globalAlpha=(i+1)/b.trail.length*.16;ctx.fillStyle=b.color;ctx.beginPath();ctx.arc(t.x,t.y,b.r*(i+1)/b.trail.length*.75,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;ctx.save();ctx.shadowBlur=b.lucky?20:12;ctx.shadowColor=b.color;const bg=ctx.createRadialGradient(b.x-b.r*.35,b.y-b.r*.42,1,b.x,b.y,b.r*1.35);bg.addColorStop(0,'#ffffff');bg.addColorStop(.22,b.color);bg.addColorStop(1,b.color+'99');ctx.fillStyle=bg;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();ctx.restore();ctx.strokeStyle='#ffffff88';ctx.lineWidth=1;ctx.beginPath();ctx.arc(b.x-b.r*.22,b.y-b.r*.22,b.r*.38,Math.PI*1.1,Math.PI*1.8);ctx.stroke();}
+    if(state.settings.motion){for(const p of state.particles){ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,Math.PI*2);ctx.fill();}}ctx.globalAlpha=1;
+  }
+
+  function saveGame(show=true){
+    try{state.lastSave=Date.now();const payload={...state,balls:state.balls.slice(0,100),particles:[]};localStorage.setItem(SAVE_KEY,JSON.stringify(payload));if(show)showToast('Spielstand sicher gespeichert.');return true;}
+    catch(e){if(show)showToast('Speichern fehlgeschlagen. Prüfe den Browserspeicher.');return false;}
+  }
+  function applyOffline(lastSave){
+    const now=Date.now(),rawAway=Math.max(0,now-(Number(lastSave)||now));
+    const cap=(4+state.upgrades.offline*1.5)*60*60*1000;
+    const away=Math.min(rawAway,cap);
+    if(away<60000)return;
+    const seconds=away/1000,efficiency=Math.min(.85,.25+state.upgrades.offline*.05);
+    const earned=incomePerMinute()/60*seconds*efficiency;
+    state.cash+=earned;state.runEarned+=earned;state.totalEarned+=earned;state.highestRun=Math.max(state.highestRun,state.runEarned);
+    setTimeout(()=>showToast(`Willkommen zurück · ${fmt(earned)} ◈ Offline verdient`),500);
+  }
+  function loadGame(){
+    try{
+      const raw=localStorage.getItem(SAVE_KEY);if(!raw)return;
+      const d=JSON.parse(raw);if(!d||typeof d!=='object')return;
+      const num=(v,min=0)=>Math.max(min,Number(v)||0);
+      state.cash=num(d.cash);state.runEarned=num(d.runEarned);state.totalEarned=num(d.totalEarned);state.cores=Math.floor(num(d.cores));state.unlockedChambers=clamp(Math.floor(num(d.unlockedChambers,1)),1,chambers.length);state.currentChamber=clamp(Math.floor(num(d.currentChamber)),0,state.unlockedChambers-1);
+      state.drops=Math.floor(num(d.drops));state.luckyDrops=Math.floor(num(d.luckyDrops));state.highestRun=num(d.highestRun);state.claimed=Array.isArray(d.claimed)?d.claimed.filter(x=>milestones.some(m=>m.id===x)):[];
+      upgradeDefs.forEach(def=>state.upgrades[def.id]=clamp(Math.floor(num(d.upgrades?.[def.id])),0,def.max));
+      state.settings={motion:d.settings?.motion!==false};state.buyMode=['1','10','max'].includes(String(d.buyMode))?String(d.buyMode):'1';
+      if(Array.isArray(d.balls))state.balls=d.balls.slice(0,100).filter(b=>[b.x,b.y,b.vx,b.vy,b.r,b.value].every(Number.isFinite)).map(b=>({...b,trail:Array.isArray(b.trail)?b.trail.slice(-6):[]}));
+      const oldSave=Number(d.lastSave)||Date.now();applyOffline(oldSave);state.lastSave=Date.now();
+    }catch(e){console.warn('Spielstand konnte nicht geladen werden',e);showToast('Gespeicherter Spielstand war nicht lesbar.');}
+  }
+  function doPrestige(){
+    const threshold=100000;if(state.runEarned<threshold)return;
+    const gain=Math.max(1,Math.floor(Math.sqrt(state.runEarned/threshold)*1.5));pendingPrestige=gain;
+    $('prestigeText').textContent=`Du erhältst ${gain} Gravitationskern(e) und damit dauerhaft +${gain*10}% Einnahmen. Guthaben und normale Upgrades werden zurückgesetzt. Freigeschaltete Kammern und Meilensteine bleiben erhalten.`;
+    $('prestigeModal').classList.add('open');
+  }
+  function confirmPrestige(){
+    if(!pendingPrestige)return;
+    state.cores+=pendingPrestige;state.cash=0;state.runEarned=0;state.upgrades={value:0,tempo:0,luck:0,mult:0,duo:0,offline:0,magnet:0};state.balls=[];state.particles=[];state.spawnClock=0;pendingPrestige=0;
+    $('prestigeModal').classList.remove('open');makePegs();renderChambers();updateUI(true);saveGame(false);showToast('Neuer Zyklus gestartet. Dein Kernbonus bleibt!');
+  }
+  function exportSave(){
+    saveGame(false);const blob=new Blob([localStorage.getItem(SAVE_KEY)||'{}'],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='zen-idle-spielstand.json';a.click();URL.revokeObjectURL(url);showToast('Spielstand exportiert.');
+  }
+  async function importSave(file){
+    if(!file)return;
+    try{const data=JSON.parse(await file.text());if(!data||typeof data!=='object'||!('cash'in data))throw new Error('invalid');localStorage.setItem(SAVE_KEY,JSON.stringify(data));location.reload();}
+    catch(e){showToast('Die Datei ist kein gültiger Zen-Idle-Spielstand.');}
+  }
+  function resetGame(){
+    if(!confirm('Möchtest du wirklich deinen gesamten Zen-Idle-Spielstand löschen? Dieser Schritt kann nicht rückgängig gemacht werden.'))return;
+    localStorage.removeItem(SAVE_KEY);state=defaultState();makePegs();renderChambers();renderUpgrades();renderMilestones();updateUI();$('settingsModal').classList.remove('open');showToast('Neuer Spielstand erstellt.');
+  }
+
+  $('prestigeBtn').addEventListener('click',doPrestige);$('confirmPrestige').addEventListener('click',confirmPrestige);$('cancelPrestige').addEventListener('click',()=>$('prestigeModal').classList.remove('open'));
+  $('saveBtn').addEventListener('click',()=>saveGame(true));$('exportBtn').addEventListener('click',exportSave);
+  $('settingsBtn').addEventListener('click',()=>$('settingsModal').classList.add('open'));$('closeSettings').addEventListener('click',()=>$('settingsModal').classList.remove('open'));$('settingsSave').addEventListener('click',()=>{saveGame(true);$('settingsModal').classList.remove('open');});$('resetBtn').addEventListener('click',resetGame);
+  $('motionToggle').addEventListener('change',e=>{state.settings.motion=e.target.checked;saveGame(false);});$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',e=>importSave(e.target.files?.[0]));
+  document.querySelectorAll('.mode').forEach(btn=>btn.addEventListener('click',()=>{state.buyMode=btn.dataset.mode;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b===btn));renderUpgrades();saveGame(false);}));
+  canvas.addEventListener('pointerdown',event=>{const rect=canvas.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width*W;spawnBall(clamp(x,18,W-18));showToast('Bonus-Kugel gestartet.');});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('settingsModal').classList.remove('open');$('prestigeModal').classList.remove('open');}});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveGame(false);});window.addEventListener('pagehide',()=>saveGame(false));
+
+  loadGame();makePegs();$('motionToggle').checked=state.settings.motion;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.buyMode));renderChambers();renderUpgrades();updateUI();
+  function frame(now){const dt=Math.min(.032,Math.max(0,(now-lastFrame)/1000));lastFrame=now;physics(dt);draw();uiClock+=dt;saveClock+=dt;if(uiClock>.25){uiClock=0;unlockChambers();updateUI();}if(saveClock>12){saveClock=0;saveGame(false);}requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+  if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA-Cache konnte nicht registriert werden',err)));
+})();
+</script>
+</body>
+</html>
