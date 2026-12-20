@@ -1,5 +1,14 @@
 # Changelog
 
+## Version 1.9.1 — Automatic PWA Updates
+- Added automatic service-worker update checks when the app launches, returns from another app, receives focus, and periodically while visible.
+- New service workers activate immediately; existing app sessions reload once under the new worker after saving the current game state.
+- The update process displays a brief “NEW VERSION FOUND · UPDATING…” notice.
+- Changed app-shell requests to network-first with offline cache fallback, so a published `index.html` is not stuck behind a stale cache while online.
+- Service-worker precaching now bypasses the browser HTTP cache, and registration uses `updateViaCache: none`.
+- Preserved localStorage saves and all v1.9 gameplay/economy behavior.
+
+
 ## Version 1.9
 - Rebalanced the economy for a more rewarding opening: the starting map now produces a little more often and early Ball Energy levels give a clearer payout increase.
 - Reworked upgrade prices and growth rates across Ball Energy, Gentle Current, Lucky Orbs, Resonance, Double Impulse, Dream Flow and Gravity Field. Early upgrades are easier to reach; costs compound more steadily for the mid- and late-game.

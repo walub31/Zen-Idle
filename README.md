@@ -1,4 +1,4 @@
-# Zen Idle — Orbital (Version 1.9)
+# Zen Idle — Orbital (Version 1.9.1)
 
 A calm, self-contained gravity idle game. Balls fall through peg fields, bounce through payout zones and generate currency that can be reinvested into map-specific upgrades.
 
@@ -9,6 +9,9 @@ A calm, self-contained gravity idle game. Balls fall through peg fields, bounce 
 - No external libraries, build tools or dependencies are required.
 
 ## Publish with GitHub Pages
+
+Upload all six project files to the repository root. The PWA now checks for updates on launch and whenever the installed app returns to the foreground, and reloads once automatically after a new service worker takes control. While online, the app shell is fetched network-first; offline launches continue using the cached shell. GitHub Pages deployment still needs time to finish before the new files are available at the URL.
+
 
 1. Open the existing `zen-idle` repository.
 2. Upload all files from this folder to the repository root, replacing the older versions: `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg`, `README.md` and `CHANGELOG.md`.
