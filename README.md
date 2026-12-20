@@ -1,37 +1,41 @@
-# Zen Idle – Gravity Garden (Version 1.2)
+# Zen Idle – Gravity Garden (Version 1.3)
 
-Ein eigenständiges, browserbasiertes Gravity-Idle-Spiel. Die Spielmechanik nutzt fallende Kugeln, Kollisionen mit Hindernissen, Auszahlungskammern, Upgrades und Offline-Fortschritt.
+A small, self-contained gravity idle game. Balls fall through a peg field, bounce through payout zones and generate currency that can be reinvested into upgrades.
 
-## Starten
+## Run locally
 
-- `index.html` in einem aktuellen Browser öffnen.
-- Für PWA-/Offline-Funktionen über HTTPS oder einen lokalen Webserver starten.
-- Das Spiel benötigt keine externen Bibliotheken und keine Build-Schritte.
+- Open `index.html` in a modern browser.
+- For PWA installation and offline caching, serve the folder over HTTPS (for example with GitHub Pages).
+- No external libraries, build tools or dependencies are required.
 
-## Auf GitHub Pages veröffentlichen
+## Publish with GitHub Pages
 
-1. Neues öffentliches oder privates Repository erstellen, z. B. `zen-idle`.
-2. Alle Dateien aus diesem Ordner in das Repository hochladen (`index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg`, `README.md`).
-3. Unter **Settings → Pages** als Quelle `Deploy from a branch` wählen.
-4. Branch `main`, Ordner `/ (root)` auswählen und speichern.
-5. Nach dem GitHub-Pages-Deployment ist das Spiel unter der angezeigten Pages-Adresse erreichbar.
+1. Create a repository named `zen-idle` (or your preferred name).
+2. Upload all files from this folder to the repository root: `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg`, `README.md` and `CHANGELOG.md`.
+3. Open **Settings → Pages**.
+4. Choose **Deploy from a branch**, select `main` and the `/ (root)` folder, then save.
+5. Open the Pages URL shown by GitHub.
 
-## Funktionen
+## Gameplay
 
-- Physikbasierte Kugeln mit Schwerkraft, Kollisionen, Trails und Auszahlungszonen.
-- Acht Upgrade-Linien mit Einzel-, Zehner- und MAX-Kauf.
-- Vier freischaltbare Gravitationskammern mit eigenen Peg-Mustern und Auszahlungen.
-- Glückskugeln, Doppelimpuls, Gravitationsfeld und den seltenen Echo-Tipper (verdoppelt jeden Abwurf).
-- Forschungsstufen, sechs Meilensteine und Prestige mit dauerhaftem Bonus.
-- Automatisches Speichern, manueller Export/Import und Offline-Einnahmen mit sichtbarer Rückkehr-Zusammenfassung.
-- PWA-Manifest und Service Worker für Installation und Offline-Caching auf HTTPS-Hosting.
+- **Two maps:** Obsidian Garden is the starting map. Aurora Foundry unlocks at 25,000 lifetime earnings and has its own peg pattern, colors and payout multipliers.
+- **Ball upgrades:** Ball Energy, Gentle Current, Lucky Orbs, Resonance, Double Impulse, Dream Flow and Gravity Field.
+- **Dream Flow:** Offline efficiency is 50%, 60%, 70%, 80%, 90% and 100% at levels 0–5. The offline time cap grows from 8 to 26 hours (8, 12, 16, 20, 24 and 26 hours).
+- **Auto Double:** A 10,000,000 ◈ late-game upgrade available after Aurora Foundry unlocks. It launches a two-ball bonus burst every 2 seconds. It does not double every normal drop and remains unlocked after Prestige.
+- **Prestige:** At 100,000 ◈ earned in the current run, Prestige grants permanent Gravity Cores. Each Core adds 10% income. Unlocked maps, achievements and Auto Double are retained.
+- **Achievements:** Six milestones grant one-time rewards. Achievement claims are saved immediately and persist across restarts and Prestige.
+- **Tap bonus:** Tap the arena to launch an extra ball manually.
+- **Help:** The in-game Help & FAQ explains the main systems.
 
-## Spielstand
+## Saves and offline progress
 
-Der Spielstand wird lokal im Browser (`localStorage`) gespeichert. Exportiere ihn über die Einstellungen oder die Fußzeile, bevor du Browserdaten löschst oder das Gerät wechselst.
+The game stores progress locally in the browser (`localStorage`). It automatically saves about every 12 seconds, when the page is hidden and when the player chooses Save Now. Offline income is calculated on the next launch using the last saved income rate and the current Dream Flow efficiency/time cap. The game does not need to run continuously while closed.
 
-## Technische Hinweise
+Use **Export Save** to create a JSON backup. Import a backup in Settings. Saves are local to the browser/device, so export a backup before clearing browser data or switching devices.
 
-- Reines HTML, CSS und JavaScript; keine externen Abhängigkeiten.
-- Zielplattformen: aktuelle mobile und Desktop-Browser.
-- Offline-Einnahmen werden beim nächsten Öffnen anhand der gespeicherten Zeit und der zuletzt gespeicherten Produktionsrate berechnet. Standardmäßig werden bis zu 8 Stunden angerechnet; das Zeitlimit steigt mit den Traumfluss-Stufen auf 8, 12, 16, 20, 24 und maximal 26 Stunden. Die Offline-Effizienz startet bei 50 % und steigt in 10-Prozentpunkten pro Stufe bis auf 100 % auf Stufe 5 (Stufen 0–5: 50 %, 60 %, 70 %, 80 %, 90 %, 100 %). Das Spiel simuliert nicht permanent im Hintergrund. Der Echo-Tipper ist ein sehr teures Endgame-Upgrade (10.000.000 ◈), das erst nach Freischaltung aller vier Kammern gekauft werden kann. Er verdoppelt jeden Abwurf und bleibt auch nach Prestige aktiv.
+## Technical details
+
+- Plain HTML, CSS and JavaScript; no external dependencies.
+- Responsive layout for mobile and desktop.
+- PWA manifest and service worker for installability and offline asset caching on HTTPS hosting.
+- The service worker cache is versioned to `v1-3` so deployed clients can pick up the new release.
