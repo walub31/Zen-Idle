@@ -126,7 +126,7 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#9be8c7" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="10.8" ry="4.2" transform="rotate(-34 12 12)" stroke="#9be8c7" stroke-width="1.05" opacity=".8"/><circle cx="12" cy="12" r="2.9" fill="#9be8c7"/><circle cx="20.4" cy="6.1" r="1.35" fill="#b9f4dc"/><path d="M12 1.5v2.1M12 20.4v2.1" stroke="#9be8c7" stroke-width="1.15" stroke-linecap="round"/></svg></div>
       <div class="brand-copy"><h1>ZEN IDLE</h1><small><span class="edition-dash">—</span> ORBITAL</small></div>
-      <span class="version">V 1.7</span>
+      <span class="version">V 1.8</span>
     </div>
     <div class="top-right">
       <button class="icon-button" id="helpBtn" aria-label="Help and FAQ" title="Help and FAQ">?</button><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -177,7 +177,7 @@
     </aside>
   </div>
 
-  <footer class="bottom-row"><span>ZEN IDLE · ORBITAL · V 1.7</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
+  <footer class="bottom-row"><span>ZEN IDLE · ORBITAL · V 1.8</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
@@ -188,10 +188,10 @@
       <section><h3>How to play</h3><p>Balls fall through the peg field and land in one of five payout zones. Each zone has its own multiplier. Tap the arena or the DOUBLE TAP button to launch an extra bonus ball.</p></section>
       <section><h3>Independent map upgrades</h3><p>Each map has its own upgrade levels, production speed, ball value, multipliers, Dream Flow and Auto Double. Upgrading Obsidian Garden does not upgrade Aurora Foundry. Your ◈ balance is shared, but every map must be upgraded separately.</p><p>Use ×1, ×10 or MAX to choose how many levels to buy for the currently selected map.</p></section>
       <section><h3>Two maps, two economies</h3><p><strong>Obsidian Garden</strong> is the starting map. <strong>Aurora Foundry</strong> unlocks at 25,000 ◈ lifetime earnings. Each map has a different peg layout and payout multipliers.</p><p>Every unlocked map continues producing income while you play on the other one. When you return to a map, its personal return summary shows how much it earned while you were away. The amount is already included in your shared balance.</p></section>
-      <section><h3>Dream Flow — offline earnings</h3><p>Dream Flow is upgraded separately on each map. Level 0 starts at 50%. Levels 1–5 provide 60%, 70%, 80%, 90% and 100% offline efficiency. The offline time cap grows from 8 to 26 hours: 8, 12, 16, 20, 24 and 26 hours.</p><p>When you return after closing the game, you receive one Welcome Back summary with the combined offline earnings from every unlocked map. Each map uses its own production rate, Dream Flow level and time cap.</p></section>
+      <section><h3>Dream Flow — offline earnings</h3><p>Dream Flow is upgraded separately on each map. Level 0 starts at 50%. Levels 1–5 provide 60%, 70%, 80%, 90% and 100% offline efficiency. The offline time cap grows from 8 to 26 hours: 8, 12, 16, 20, 24 and 26 hours.</p><p>When you return from another app or reopen the game, you receive one Welcome Back summary with the combined earnings from every unlocked map. Each map uses its own production rate, Dream Flow level and time cap.</p></section>
       <section><h3>Auto Double</h3><p>Auto Double is a late-game upgrade that costs 10,000,000 ◈ on each map. It automatically launches a two-ball bonus burst every 2 seconds on that map. It does not permanently double every regular drop. Auto Double remains unlocked through Prestige on each map where it was purchased.</p></section>
-      <section><h3>Prestige</h3><p>After earning at least 100,000 ◈ in the current run, Prestige grants permanent Gravity Cores. Each Core adds 10% income. Your map unlocks and purchased Auto Double upgrades remain, while the other upgrade levels reset separately on each map.</p></section>
-      <section><h3>Saving & offline progress</h3><p>Your progress is saved automatically about every 12 seconds, when you leave the page and when you use Save Now. Offline earnings are calculated separately for each unlocked map using its saved production rate, Dream Flow level and offline time cap.</p><p>Use Export Save to create a backup. Import it from Settings to restore progress on this or another device. Browser data is local, so keep a backup before clearing it.</p></section>
+      <section><h3>Prestige</h3><p>Prestige unlocks at 100,000 ◈ earned in the current run. Gravity Core rewards use a slightly progressive formula: floor((run earnings ÷ 100,000)^1.05). For example, 100,000 ◈ grants 1 Core, 400,000 ◈ grants 4 Cores and 1,000,000 ◈ grants 11 Cores. This makes a longer run slightly more rewarding than repeating the minimum Prestige over and over. Each Core adds 10% income. Your map unlocks and purchased Auto Double upgrades remain, while the other upgrade levels reset separately on each map.</p></section>
+      <section><h3>Saving & offline progress</h3><p>Your progress is saved automatically about every 12 seconds and immediately when the app goes into the background. When you return from another app (for example, WhatsApp), Zen Idle calculates the time away and shows a Welcome Back summary without requiring you to close and reopen the game. The same calculation also works after closing the app or restarting your phone.</p><p>Offline earnings are calculated separately for every unlocked map using its saved production rate, Dream Flow level and offline time cap. Use Export Save to create a backup. Import it from Settings to restore progress on this or another device. Browser data is local, so keep a backup before clearing it.</p></section>
     </div>
     <div class="modal-actions"><button class="primary" id="closeHelp">GOT IT</button></div>
   </div>
@@ -199,7 +199,7 @@
 
 <div class="modal-backdrop" id="offlineModal" role="dialog" aria-modal="true" aria-labelledby="offlineTitle">
   <div class="modal offline-modal">
-    <div class="kicker">YOUR GARDEN KEPT GROWING</div>
+    <div class="kicker">YOUR MAPS KEPT RUNNING</div>
     <h2 id="offlineTitle">Welcome back</h2>
     <div class="offline-amount" id="offlineEarned">+0 ◈</div>
     <p id="offlineText">Your maps kept generating income while you were away.</p>
@@ -277,7 +277,14 @@
   function currentChamber(){return chambers[state.currentChamber] || chambers[0];}
   function mapState(index=state.currentChamber){return state.mapStates[index] || state.mapStates[0];}
   function mapUpgrades(index=state.currentChamber){return mapState(index).upgrades;}
-  function valuePerBall(index=state.currentChamber){const u=mapUpgrades(index);return (1+u.value*.9)*(1+u.mult*.14)*(1+state.cores*.1);}
+  const PRESTIGE_THRESHOLD = 100000;
+  // Slightly convex rewards make a longer run more efficient than repeatedly resetting at the minimum.
+  // 100k -> 1 Core; 1M -> 11 Cores; 10M -> 125 Cores.
+  function prestigeCoreGain(runEarned){
+    if(!(runEarned>=PRESTIGE_THRESHOLD))return 0;
+    return Math.max(1,Math.floor(Math.pow(runEarned/PRESTIGE_THRESHOLD,1.05)+1e-10));
+  }
+  function valuePerBall(index=state.currentChamber){const u=mapUpgrades(index);return (1+u.value*.9)*(1+u.mult*.14);}
   function spawnInterval(index=state.currentChamber){return Math.max(330,1450*Math.pow(.925,mapUpgrades(index).tempo));}
   function baseBpm(index=state.currentChamber){const u=mapUpgrades(index);return 60000/spawnInterval(index)*(1+Math.min(.7,u.duo*.055))+(u.autoTap?60:0);}
   function expectedMultiplier(chamberIndex){
@@ -411,9 +418,9 @@
     $('cash').textContent=fmt(state.cash)+' ◈';$('incomeMinute').textContent=fmt(incomePerMinute())+' ◈';$('lifetime').textContent=fmt(state.totalEarned)+' ◈';$('coreCount').textContent=fmt(state.cores)+' ✦';$('simulationStatus').textContent=state.unlockedChambers>1?'2 MAPS LIVE':'SIMULATION RUNNING';
     const info=levelInfo();$('level').textContent=`Level ${info.level}`;$('progressText').textContent=`Level ${info.level} · ${fmt(state.runEarned-info.prev)} / ${fmt(info.next-info.prev)}`;$('progressFill').style.width=info.progress+'%';
     const u=mapUpgrades(),ms=mapState();
-    $('activeBalls').textContent=state.balls.length;$('ballValue').textContent=fmt(valuePerBall())+' ◈';$('dropCount').textContent=fmt(ms.drops);
+    $('activeBalls').textContent=state.balls.length;$('ballValue').textContent=fmt(valuePerBall()*(1+state.cores*.1))+' ◈';$('dropCount').textContent=fmt(ms.drops);
     $('chamberKicker').textContent=`MAP ${String(state.currentChamber+1).padStart(2,'0')}`;$('chamberTitle').textContent=currentChamber().name;$('upgradeMapKicker').textContent=`${currentChamber().name.toUpperCase()} · UPGRADES`;
-    const prestigeAt=100000,canPrestige=state.runEarned>=prestigeAt,gain=Math.max(1,Math.floor(Math.sqrt(state.runEarned/prestigeAt)*1.5));
+    const prestigeAt=PRESTIGE_THRESHOLD,canPrestige=state.runEarned>=prestigeAt,gain=prestigeCoreGain(state.runEarned);
     $('prestigeBtn').disabled=!canPrestige;$('prestigeBtn').textContent=canPrestige?`Prestige · +${gain} Core(s)`:`${fmt(prestigeAt-state.runEarned)} ◈ until Prestige`;
     const autoReady=upgradeUnlocked(upgradeDefs.find(d=>d.id==='autoTap'));$('doubleStatus').textContent=u.autoTap?'ACTIVE · 2 SEC':autoReady?'READY TO BUY':'LOCKED';
     if(force)renderUpgrades();else updateUpgradeButtons();
@@ -520,7 +527,7 @@
   function saveGame(show=true){
     try{
       state.lastSave=Date.now();
-      const payload={...state,mapRates:chambers.map((_,i)=>i<state.unlockedChambers?mapIncomePerMinute(i):0),balls:state.balls.slice(0,100),particles:[]};
+      const payload={...state,saveVersion:8,mapRates:chambers.map((_,i)=>i<state.unlockedChambers?mapIncomePerMinute(i):0),balls:state.balls.slice(0,100),particles:[]};
       localStorage.setItem(SAVE_KEY,JSON.stringify(payload));if(show)showToast('Game saved successfully.');return true;
     }catch(e){if(show)showToast('Save failed. Check your browser storage.');return false;}
   }
@@ -537,7 +544,7 @@
       const efficiency=Math.min(1,.5+u.offline*.1);
       let rate=Number(savedRates?.[i]);
       if(!(Number.isFinite(rate)&&rate>0))rate=mapIncomePerMinute(i);
-      const earned=rawAway>=60000&&away>0?rate/60*(away/1000)*efficiency:0;
+      const earned=rawAway>=1000&&away>0?rate/60*(away/1000)*efficiency:0;
       if(earned>0){addIncome(earned,i,true);offlineTotal+=earned;}
       rows.push({map:i,name:chambers[i].name,offlineEarned:earned,summaryEarned:mapState(i).pendingEarnings,efficiency,away,capHours,rate});
     }
@@ -549,7 +556,7 @@
   function showOfflineReport(){
     if(!offlineReport)return;
     const r=offlineReport;$('offlineTitle').textContent='Welcome back';
-    $('offlineText').textContent=r.rawAway>=60000?`While you were away for ${formatAway(r.rawAway)}, every unlocked map kept earning with its own upgrades and Dream Flow level.`:'Your maps have earnings waiting from your previous session.';
+    $('offlineText').textContent=r.rawAway>=1000?`While Zen Idle was in the background for ${formatAway(r.rawAway)}, every unlocked map kept earning with its own upgrades and Dream Flow level.`:'Your maps have earnings waiting from your previous session.';
     $('offlineEarned').textContent=`+${fmt(r.total)} ◈`;
     const breakdown=$('offlineBreakdown');breakdown.innerHTML='';
     r.rows.forEach(row=>{
@@ -570,6 +577,7 @@
       const raw=localStorage.getItem(SAVE_KEY);if(!raw)return;
       const d=JSON.parse(raw);if(!d||typeof d!=='object')return;
       const num=(v,min=0)=>Math.max(min,Number(v)||0);
+      const savedVersion=Number(d.saveVersion)||7;
       state.cash=num(d.cash);state.runEarned=num(d.runEarned);state.totalEarned=num(d.totalEarned);state.cores=Math.floor(num(d.cores));
       state.unlockedChambers=clamp(Math.floor(num(d.unlockedChambers,1)),1,chambers.length);state.currentChamber=clamp(Math.floor(num(d.currentChamber)),0,state.unlockedChambers-1);
       state.highestRun=num(d.highestRun);state.spawnClock=clamp(num(d.spawnClock),0,2000);state.mapStates=[makeMapState(),makeMapState()];
@@ -586,16 +594,21 @@
         mapState(0).drops=Math.floor(num(d.drops));mapState(0).luckyDrops=Math.floor(num(d.luckyDrops));mapState(0).parallelDropFraction=Array.isArray(d.parallelDropFractions)?clamp(num(d.parallelDropFractions[0]),0,.999999):0;mapState(0).autoTapClock=clamp(num(d.autoTapClock),0,1999);
       }
       state.settings={motion:d.settings?.motion!==false};state.buyMode=['1','10','max'].includes(String(d.buyMode))?String(d.buyMode):'1';
-      if(Array.isArray(d.balls))state.balls=d.balls.slice(0,100).filter(b=>[b.x,b.y,b.vx,b.vy,b.r,b.value].every(Number.isFinite)).map(b=>({...b,mapIndex:state.currentChamber,autoBonus:b.autoBonus===true,trail:Array.isArray(b.trail)?b.trail.slice(-6):[]}));
+      if(Array.isArray(d.balls)){
+        const legacyCoreValueFactor=savedVersion<8?(1+state.cores*.1):1;
+        state.balls=d.balls.slice(0,100).filter(b=>[b.x,b.y,b.vx,b.vy,b.r,b.value].every(Number.isFinite)).map(b=>({...b,value:b.value/legacyCoreValueFactor,mapIndex:Number.isInteger(b.mapIndex)?clamp(b.mapIndex,0,state.unlockedChambers-1):state.currentChamber,autoBonus:b.autoBonus===true,trail:Array.isArray(b.trail)?b.trail.slice(-6):[]}));
+      }
       if(state.totalEarned>=chambers[1].unlock)state.unlockedChambers=2;
-      const savedRates=Array.isArray(d.mapRates)?d.mapRates:[null,null];
+      const rawSavedRates=Array.isArray(d.mapRates)?d.mapRates:[null,null];
+      // Older versions accidentally baked the Core bonus into both ball value and payout rate.
+      const savedRates=savedVersion<8?rawSavedRates.map(rate=>Number(rate)>0?Number(rate)/(1+state.cores*.1):rate):rawSavedRates;
       const oldSave=Number(d.lastSave)||Date.now();applyOffline(oldSave,savedRates);state.lastSave=Date.now();
     }catch(e){console.warn('Could not load saved game',e);showToast('The saved game could not be read.');}
   }
   function doPrestige(){
-    const threshold=100000;if(state.runEarned<threshold)return;
-    const gain=Math.max(1,Math.floor(Math.sqrt(state.runEarned/threshold)*1.5));pendingPrestige=gain;
-    $('prestigeText').textContent=`You receive ${gain} Gravity Core(s), granting +${gain*10}% permanent income. Regular upgrade levels on both maps will reset. Map unlocks and each map’s purchased Auto Double will remain.`;
+    if(state.runEarned<PRESTIGE_THRESHOLD)return;
+    const gain=prestigeCoreGain(state.runEarned);pendingPrestige=gain;
+    $('prestigeText').textContent=`You receive ${gain} Gravity Core(s), granting +${gain*10}% permanent income. The reward grows slightly faster than your run earnings, so waiting longer can be more rewarding: 100,000 ◈ = 1 Core; 1,000,000 ◈ = 11 Cores. Regular map upgrades reset, while map unlocks and purchased Auto Double remain.`;
     $('prestigeModal').classList.add('open');
   }
   function confirmPrestige(){
@@ -643,7 +656,40 @@
     if (!event.target.closest('input, textarea, select')) event.preventDefault();
   }, {passive:false});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('settingsModal').classList.remove('open');$('prestigeModal').classList.remove('open');$('helpModal').classList.remove('open');$('mapReturnModal').classList.remove('open');}});
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveGame(false);});window.addEventListener('pagehide',()=>saveGame(false));
+  // iOS pauses an installed web app when the player switches to another app.
+  // Checkpoint on the way out, then calculate both maps immediately when the app becomes visible again.
+  let isBackgrounded=false,backgroundSnapshot=null;
+  function checkpointBackground(){
+    if(isBackgrounded)return;
+    isBackgrounded=true;
+    const rates=chambers.map((_,i)=>i<state.unlockedChambers?mapIncomePerMinute(i):0);
+    saveGame(false);
+    backgroundSnapshot={at:state.lastSave,rates};
+  }
+  function processBackgroundReturn(){
+    if(!isBackgrounded)return;
+    isBackgrounded=false;
+    const snapshot=backgroundSnapshot;backgroundSnapshot=null;
+    if(!snapshot)return;
+    const awayMs=Math.max(0,Date.now()-snapshot.at);
+    if(awayMs>=1000){
+      applyOffline(snapshot.at,snapshot.rates);
+      state.lastSave=Date.now();
+      updateUI(true);
+      if(offlineReport)showOfflineReport();
+      else saveGame(false);
+    }else{
+      saveGame(false);
+      updateUI();
+    }
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='hidden')checkpointBackground();
+    else if(document.visibilityState==='visible')processBackgroundReturn();
+  });
+  window.addEventListener('pagehide',checkpointBackground);
+  window.addEventListener('pageshow',()=>{if(document.visibilityState==='visible')processBackgroundReturn();});
+  window.addEventListener('focus',processBackgroundReturn);
 
   loadGame();makePegs();$('motionToggle').checked=state.settings.motion;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.buyMode));renderChambers();renderUpgrades();updateUI();if(offlineReport)setTimeout(showOfflineReport,350);
   function frame(now){const dt=Math.min(.032,Math.max(0,(now-lastFrame)/1000));lastFrame=now;physics(dt);draw();uiClock+=dt;saveClock+=dt;if(uiClock>.25){uiClock=0;unlockChambers();updateUI();}if(saveClock>12){saveClock=0;saveGame(false);}requestAnimationFrame(frame);}
