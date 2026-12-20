@@ -1,6 +1,6 @@
 # Changelog
 
-## Version 1.9.1 — Automatic PWA Updates
+## Version 1.9.2 — Automatic PWA Updates
 - Added automatic service-worker update checks when the app launches, returns from another app, receives focus, and periodically while visible.
 - New service workers activate immediately; existing app sessions reload once under the new worker after saving the current game state.
 - The update process displays a brief “NEW VERSION FOUND · UPDATING…” notice.
@@ -17,3 +17,10 @@
 - Kept the 100,000 ◈ Prestige minimum, progressive Core formula, +10% income per Core and Aurora Foundry unlock at 25,000 ◈ lifetime earnings.
 - Existing saves remain compatible. Older offline-rate snapshots are recalculated using the new v1.9 economy curve; cash, lifetime earnings, run earnings, cores, unlocked maps and per-map upgrade levels are preserved.
 - Updated the service-worker cache to v1.9.
+
+
+## 1.9.2 – Manual-confirm update prompt
+- Checks for updates on launch and foreground return, then every 30 seconds while visible.
+- Shows an in-app “NEW UPDATE AVAILABLE” banner when a new service worker is installed.
+- Player taps “UPDATE NOW” to activate the waiting worker and reload the app.
+- No forced reload while the player is using the current version.

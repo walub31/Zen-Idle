@@ -1,4 +1,4 @@
-# Zen Idle — Orbital (Version 1.9.1)
+# Zen Idle — Orbital (Version 1.9.2)
 
 A calm, self-contained gravity idle game. Balls fall through peg fields, bounce through payout zones and generate currency that can be reinvested into map-specific upgrades.
 
@@ -49,3 +49,7 @@ Use **Export Save** to create a JSON backup. Import it from Settings. Saves are 
 - Responsive layout for mobile and desktop.
 - PWA manifest and service worker for installability and offline asset caching on HTTPS hosting.
 - Service worker cache is versioned to `v1-9`.
+
+
+## Update behavior (v1.9.2)
+The app checks for a new service worker on launch, when returning to the foreground, and every 30 seconds while visible. A new version displays an in-app **UPDATE NOW** prompt. The update is activated and the page reloads only after the player taps the button.

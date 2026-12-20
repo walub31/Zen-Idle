@@ -98,6 +98,8 @@
     .help-modal{max-height:min(82vh,760px);overflow:hidden}.help-content{overflow:auto;max-height:58vh;padding-right:4px}.help-content section{padding:10px 0;border-bottom:1px solid #293945}.help-content h3{margin:0 0 5px;font-size:12px;color:#c9e8dd}.help-content p{margin:5px 0;color:#aab9c5;font-size:10px;line-height:1.55}.icon-button#helpBtn{font-weight:950;color:#a9efcf}.arena-stat strong#doubleStatus{font-size:10px;color:#a8e8c8}.bottom-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:13px 3px 0;color:#718291;font-size:8px;letter-spacing:.08em;font-weight:750}
     .bottom-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
     .text-btn{background:#111a22;border:1px solid #2c3c49;border-radius:9px;color:#a9bac5;padding:7px 9px;font-size:8px;font-weight:850}
+    .update-banner{position:fixed;z-index:60;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-18px);opacity:0;pointer-events:none;width:min(440px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid #8be4c2;border-radius:15px;background:linear-gradient(135deg,#1d342e,#14232b);box-shadow:0 14px 40px #000b;transition:opacity .2s ease,transform .2s ease}
+    .update-banner.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}.update-copy{flex:1;min-width:0}.update-copy strong{display:block;color:#d9ffed;font-size:12px;letter-spacing:.04em}.update-copy span{display:block;color:#a8c0bb;font-size:10px;margin-top:3px}.update-banner button{flex:none;border:0;border-radius:10px;background:#9be8c7;color:#10231b;padding:10px 12px;font-size:10px;font-weight:950;letter-spacing:.04em}
     .toast{position:fixed;z-index:20;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,18px);opacity:0;pointer-events:none;padding:10px 14px;border:1px solid #49606a;border-radius:12px;background:#17252e;color:#e8f4f3;box-shadow:0 10px 30px #0009;font-size:11px;font-weight:750;transition:.22s ease;max-width:calc(100vw - 28px);text-align:center}
     .toast.show{transform:translate(-50%,0);opacity:1}
     .modal-backdrop{position:fixed;inset:0;z-index:30;background:#03070bc9;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px)}
@@ -127,7 +129,7 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#9be8c7" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="10.8" ry="4.2" transform="rotate(-34 12 12)" stroke="#9be8c7" stroke-width="1.05" opacity=".8"/><circle cx="12" cy="12" r="2.9" fill="#9be8c7"/><circle cx="20.4" cy="6.1" r="1.35" fill="#b9f4dc"/><path d="M12 1.5v2.1M12 20.4v2.1" stroke="#9be8c7" stroke-width="1.15" stroke-linecap="round"/></svg></div>
       <div class="brand-copy"><h1>ZEN IDLE</h1><small><span class="edition-dash">—</span> ORBITAL</small></div>
-      <span class="version">V 1.9.1</span>
+      <span class="version">V 1.9.2</span>
     </div>
     <div class="top-right">
       <button class="icon-button" id="helpBtn" aria-label="Help and FAQ" title="Help and FAQ">?</button><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -181,8 +183,9 @@
     </aside>
   </div>
 
-  <footer class="bottom-row"><span>ZEN IDLE · ORBITAL · V 1.9.1</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
+  <footer class="bottom-row"><span>ZEN IDLE · ORBITAL · V 1.9.2</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
 </main>
+<div class="update-banner" id="updateBanner" role="status" aria-live="polite"><div class="update-copy"><strong>NEW UPDATE AVAILABLE</strong><span>A new version of Zen Idle is ready.</span></div><button id="updateNowBtn" type="button">UPDATE NOW</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
   <div class="modal help-modal">
@@ -718,34 +721,39 @@
   loadGame();makePegs();$('motionToggle').checked=state.settings.motion;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.buyMode));renderChambers();renderUpgrades();updateUI();if(offlineReport)setTimeout(showOfflineReport,350);
   function frame(now){const dt=Math.min(.032,Math.max(0,(now-lastFrame)/1000));lastFrame=now;physics(dt);draw();uiClock+=dt;saveClock+=dt;if(uiClock>.25){uiClock=0;unlockChambers();updateUI();}if(saveClock>12){saveClock=0;saveGame(false);}requestAnimationFrame(frame);}
   requestAnimationFrame(frame);
-  // PWA auto-update: check on launch, whenever the app returns to the foreground,
-  // and periodically while visible. The service worker reloads open clients on activation.
+  // PWA update prompt: check on launch/foreground and every 30 seconds while visible.
+  // A new version waits until the player taps UPDATE NOW; the current game is not interrupted.
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     let swRegistration = null;
-    let lastUpdateCheck = 0;
     let updateCheckPromise = null;
+    let reloadAfterUpdate = false;
+    const updateBanner = document.getElementById('updateBanner');
+    const updateNowBtn = document.getElementById('updateNowBtn');
 
-    async function checkForAppUpdate(force = false) {
-      const now = Date.now();
-      if (document.visibilityState === 'hidden') return;
-      if (!force && now - lastUpdateCheck < 20000) return;
-      if (updateCheckPromise) return updateCheckPromise;
-      lastUpdateCheck = now;
+    function showUpdatePrompt() {
+      updateBanner.classList.add('show');
+    }
+    function hideUpdatePrompt() {
+      updateBanner.classList.remove('show');
+    }
+    function watchInstallingWorker(worker) {
+      if (!worker) return;
+      worker.addEventListener('statechange', () => {
+        if (worker.state === 'installed' && navigator.serviceWorker.controller) showUpdatePrompt();
+      });
+    }
+    async function checkForAppUpdate() {
+      if (document.visibilityState !== 'visible' || updateCheckPromise) return updateCheckPromise;
       updateCheckPromise = (async () => {
         try {
           if (!swRegistration) {
-            swRegistration = await navigator.serviceWorker.register('./sw.js', {
-              updateViaCache: 'none'
-            });
+            swRegistration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+            swRegistration.addEventListener('updatefound', () => watchInstallingWorker(swRegistration.installing));
           }
-          // Explicit update() makes foreground returns check the published worker now,
-          // instead of waiting for the browser's periodic service-worker update schedule.
+          if (swRegistration.waiting && navigator.serviceWorker.controller) showUpdatePrompt();
           await swRegistration.update();
-          if (swRegistration.waiting && navigator.serviceWorker.controller) {
-            swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
-          }
+          if (swRegistration.waiting && navigator.serviceWorker.controller) showUpdatePrompt();
         } catch (err) {
-          // Offline use remains available; a later foreground check retries automatically.
           console.warn('Zen Idle update check failed; will retry:', err);
         } finally {
           updateCheckPromise = null;
@@ -754,15 +762,27 @@
       return updateCheckPromise;
     }
 
-    window.addEventListener('load', () => checkForAppUpdate(true), { once: true });
-    window.addEventListener('pageshow', () => checkForAppUpdate(true));
-    window.addEventListener('focus', () => checkForAppUpdate());
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') checkForAppUpdate(true);
+    updateNowBtn.addEventListener('click', () => {
+      if (!swRegistration || !swRegistration.waiting) {
+        hideUpdatePrompt();
+        checkForAppUpdate();
+        return;
+      }
+      updateNowBtn.disabled = true;
+      updateNowBtn.textContent = 'UPDATING…';
+      reloadAfterUpdate = true;
+      swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
     });
-    window.setInterval(() => {
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloadAfterUpdate) window.location.reload();
+    });
+    window.addEventListener('load', checkForAppUpdate, { once: true });
+    window.addEventListener('pageshow', checkForAppUpdate);
+    window.addEventListener('focus', checkForAppUpdate);
+    document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') checkForAppUpdate();
-    }, 180000);
+    });
+    window.setInterval(checkForAppUpdate, 30000);
   }
 })();
 </script>
