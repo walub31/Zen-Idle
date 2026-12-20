@@ -1,4 +1,4 @@
-# Zen Idle – Gravity Garden (Version 1.5)
+# Zen Idle – Gravity Garden (Version 1.6)
 
 A calm, self-contained gravity idle game. Balls fall through peg fields, bounce through payout zones and generate currency that can be reinvested into map-specific upgrades.
 
@@ -43,4 +43,11 @@ Existing v1.0–v1.4 saves are supported. Their previous shared upgrade levels a
 - Plain HTML, CSS and JavaScript; no external dependencies.
 - Responsive layout for mobile and desktop.
 - PWA manifest and service worker for installability and offline asset caching on HTTPS hosting.
-- Service worker cache is versioned to `v1-5`.
+- Service worker cache is versioned to `v1-6`.
+
+## Mobile zoom lock (v1.6)
+
+- Locks the page to the designed game scale on mobile browsers and installed PWAs.
+- Disables browser pinch zoom and double-tap zoom gestures while preserving normal game taps and vertical page scrolling.
+- iOS gesture events and multi-touch pinch gestures are prevented as an additional Safari safeguard.
+- Device-level accessibility zoom settings may still override page-level controls.

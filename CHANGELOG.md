@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 1.6
+
+- Locked the game viewport to its designed scale on mobile devices.
+- Disabled browser pinch-to-zoom and double-tap-to-zoom gestures, including iOS Safari gesture events.
+- Preserved normal game taps, the DOUBLE TAP bonus button and vertical page scrolling.
+- Updated the service worker cache to v1-6 so GitHub Pages clients can receive the new files.
+
 ## Version 1.5
 
 - Removed the Milestones/Achievements panel and all milestone reward logic.

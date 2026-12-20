@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0a0e13">
   <meta name="description" content="Zen Idle – a calm gravity idle game with two independent map economies, falling balls, upgrades and offline progress.">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
       --violet:#c3a9f6; --pink:#f3a5bd; --shadow:0 18px 48px #0005;
     }
     *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;touch-action:pan-y;overscroll-behavior-x:none;-webkit-text-size-adjust:100%;overflow-x:hidden}
     body{padding:max(12px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% -18%,#324b613c,transparent 52%),linear-gradient(180deg,#0d131b 0%,#090d12 62%)}
     button{font:inherit;cursor:pointer} button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
     .app{max-width:1120px;margin:0 auto}
@@ -119,7 +119,7 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#9be8c7" stroke-width="1.4"/><circle cx="12" cy="12" r="3.1" fill="#9be8c7"/><path d="M12 1.5v3.2M12 19.3v3.2M1.5 12h3.2M19.3 12h3.2" stroke="#9be8c7" stroke-width="1.3" stroke-linecap="round"/></svg></div>
       <div><h1>ZEN IDLE</h1><small>GRAVITY GARDEN</small></div>
-      <span class="version">V 1.5</span>
+      <span class="version">V 1.6</span>
     </div>
     <div class="top-right">
       <button class="icon-button" id="helpBtn" aria-label="Help and FAQ" title="Help and FAQ">?</button><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -170,7 +170,7 @@
     </aside>
   </div>
 
-  <footer class="bottom-row"><span>ZEN IDLE · GRAVITY GARDEN · V 1.5</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
+  <footer class="bottom-row"><span>ZEN IDLE · GRAVITY GARDEN · V 1.6</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
@@ -626,6 +626,15 @@
   document.querySelectorAll('.mode').forEach(btn=>btn.addEventListener('click',()=>{state.buyMode=btn.dataset.mode;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b===btn));renderUpgrades();saveGame(false);}));
   canvas.addEventListener('pointerdown',event=>{const rect=canvas.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width*W;spawnBall(clamp(x,18,W-18));showToast('Bonus ball launched.');});
   $('tapPrompt').addEventListener('click',event=>{event.stopPropagation();spawnBall(W/2);showToast('Bonus ball launched.');});
+  // Keep the game locked to its designed viewport on touch devices. Normal taps still work.
+  const preventBrowserZoom = event => event.preventDefault();
+  ['gesturestart','gesturechange','gestureend'].forEach(type => document.addEventListener(type, preventBrowserZoom, {passive:false}));
+  document.addEventListener('touchmove', event => {
+    if (event.touches && event.touches.length > 1) event.preventDefault();
+  }, {passive:false});
+  document.addEventListener('dblclick', event => {
+    if (!event.target.closest('input, textarea, select')) event.preventDefault();
+  }, {passive:false});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('settingsModal').classList.remove('open');$('prestigeModal').classList.remove('open');$('helpModal').classList.remove('open');$('mapReturnModal').classList.remove('open');}});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveGame(false);});window.addEventListener('pagehide',()=>saveGame(false));
 
