@@ -1,5 +1,13 @@
 # Changelog
 
+## Version 1.9.6 — Cleaner map header
+- Removed the redundant “MAP 01” label and “SIMULATION RUNNING” status from the arena header.
+- The selected map name remains visible and changes when switching maps.
+- Kept the map switcher and all map status, unlock, income and gameplay behavior unchanged.
+- Preserved the existing save data and gameplay systems.
+
+# Changelog
+
 ## Version 1.9.5 — iPhone Home Screen icon
 - Added a static PNG version of the in-game Orbital emblem for iOS Home Screen icons.
 - Added 192px and 512px PNG icons to the PWA manifest.
