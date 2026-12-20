@@ -129,7 +129,7 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#9be8c7" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="10.8" ry="4.2" transform="rotate(-34 12 12)" stroke="#9be8c7" stroke-width="1.05" opacity=".8"/><circle cx="12" cy="12" r="2.9" fill="#9be8c7"/><circle cx="20.4" cy="6.1" r="1.35" fill="#b9f4dc"/><path d="M12 1.5v2.1M12 20.4v2.1" stroke="#9be8c7" stroke-width="1.15" stroke-linecap="round"/></svg></div>
       <div class="brand-copy"><h1>ZEN IDLE</h1><small><span class="edition-dash">—</span> ORBITAL</small></div>
-      <span class="version">V 1.9.3</span>
+      <span class="version">V 1.9.4</span>
     </div>
     <div class="top-right">
       <button class="icon-button" id="helpBtn" aria-label="Help and FAQ" title="Help and FAQ">?</button><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -183,7 +183,7 @@
     </aside>
   </div>
 
-  <footer class="bottom-row"><span>ZEN IDLE · ORBITAL · V 1.9.3</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
+  <footer class="bottom-row"><span>ZEN IDLE · ORBITAL · V 1.9.4</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
 </main>
 <div class="update-banner" id="updateBanner" role="status" aria-live="polite"><div class="update-copy"><strong>NEW UPDATE AVAILABLE</strong><span>A new version of Zen Idle is ready.</span></div><button id="updateNowBtn" type="button">UPDATE NOW</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -739,38 +739,77 @@
   loadGame();makePegs();$('motionToggle').checked=state.settings.motion;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.buyMode));renderChambers();renderUpgrades();updateUI();if(offlineReport)setTimeout(showOfflineReport,350);
   function frame(now){const dt=Math.min(.032,Math.max(0,(now-lastFrame)/1000));lastFrame=now;physics(dt);draw();uiClock+=dt;saveClock+=dt;if(uiClock>.25){uiClock=0;unlockChambers();updateUI();}if(saveClock>12){saveClock=0;saveGame(false);}requestAnimationFrame(frame);}
   requestAnimationFrame(frame);
-  // PWA update prompt: check on launch/foreground and every 30 seconds while visible.
-  // A new version waits until the player taps UPDATE NOW; the current game is not interrupted.
+  // PWA update prompt. The player confirms the update; activation and reload are
+  // observed explicitly, with a timeout so the button can never remain stuck.
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     let swRegistration = null;
     let updateCheckPromise = null;
     let reloadAfterUpdate = false;
+    let reloadStarted = false;
+    let activationTimer = null;
+    let failureTimer = null;
+    let pendingWorker = null;
     const updateBanner = document.getElementById('updateBanner');
     const updateNowBtn = document.getElementById('updateNowBtn');
+    const updateMessage = updateBanner.querySelector('.update-copy span');
 
-    function showUpdatePrompt() {
+    function setUpdateMessage(message) {
+      if (updateMessage) updateMessage.textContent = message;
+    }
+    function showUpdatePrompt(message = 'A new version of Zen Idle is ready.') {
+      setUpdateMessage(message);
+      updateNowBtn.disabled = false;
+      updateNowBtn.textContent = 'UPDATE NOW';
       updateBanner.classList.add('show');
     }
-    function hideUpdatePrompt() {
-      updateBanner.classList.remove('show');
+    function resetUpdateButton(message) {
+      reloadAfterUpdate = false;
+      pendingWorker = null;
+      clearTimeout(activationTimer);
+      clearTimeout(failureTimer);
+      updateNowBtn.disabled = false;
+      updateNowBtn.textContent = 'TRY AGAIN';
+      setUpdateMessage(message || 'The update did not finish. Please try again.');
+      updateBanner.classList.add('show');
+    }
+    function reloadOnce() {
+      if (!reloadAfterUpdate || reloadStarted) return;
+      reloadStarted = true;
+      clearTimeout(activationTimer);
+      clearTimeout(failureTimer);
+      updateNowBtn.textContent = 'RELOADING…';
+      window.setTimeout(() => window.location.reload(), 150);
     }
     function watchInstallingWorker(worker) {
       if (!worker) return;
       worker.addEventListener('statechange', () => {
-        if (worker.state === 'installed' && navigator.serviceWorker.controller) showUpdatePrompt();
+        if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+          showUpdatePrompt();
+        }
+        if (reloadAfterUpdate && worker === pendingWorker && worker.state === 'activated') {
+          // controllerchange is the primary signal. This fallback covers iOS
+          // Home Screen sessions that occasionally omit the event during resume.
+          activationTimer = window.setTimeout(reloadOnce, 1200);
+        }
+        if (reloadAfterUpdate && worker === pendingWorker && worker.state === 'redundant' && !reloadStarted) {
+          resetUpdateButton('The update was replaced before activation. Tap to check again.');
+        }
       });
     }
     async function checkForAppUpdate() {
-      if (document.visibilityState !== 'visible' || updateCheckPromise) return updateCheckPromise;
+      if (document.visibilityState !== 'visible') return;
+      if (updateCheckPromise) return updateCheckPromise;
       updateCheckPromise = (async () => {
         try {
           if (!swRegistration) {
             swRegistration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
             swRegistration.addEventListener('updatefound', () => watchInstallingWorker(swRegistration.installing));
+            if (swRegistration.installing) watchInstallingWorker(swRegistration.installing);
           }
           if (swRegistration.waiting && navigator.serviceWorker.controller) showUpdatePrompt();
           await swRegistration.update();
           if (swRegistration.waiting && navigator.serviceWorker.controller) showUpdatePrompt();
+          if (swRegistration.installing) watchInstallingWorker(swRegistration.installing);
         } catch (err) {
           console.warn('Zen Idle update check failed; will retry:', err);
         } finally {
@@ -780,19 +819,53 @@
       return updateCheckPromise;
     }
 
-    updateNowBtn.addEventListener('click', () => {
-      if (!swRegistration || !swRegistration.waiting) {
-        hideUpdatePrompt();
-        checkForAppUpdate();
-        return;
-      }
+    async function applyAvailableUpdate() {
+      if (updateNowBtn.disabled) return;
       updateNowBtn.disabled = true;
-      updateNowBtn.textContent = 'UPDATING…';
-      reloadAfterUpdate = true;
-      swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
-    });
+      updateNowBtn.textContent = 'PREPARING…';
+      setUpdateMessage('Preparing the new version…');
+      try {
+        if (!swRegistration) await checkForAppUpdate();
+        if (swRegistration) await swRegistration.update();
+        let worker = swRegistration && swRegistration.waiting;
+        if (!worker && swRegistration && swRegistration.installing) {
+          const installing = swRegistration.installing;
+          watchInstallingWorker(installing);
+          await new Promise(resolve => {
+            const timeout = window.setTimeout(resolve, 10000);
+            installing.addEventListener('statechange', () => {
+              if (installing.state === 'installed' || installing.state === 'redundant') {
+                clearTimeout(timeout);
+                resolve();
+              }
+            });
+          });
+          worker = swRegistration.waiting;
+        }
+        if (!worker) {
+          resetUpdateButton('The new version is not ready yet. Wait a moment and try again.');
+          return;
+        }
+        pendingWorker = worker;
+        reloadAfterUpdate = true;
+        reloadStarted = false;
+        watchInstallingWorker(worker);
+        updateNowBtn.textContent = 'ACTIVATING…';
+        setUpdateMessage('Installing the update. Zen Idle will restart automatically…');
+        worker.postMessage({ type: 'SKIP_WAITING' });
+        failureTimer = window.setTimeout(() => {
+          if (!reloadStarted) resetUpdateButton('Update activation took too long. Tap to retry.');
+        }, 15000);
+        if (worker.state === 'activated') activationTimer = window.setTimeout(reloadOnce, 500);
+      } catch (err) {
+        console.warn('Zen Idle could not apply the update:', err);
+        resetUpdateButton('Update failed. Check your connection and try again.');
+      }
+    }
+
+    updateNowBtn.addEventListener('click', applyAvailableUpdate);
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (reloadAfterUpdate) window.location.reload();
+      if (reloadAfterUpdate) reloadOnce();
     });
     window.addEventListener('load', checkForAppUpdate, { once: true });
     window.addEventListener('pageshow', checkForAppUpdate);
@@ -801,8 +874,7 @@
       if (document.visibilityState === 'visible') checkForAppUpdate();
     });
     window.setInterval(checkForAppUpdate, 30000);
-  }
-})();
+  }})();
 </script>
 </body>
 </html>
