@@ -1,5 +1,5 @@
 {
-  "name": "Zen Idle – Orbital",
+  "name": "Zen Idle \u2013 Orbital",
   "short_name": "Zen Idle",
   "description": "A calm gravity idle game with automatic updates, two independent maps, upgrades and offline progress.",
   "lang": "en-US",
@@ -11,9 +11,15 @@
   "theme_color": "#0a0e13",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

@@ -1,5 +1,13 @@
 # Changelog
 
+## Version 1.9.5 — iPhone Home Screen icon
+- Added a static PNG version of the in-game Orbital emblem for iOS Home Screen icons.
+- Added 192px and 512px PNG icons to the PWA manifest.
+- Added the `apple-touch-icon` link for Safari on iPhone.
+- Added all icon assets to the service-worker app shell cache.
+- No gameplay, economy, update flow, or save data changes.
+
+
 ## Version 1.9.4 — Update activation fix
 - Fixed the manual update flow that could remain stuck on “UPDATING…” in an iOS Home Screen web app.
 - Removed `client.navigate()` from the service-worker `activate` event to avoid an activation/navigation deadlock.
