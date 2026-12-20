@@ -92,6 +92,7 @@
     .prestige-top{display:flex;align-items:center;gap:9px}
     .prestige-gem{width:33px;height:33px;border-radius:11px;display:grid;place-items:center;background:#302a46;border:1px solid #62527f;color:#dfcfff;font-size:16px}
     .prestige h3{margin:0;font-size:12px}.prestige p{font-size:9px;line-height:1.5;color:var(--muted);margin:9px 0 11px}
+    .prestige-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 8px}.prestige-meta div{padding:8px 9px;border:1px solid #3b354e;border-radius:9px;background:#171625}.prestige-meta span{display:block;color:#9e96b8;font-size:8px;font-weight:850;letter-spacing:.11em}.prestige-meta strong{display:block;margin-top:3px;color:#e3d8ff;font-size:11px;font-variant-numeric:tabular-nums}.prestige-track{height:8px;border:1px solid #4a3e62;background:#0d1018;border-radius:99px;overflow:hidden}.prestige-fill{height:100%;width:0;background:linear-gradient(90deg,#8c72c7,#d1b7ff);border-radius:99px;transition:width .25s ease}.prestige-progress-label{margin:6px 1px 10px;color:#aaa1c1;font-size:8px;font-weight:800;letter-spacing:.04em}
     .prestige button{width:100%;padding:10px;border:1px solid #62527f;border-radius:10px;background:linear-gradient(180deg,#3b3155,#29233c);color:#e0d2ff;font-size:10px;font-weight:900}
     .prestige button:disabled{opacity:.45;cursor:not-allowed}
     .help-modal{max-height:min(82vh,760px);overflow:hidden}.help-content{overflow:auto;max-height:58vh;padding-right:4px}.help-content section{padding:10px 0;border-bottom:1px solid #293945}.help-content h3{margin:0 0 5px;font-size:12px;color:#c9e8dd}.help-content p{margin:5px 0;color:#aab9c5;font-size:10px;line-height:1.55}.icon-button#helpBtn{font-weight:950;color:#a9efcf}.arena-stat strong#doubleStatus{font-size:10px;color:#a8e8c8}.bottom-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:13px 3px 0;color:#718291;font-size:8px;letter-spacing:.08em;font-weight:750}
@@ -126,7 +127,7 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#9be8c7" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="10.8" ry="4.2" transform="rotate(-34 12 12)" stroke="#9be8c7" stroke-width="1.05" opacity=".8"/><circle cx="12" cy="12" r="2.9" fill="#9be8c7"/><circle cx="20.4" cy="6.1" r="1.35" fill="#b9f4dc"/><path d="M12 1.5v2.1M12 20.4v2.1" stroke="#9be8c7" stroke-width="1.15" stroke-linecap="round"/></svg></div>
       <div class="brand-copy"><h1>ZEN IDLE</h1><small><span class="edition-dash">—</span> ORBITAL</small></div>
-      <span class="version">V 1.8</span>
+      <span class="version">V 1.9</span>
     </div>
     <div class="top-right">
       <button class="icon-button" id="helpBtn" aria-label="Help and FAQ" title="Help and FAQ">?</button><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -172,12 +173,15 @@
       <section class="panel prestige">
         <div class="prestige-top"><div class="prestige-gem">✦</div><div><div class="kicker">PERMANENT BONUS</div><h3>Gravity Prestige</h3></div></div>
         <p>Start a new cycle and convert your progress into Gravity Cores. Each Core permanently increases your income by 10%.</p>
+        <div class="prestige-meta"><div><span>CURRENT RUN</span><strong id="prestigeRunValue">0 ◈</strong></div><div><span>NEXT CORE AT</span><strong id="prestigeNextValue">100K ◈</strong></div></div>
+        <div class="prestige-track"><div class="prestige-fill" id="prestigeFill"></div></div>
+        <div class="prestige-progress-label" id="prestigeProgressLabel">0% · First Gravity Core</div>
         <button id="prestigeBtn" disabled>100,000 ◈ until Prestige</button>
       </section>
     </aside>
   </div>
 
-  <footer class="bottom-row"><span>ZEN IDLE · ORBITAL · V 1.8</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
+  <footer class="bottom-row"><span>ZEN IDLE · ORBITAL · V 1.9</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
@@ -190,7 +194,8 @@
       <section><h3>Two maps, two economies</h3><p><strong>Obsidian Garden</strong> is the starting map. <strong>Aurora Foundry</strong> unlocks at 25,000 ◈ lifetime earnings. Each map has a different peg layout and payout multipliers.</p><p>Every unlocked map continues producing income while you play on the other one. When you return to a map, its personal return summary shows how much it earned while you were away. The amount is already included in your shared balance.</p></section>
       <section><h3>Dream Flow — offline earnings</h3><p>Dream Flow is upgraded separately on each map. Level 0 starts at 50%. Levels 1–5 provide 60%, 70%, 80%, 90% and 100% offline efficiency. The offline time cap grows from 8 to 26 hours: 8, 12, 16, 20, 24 and 26 hours.</p><p>When you return from another app or reopen the game, you receive one Welcome Back summary with the combined earnings from every unlocked map. Each map uses its own production rate, Dream Flow level and time cap.</p></section>
       <section><h3>Auto Double</h3><p>Auto Double is a late-game upgrade that costs 10,000,000 ◈ on each map. It automatically launches a two-ball bonus burst every 2 seconds on that map. It does not permanently double every regular drop. Auto Double remains unlocked through Prestige on each map where it was purchased.</p></section>
-      <section><h3>Prestige</h3><p>Prestige unlocks at 100,000 ◈ earned in the current run. Gravity Core rewards use a slightly progressive formula: floor((run earnings ÷ 100,000)^1.05). For example, 100,000 ◈ grants 1 Core, 400,000 ◈ grants 4 Cores and 1,000,000 ◈ grants 11 Cores. This makes a longer run slightly more rewarding than repeating the minimum Prestige over and over. Each Core adds 10% income. Your map unlocks and purchased Auto Double upgrades remain, while the other upgrade levels reset separately on each map.</p></section>
+      <section><h3>Balanced progression</h3><p>Early Ball Energy levels are intentionally affordable and give a clear increase to each payout. Gentle Current improves the number of balls launched, while Lucky Orbs, Resonance, Double Impulse and Gravity Field add smaller gains that become valuable together. Upgrade prices rise with each level, so the early game feels rewarding while later levels remain long-term goals. Each map has its own upgrade levels and income rate.</p></section>
+      <section><h3>Prestige</h3><p>Prestige unlocks at 100,000 ◈ earned in the current run. Gravity Core rewards use a slightly progressive formula: floor((run earnings ÷ 100,000)^1.05). For example, 100,000 ◈ grants 1 Core, 400,000 ◈ grants 4 Cores and 1,000,000 ◈ grants 11 Cores. The Prestige panel shows your current run earnings, available reward and progress toward the next Core. Each Core adds 10% income. Your map unlocks and purchased Auto Double upgrades remain, while the other upgrade levels reset separately on each map.</p></section>
       <section><h3>Saving & offline progress</h3><p>Your progress is saved automatically about every 12 seconds and immediately when the app goes into the background. When you return from another app (for example, WhatsApp), Zen Idle calculates the time away and shows a Welcome Back summary without requiring you to close and reopen the game. The same calculation also works after closing the app or restarting your phone.</p><p>Offline earnings are calculated separately for every unlocked map using its saved production rate, Dream Flow level and offline time cap. Use Export Save to create a backup. Import it from Settings to restore progress on this or another device. Browser data is local, so keep a backup before clearing it.</p></section>
     </div>
     <div class="modal-actions"><button class="primary" id="closeHelp">GOT IT</button></div>
@@ -250,13 +255,13 @@
   };
   const defaultUpgrades = () => ({value:0,tempo:0,luck:0,mult:0,duo:0,offline:0,magnet:0,autoTap:0});
   const upgradeDefs = [
-    {id:'value',icon:'●',name:'Ball Energy',desc:'Increases the base value of every ball.',base:18,growth:1.48,max:100},
-    {id:'tempo',icon:'↯',name:'Gentle Current',desc:'Launches new balls more frequently.',base:55,growth:1.58,max:30},
-    {id:'luck',icon:'✧',name:'Lucky Orbs',desc:'Increases the chance of a rare 3× ball.',base:110,growth:1.62,max:25},
-    {id:'mult',icon:'×',name:'Resonance',desc:'Boosts every payout with an extra multiplier.',base:190,growth:1.72,max:30},
-    {id:'duo',icon:'Ⅱ',name:'Double Impulse',desc:'Adds a growing chance to launch two balls at once.',base:390,growth:1.82,max:12},
-    {id:'offline',icon:'◷',name:'Dream Flow',desc:'Raises this map’s offline efficiency from 50% to 100%.',base:300,growth:1.72,max:5},
-    {id:'magnet',icon:'⌁',name:'Gravity Field',desc:'Gently guides balls toward higher-value zones.',base:650,growth:1.9,max:15},
+    {id:'value',icon:'●',name:'Ball Energy',desc:'Adds 62% base ball value per level. A strong early-game income upgrade.',base:18,growth:1.36,max:50},
+    {id:'tempo',icon:'↯',name:'Gentle Current',desc:'Reduces the launch interval by 6% per level for more balls over time.',base:45,growth:1.40,max:30},
+    {id:'luck',icon:'✧',name:'Lucky Orbs',desc:'Adds 1.35 percentage points per level to the chance of a rare 3× ball.',base:75,growth:1.44,max:25},
+    {id:'mult',icon:'×',name:'Resonance',desc:'Adds 12% to every payout per level. Stacks with Ball Energy.',base:120,growth:1.48,max:30},
+    {id:'duo',icon:'Ⅱ',name:'Double Impulse',desc:'Adds 5 percentage points per level to the chance of a double launch.',base:180,growth:1.52,max:12},
+    {id:'offline',icon:'◷',name:'Dream Flow',desc:'Raises this map’s offline efficiency from 50% to 100%.',base:250,growth:1.55,max:5},
+    {id:'magnet',icon:'⌁',name:'Gravity Field',desc:'Gently guides balls toward higher-value zones.',base:320,growth:1.56,max:15},
     {id:'autoTap',icon:'⏱',name:'Auto Double',desc:'Launches a two-ball bonus burst every 2 seconds on this map.',base:10000000,growth:1,max:1,unlockChambers:2}
   ];
   const chambers = [
@@ -284,15 +289,28 @@
     if(!(runEarned>=PRESTIGE_THRESHOLD))return 0;
     return Math.max(1,Math.floor(Math.pow(runEarned/PRESTIGE_THRESHOLD,1.05)+1e-10));
   }
-  function valuePerBall(index=state.currentChamber){const u=mapUpgrades(index);return (1+u.value*.9)*(1+u.mult*.14);}
-  function spawnInterval(index=state.currentChamber){return Math.max(330,1450*Math.pow(.925,mapUpgrades(index).tempo));}
-  function baseBpm(index=state.currentChamber){const u=mapUpgrades(index);return 60000/spawnInterval(index)*(1+Math.min(.7,u.duo*.055))+(u.autoTap?60:0);}
+  function prestigeNextThreshold(coreCount){
+    return Math.ceil(PRESTIGE_THRESHOLD*Math.pow(Math.max(1,coreCount),1/1.05));
+  }
+  function prestigeProgressInfo(runEarned){
+    const gain=prestigeCoreGain(runEarned);
+    const start=gain>0?prestigeNextThreshold(gain):0;
+    const next=prestigeNextThreshold(gain+1);
+    const first=PRESTIGE_THRESHOLD;
+    const progress=clamp((runEarned-(gain>0?start:0))/Math.max(1,next-(gain>0?start:0))*100,0,100);
+    return {gain,next,progress,first};
+  }
+  // Economy tuning v1.9: early levels are affordable and clearly felt; upgrade prices
+  // then compound gradually so the mid-game opens up without making late-game trivial.
+  function valuePerBall(index=state.currentChamber){const u=mapUpgrades(index);return (1+u.value*.62)*(1+u.mult*.12);}
+  function spawnInterval(index=state.currentChamber){return Math.max(480,1250*Math.pow(.94,mapUpgrades(index).tempo));}
+  function baseBpm(index=state.currentChamber){const u=mapUpgrades(index);return 60000/spawnInterval(index)*(1+Math.min(.6,u.duo*.05))+(u.autoTap?60:0);}
   function expectedMultiplier(chamberIndex){
     const bins=chambers[chamberIndex].bins,u=mapUpgrades(chamberIndex);
-    return bins.reduce((sum,mult,index)=>sum+mult*(1+u.magnet*.012*(index>=3?1.5:1)),0)/bins.length;
+    return bins.reduce((sum,mult,index)=>sum+mult*(1+u.magnet*.015*(index>=3?1.5:1)),0)/bins.length;
   }
   function mapIncomePerMinute(chamberIndex){
-    const u=mapUpgrades(chamberIndex),luckyChance=Math.min(.35,u.luck*.012);
+    const u=mapUpgrades(chamberIndex),luckyChance=Math.min(.33,u.luck*.0135);
     const expectedBallValue=valuePerBall(chamberIndex)*(1+2*luckyChance);
     return baseBpm(chamberIndex)*expectedBallValue*expectedMultiplier(chamberIndex)*(1+state.cores*.1);
   }
@@ -420,8 +438,12 @@
     const u=mapUpgrades(),ms=mapState();
     $('activeBalls').textContent=state.balls.length;$('ballValue').textContent=fmt(valuePerBall()*(1+state.cores*.1))+' ◈';$('dropCount').textContent=fmt(ms.drops);
     $('chamberKicker').textContent=`MAP ${String(state.currentChamber+1).padStart(2,'0')}`;$('chamberTitle').textContent=currentChamber().name;$('upgradeMapKicker').textContent=`${currentChamber().name.toUpperCase()} · UPGRADES`;
-    const prestigeAt=PRESTIGE_THRESHOLD,canPrestige=state.runEarned>=prestigeAt,gain=prestigeCoreGain(state.runEarned);
-    $('prestigeBtn').disabled=!canPrestige;$('prestigeBtn').textContent=canPrestige?`Prestige · +${gain} Core(s)`:`${fmt(prestigeAt-state.runEarned)} ◈ until Prestige`;
+    const prestigeAt=PRESTIGE_THRESHOLD,canPrestige=state.runEarned>=prestigeAt,prestigeInfo=prestigeProgressInfo(state.runEarned),gain=prestigeInfo.gain;
+    $('prestigeRunValue').textContent=`${fmt(state.runEarned)} ◈`;
+    $('prestigeNextValue').textContent=`${fmt(prestigeInfo.next)} ◈`;
+    $('prestigeFill').style.width=prestigeInfo.progress.toFixed(1)+'%';
+    $('prestigeProgressLabel').textContent=canPrestige?`${prestigeInfo.progress.toFixed(0)}% · Progress toward ${gain+1} Gravity Cores`:`${prestigeInfo.progress.toFixed(0)}% · First Gravity Core`;
+    $('prestigeBtn').disabled=!canPrestige;$('prestigeBtn').textContent=canPrestige?`PRESTIGE NOW · +${gain} CORES`:`${fmt(prestigeAt-state.runEarned)} ◈ until first Core`;
     const autoReady=upgradeUnlocked(upgradeDefs.find(d=>d.id==='autoTap'));$('doubleStatus').textContent=u.autoTap?'ACTIVE · 2 SEC':autoReady?'READY TO BUY':'LOCKED';
     if(force)renderUpgrades();else updateUpgradeButtons();
     updateChamberCards();
@@ -437,7 +459,7 @@
     const extra=!autoDouble&&u.duo>0&&Math.random()<Math.min(.78,u.duo*.055),count=autoDouble?2:(extra?2:1);
     for(let i=0;i<count;i++){
       if(state.balls.length>=100)break;
-      const lucky=Math.random()<Math.min(.35,u.luck*.012),color=lucky?'#fff0ad':ballColors[Math.floor(Math.random()*ballColors.length)];
+      const lucky=Math.random()<Math.min(.33,u.luck*.0135),color=lucky?'#fff0ad':ballColors[Math.floor(Math.random()*ballColors.length)];
       const x=xOverride===null?W/2+(Math.random()-.5)*24:xOverride+i*11;
       state.balls.push({mapIndex,x:clamp(x,16,W-16),y:37-i*12,vx:(Math.random()-.5)*35,vy:16,r:lucky?7.2:6.2,color,lucky,autoBonus:autoDouble,value:valuePerBall(mapIndex)*(lucky?3:1),trail:[]});
       mapState(mapIndex).drops++;
@@ -447,7 +469,7 @@
   function payout(ball){
     const mapIndex=Number.isInteger(ball.mapIndex)?ball.mapIndex:state.currentChamber,u=mapUpgrades(mapIndex);
     const binWidth=W/5,index=clamp(Math.floor(ball.x/binWidth),0,4),m=chambers[mapIndex].bins[index];
-    const magnetBonus=1+u.magnet*.012*(index>=3?1.5:1);
+    const magnetBonus=1+u.magnet*.015*(index>=3?1.5:1);
     const amount=ball.value*m*(1+state.cores*.1)*magnetBonus;
     addIncome(amount,mapIndex,false);
     for(let i=0;i<5;i++)state.particles.push({x:ball.x,y:H-25,vx:(Math.random()-.5)*75,vy:-30-Math.random()*75,life:.65,max:.65,color:ball.color});
@@ -527,7 +549,7 @@
   function saveGame(show=true){
     try{
       state.lastSave=Date.now();
-      const payload={...state,saveVersion:8,mapRates:chambers.map((_,i)=>i<state.unlockedChambers?mapIncomePerMinute(i):0),balls:state.balls.slice(0,100),particles:[]};
+      const payload={...state,saveVersion:9,mapRates:chambers.map((_,i)=>i<state.unlockedChambers?mapIncomePerMinute(i):0),balls:state.balls.slice(0,100),particles:[]};
       localStorage.setItem(SAVE_KEY,JSON.stringify(payload));if(show)showToast('Game saved successfully.');return true;
     }catch(e){if(show)showToast('Save failed. Check your browser storage.');return false;}
   }
@@ -600,15 +622,17 @@
       }
       if(state.totalEarned>=chambers[1].unlock)state.unlockedChambers=2;
       const rawSavedRates=Array.isArray(d.mapRates)?d.mapRates:[null,null];
-      // Older versions accidentally baked the Core bonus into both ball value and payout rate.
-      const savedRates=savedVersion<8?rawSavedRates.map(rate=>Number(rate)>0?Number(rate)/(1+state.cores*.1):rate):rawSavedRates;
+      // v1.9 changed the economy curve. Older checkpoints are recalculated from each map's
+      // current upgrades using the new formulas instead of applying stale v1.8 income rates.
+      // v1.8 and earlier also need the historical Core-rate correction.
+      const savedRates=savedVersion>=9?rawSavedRates:(savedVersion<8?rawSavedRates.map(rate=>Number(rate)>0?Number(rate)/(1+state.cores*.1):null):[null,null]);
       const oldSave=Number(d.lastSave)||Date.now();applyOffline(oldSave,savedRates);state.lastSave=Date.now();
     }catch(e){console.warn('Could not load saved game',e);showToast('The saved game could not be read.');}
   }
   function doPrestige(){
     if(state.runEarned<PRESTIGE_THRESHOLD)return;
     const gain=prestigeCoreGain(state.runEarned);pendingPrestige=gain;
-    $('prestigeText').textContent=`You receive ${gain} Gravity Core(s), granting +${gain*10}% permanent income. The reward grows slightly faster than your run earnings, so waiting longer can be more rewarding: 100,000 ◈ = 1 Core; 1,000,000 ◈ = 11 Cores. Regular map upgrades reset, while map unlocks and purchased Auto Double remain.`;
+    $('prestigeText').textContent=`You receive ${gain} Gravity Core(s), granting +${gain*10}% permanent income. The reward grows slightly faster than your run earnings: 100,000 ◈ = 1 Core; 400,000 ◈ = 4 Cores; 1,000,000 ◈ = 11 Cores. Regular map upgrades reset, while map unlocks and purchased Auto Double remain.`;
     $('prestigeModal').classList.add('open');
   }
   function confirmPrestige(){

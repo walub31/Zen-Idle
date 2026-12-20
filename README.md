@@ -1,4 +1,4 @@
-# Zen Idle – Orbital (Version 1.8)
+# Zen Idle — Orbital (Version 1.9)
 
 A calm, self-contained gravity idle game. Balls fall through peg fields, bounce through payout zones and generate currency that can be reinvested into map-specific upgrades.
 
@@ -17,13 +17,14 @@ A calm, self-contained gravity idle game. Balls fall through peg fields, bounce 
 
 ## Gameplay
 
-- **Two maps:** Obsidian Garden is the starting map. Aurora Foundry unlocks at 25,000 ◈ lifetime earnings and has a different peg layout and payout multipliers.
+- **Two maps:** Obsidian Garden is the starting map. Aurora Foundry unlocks at 25,000 ◈ lifetime earnings; no purchase is required. Each map has a different peg layout and payout multipliers.
 - **Independent upgrades:** Each map has its own Ball Energy, Gentle Current, Lucky Orbs, Resonance, Double Impulse, Dream Flow, Gravity Field and Auto Double levels. Upgrading one map never upgrades the other. The currency balance is shared.
 - **Parallel production:** Every unlocked map continues earning while you play on the other. Switching back shows how much that map earned while you were away; this amount is already included in your shared balance.
+- **Balanced upgrade curve (v1.9):** Early Ball Energy upgrades are affordable and noticeably improve the value of each ball. Gentle Current adds more frequent drops. Lucky Orbs, Resonance, Double Impulse and Gravity Field provide supporting gains. Dream Flow improves offline efficiency from 50% to 100%; Auto Double remains a 10,000,000 ◈ end-game upgrade on each map. Upgrade costs rise with each level so later progression takes longer without making the opening feel sluggish.
 - **Dream Flow:** This upgrade is individual to each map. Level 0 starts at 50%. Levels 1–5 provide 60%, 70%, 80%, 90% and 100% offline efficiency. The per-map offline time cap grows from 8 to 26 hours: 8, 12, 16, 20, 24 and 26 hours.
 - **Welcome back:** When you switch to another iPhone app and return to Zen Idle, the game checkpoints on `visibilitychange` / `pagehide`, calculates both unlocked maps immediately on `visibilitychange` / `pageshow`, and presents a combined Welcome Back summary. You do not need to force-quit and reopen the game. Cold starts after closing the app or restarting the phone use the same saved timestamp calculation. Brief app switches of at least one second are included.
-- **Auto Double:** A 10,000,000 ◈ end-game upgrade on each map, available after Aurora Foundry unlocks. It launches a two-ball bonus burst every 2 seconds on the map where it was purchased. It is retained through Prestige.
-- **Prestige:** Prestige unlocks at 100,000 ◈ run earnings. Gravity Core rewards use `floor((run earnings / 100,000)^1.05)`. Examples: 100,000 ◈ = 1 Core; 400,000 ◈ = 4 Cores; 1,000,000 ◈ = 11 Cores. The slightly progressive formula makes a longer run more rewarding than repeating the minimum Prestige: ten minimum runs grant 10 Cores, while one 1,000,000 ◈ run grants 11. Each Core adds exactly 10% income. Cores are permanent; map unlocks and purchased Auto Double upgrades remain, while other upgrade levels reset separately on each map.
+- **Auto Double:** A 10,000,000 ◈ end-game upgrade, available after Aurora Foundry unlocks. It launches a two-ball bonus burst every 2 seconds on the map where it was purchased. It is retained through Prestige.
+- **Prestige:** Prestige unlocks at 100,000 ◈ earned in the current run. Gravity Core rewards use `floor((run earnings / 100,000)^1.05)`. Examples: 100,000 ◈ = 1 Core; 400,000 ◈ = 4 Cores; 1,000,000 ◈ = 11 Cores. Each Core adds exactly 10% income. The Prestige panel now shows current run earnings, the next Core threshold and progress toward that reward. Cores are permanent; map unlocks and purchased Auto Double upgrades remain, while the other upgrade levels reset separately on each map.
 - **Tap bonus:** Tap the arena or the DOUBLE TAP button to launch an extra ball manually.
 - **Help:** The in-game English Help & FAQ explains the game systems.
 
@@ -36,19 +37,12 @@ Use **Export Save** to create a JSON backup. Import it from Settings. Saves are 
 ## Compatibility
 
 - Existing saves from previous versions are supported.
-- Version 1.8 migrates in-flight saved balls from earlier builds to prevent the permanent Core bonus being applied twice.
+- v1.9 keeps player balances, lifetime earnings, current-run earnings, Gravity Cores, unlocked maps and each map's upgrade levels.
+- Because v1.9 changes the economy formula, offline checkpoints saved by earlier versions are recalculated with the new v1.9 production rates when first loaded.
 
 ## Technical details
 
 - Plain HTML, CSS and JavaScript; no external dependencies.
 - Responsive layout for mobile and desktop.
 - PWA manifest and service worker for installability and offline asset caching on HTTPS hosting.
-- Service worker cache is versioned to `v1-8`.
-
-## Version 1.8
-
-- Added immediate foreground catch-up when returning from another app, using `visibilitychange` and `pageshow` in addition to the existing `pagehide` checkpoint.
-- Short background visits of at least one second now qualify for offline earnings.
-- Revised Prestige reward curve to `floor((run earnings / 100,000)^1.05)`: reaching 1,000,000 ◈ in one run grants 11 Cores, slightly better than ten separate minimum Prestige cycles.
-- Corrected permanent Gravity Core bonus application so each Core adds exactly 10% income (not an accidental squared multiplier).
-- Added save-version migration for in-flight balls and updated the service-worker cache to v1.8.
+- Service worker cache is versioned to `v1-9`.
