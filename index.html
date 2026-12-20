@@ -56,7 +56,7 @@
     .canvas-wrap{padding:0 10px 10px;position:relative}
     canvas{display:block;width:100%;height:auto;aspect-ratio:390/650;border:1px solid #43505b;border-radius:14px;background:#29343c;touch-action:manipulation}
     .drop-overlay{position:absolute;left:50%;top:43%;bottom:auto;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;pointer-events:auto;color:#fff0f0;background:linear-gradient(180deg,#29181dcc,#17151bdc);border:1.5px solid #ff6872;padding:9px 16px 8px;border-radius:13px;font-size:10px;font-weight:950;letter-spacing:.13em;white-space:nowrap;backdrop-filter:blur(8px);box-shadow:0 0 0 0 #ff596a55,0 5px 20px #0007;animation:doubleTapPulse 1.8s ease-in-out infinite;touch-action:manipulation}.drop-overlay strong{font-size:12px;line-height:1.1}.drop-overlay small{font-size:7px;letter-spacing:.09em;color:#ffc4c7;font-weight:800}@keyframes doubleTapPulse{0%,100%{border-color:#ff596a;box-shadow:0 0 0 0 #ff596a22,0 4px 16px #0006}50%{border-color:#ff9a9e;box-shadow:0 0 0 5px #ff596a20,0 0 19px #ff596a66,0 4px 16px #0006}}@media(prefers-reduced-motion:reduce){.drop-overlay{animation:none}}
-    .arena-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:0 12px 12px}
+    .arena-foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 12px 12px}
     .arena-stat{background:#0d151c;border:1px solid #293844;border-radius:11px;padding:8px 9px;min-width:0}
     .arena-stat span{display:block;color:#8da0af;font-size:8px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;white-space:nowrap}
     .arena-stat strong{display:block;margin-top:3px;font-size:13px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
@@ -131,7 +131,7 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#9be8c7" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="10.8" ry="4.2" transform="rotate(-34 12 12)" stroke="#9be8c7" stroke-width="1.05" opacity=".8"/><circle cx="12" cy="12" r="2.9" fill="#9be8c7"/><circle cx="20.4" cy="6.1" r="1.35" fill="#b9f4dc"/><path d="M12 1.5v2.1M12 20.4v2.1" stroke="#9be8c7" stroke-width="1.15" stroke-linecap="round"/></svg></div>
       <div class="brand-copy"><h1>ZEN IDLE</h1><small><span class="edition-dash">—</span> ORBITAL</small></div>
-      <span class="version">V 1.9.7</span>
+      <span class="version">V 1.9.8</span>
     </div>
     <div class="top-right">
       <button class="icon-button" id="helpBtn" aria-label="Help and FAQ" title="Help and FAQ">?</button><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -154,6 +154,7 @@
         <div class="arena-stat"><span>BALLS IN PLAY</span><strong id="activeBalls">0</strong></div>
         <div class="arena-stat"><span>VALUE PER BALL</span><strong id="ballValue">1 ◈</strong></div>
         <div class="arena-stat"><span>TOTAL DROPS</span><strong id="dropCount">0</strong></div>
+        <div class="arena-stat"><span>INCOME / MIN</span><strong id="mapIncomeMinute">0 ◈</strong></div>
       </div>
     </section>
 
@@ -185,7 +186,7 @@
     </aside>
   </div>
 
-  <footer class="bottom-row"><span>ZEN IDLE · ORBITAL · V 1.9.7</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
+  <footer class="bottom-row"><span>ZEN IDLE · ORBITAL · V 1.9.8</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
 </main>
 <div class="update-banner" id="updateBanner" role="status" aria-live="polite"><div class="update-copy"><strong>NEW UPDATE AVAILABLE</strong><span>A new version of Zen Idle is ready.</span></div><button id="updateNowBtn" type="button">UPDATE NOW</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -444,7 +445,7 @@
     $('cash').textContent=fmt(state.cash)+' ◈';$('incomeMinute').textContent=fmt(incomePerMinute())+' ◈';$('lifetime').textContent=fmt(state.totalEarned)+' ◈';$('coreCount').textContent=fmt(state.cores)+' ✦';
     const info=levelInfo();$('level').textContent=`Level ${info.level}`;$('progressText').textContent=`Level ${info.level} · ${fmt(state.runEarned-info.prev)} / ${fmt(info.next-info.prev)}`;$('progressFill').style.width=info.progress+'%';
     const u=mapUpgrades(),ms=mapState();
-    $('activeBalls').textContent=state.balls.length;$('ballValue').textContent=fmt(valuePerBall()*(1+state.cores*.1))+' ◈';$('dropCount').textContent=fmt(ms.drops);
+    $('activeBalls').textContent=state.balls.length;$('ballValue').textContent=fmt(valuePerBall()*(1+state.cores*.1))+' ◈';$('dropCount').textContent=fmt(ms.drops);$('mapIncomeMinute').textContent=fmt(mapIncomePerMinute(state.currentChamber))+' ◈';
     $('chamberTitle').textContent=currentChamber().name;$('upgradeMapKicker').textContent=`${currentChamber().name.toUpperCase()} · UPGRADES`;
     const prestigeAt=PRESTIGE_THRESHOLD,canPrestige=state.runEarned>=prestigeAt,prestigeInfo=prestigeProgressInfo(state.runEarned),gain=prestigeInfo.gain;
     $('prestigeRunValue').textContent=`${fmt(state.runEarned)} ◈`;

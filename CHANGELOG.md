@@ -1,3 +1,11 @@
+## Version 1.9.8 — Map-specific income statistic
+- Added an INCOME / MIN tile to the arena statistics.
+- The displayed value is calculated from the selected map's own upgrades, production rate and payout multipliers.
+- Switching between Obsidian Garden and Aurora Foundry updates the tile to that map's income rate.
+- Kept the global TOTAL INCOME / MIN statistic as the combined rate across all unlocked maps.
+- Arranged the four arena statistics in a balanced 2×2 grid.
+- No changes to payouts, upgrades, offline progress, prestige or save data.
+
 ## Version 1.9.7 — Cleaner arena statistics
 - Removed the redundant AUTO DOUBLE / READY TO BUY status tile from the arena footer.
 - Kept the Auto Double upgrade, its purchase flow and its automatic bonus-ball behavior unchanged.

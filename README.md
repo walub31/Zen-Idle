@@ -1,12 +1,15 @@
-# Zen Idle — Orbital (Version 1.9.7)
+# Zen Idle — Orbital (Version 1.9.8)
 
 A calm gravity idle game with two independent maps, map-specific upgrades, offline progress and permanent Gravity Core Prestige.
+
+## Version 1.9.8
+The arena footer now displays INCOME / MIN for the selected map. It uses that map's own upgrade levels and expected production calculation. Switching maps updates this value; the top TOTAL INCOME / MIN remains the combined income from all unlocked maps. The four arena statistics are arranged in a balanced 2×2 grid.
 
 ## Version 1.9.7
 The redundant AUTO DOUBLE / READY TO BUY status tile has been removed from the arena statistics. The Auto Double upgrade itself remains available in the Upgrades panel and its gameplay behavior is unchanged.
 
 ## Publish with GitHub Pages
-Upload all files from this package to the repository root, replacing the previous versions. Keep the same Pages URL and repository path. Keep the same Pages URL and repository path.
+Upload all files from this package to the repository root, replacing the previous versions. Keep the same Pages URL and repository path.
 
 ## Update flow (v1.9.4)
 The app checks for a new service worker on launch, foreground return and every 30 seconds while visible. A new version appears as an in-app **UPDATE NOW** prompt. After confirmation, the waiting worker receives `SKIP_WAITING`, activates, claims the app window, and the page reloads on `controllerchange`. The service worker does not navigate clients from inside its `activate` event; this avoids an activation/navigation deadlock that can leave iOS Home Screen PWAs stuck on “UPDATING…”. If activation takes too long, the button resets to **TRY AGAIN** instead of remaining stuck.
