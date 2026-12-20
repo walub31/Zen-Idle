@@ -1,6 +1,9 @@
-# Zen Idle — Orbital (Version 1.9.8)
+# Zen Idle — Orbital (Version 1.9.9)
 
 A calm gravity idle game with two independent maps, map-specific upgrades, offline progress and permanent Gravity Core Prestige.
+
+## Version 1.9.9
+All decorative gear/cog graphics have been removed from the backgrounds of both maps for a cleaner arena. The grid, pegs, balls, payout chambers, map colors, ball trails and particles remain unchanged. No gameplay or save-data behavior changed.
 
 ## Version 1.9.8
 The arena footer now displays INCOME / MIN for the selected map. It uses that map's own upgrade levels and expected production calculation. Switching maps updates this value; the top TOTAL INCOME / MIN remains the combined income from all unlocked maps. The four arena statistics are arranged in a balanced 2×2 grid.

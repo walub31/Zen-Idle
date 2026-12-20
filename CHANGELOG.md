@@ -1,3 +1,10 @@
+## Version 1.9.9 — Minimal arena backgrounds
+- Removed all decorative gear/cog drawings from the background of both maps.
+- Preserved the arena grid, pegs, balls, payout chambers, map colors and gameplay effects.
+- Kept motion-related ball trails and particles unchanged.
+- Updated the service-worker cache version for the player-confirmed app update flow.
+- No changes to production, upgrades, offline progress, prestige or save data.
+
 ## Version 1.9.8 — Map-specific income statistic
 - Added an INCOME / MIN tile to the arena statistics.
 - The displayed value is calculated from the selected map's own upgrades, production rate and payout multipliers.
