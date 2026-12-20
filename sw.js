@@ -1,9 +1,9 @@
-/* Zen Idle — Orbital PWA service worker (v1.9.2)
+/* Zen Idle — Orbital PWA service worker (v1.9.3)
  * - Network-first for the app shell while online, cache fallback while offline.
  * - Install precache bypasses the browser HTTP cache.
- * - New versions activate immediately and reload existing app windows once.
+ * - A new version waits for the player to tap UPDATE NOW before activation.
  */
-const CACHE_NAME = 'zen-idle-orbital-v1-9-2';
+const CACHE_NAME = 'zen-idle-orbital-v1-9-3';
 const CACHE_PREFIX = 'zen-idle-orbital-';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 

@@ -129,7 +129,7 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#9be8c7" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="10.8" ry="4.2" transform="rotate(-34 12 12)" stroke="#9be8c7" stroke-width="1.05" opacity=".8"/><circle cx="12" cy="12" r="2.9" fill="#9be8c7"/><circle cx="20.4" cy="6.1" r="1.35" fill="#b9f4dc"/><path d="M12 1.5v2.1M12 20.4v2.1" stroke="#9be8c7" stroke-width="1.15" stroke-linecap="round"/></svg></div>
       <div class="brand-copy"><h1>ZEN IDLE</h1><small><span class="edition-dash">—</span> ORBITAL</small></div>
-      <span class="version">V 1.9.2</span>
+      <span class="version">V 1.9.3</span>
     </div>
     <div class="top-right">
       <button class="icon-button" id="helpBtn" aria-label="Help and FAQ" title="Help and FAQ">?</button><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -183,7 +183,7 @@
     </aside>
   </div>
 
-  <footer class="bottom-row"><span>ZEN IDLE · ORBITAL · V 1.9.2</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
+  <footer class="bottom-row"><span>ZEN IDLE · ORBITAL · V 1.9.3</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
 </main>
 <div class="update-banner" id="updateBanner" role="status" aria-live="polite"><div class="update-copy"><strong>NEW UPDATE AVAILABLE</strong><span>A new version of Zen Idle is ready.</span></div><button id="updateNowBtn" type="button">UPDATE NOW</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -329,12 +329,15 @@
 
   function makePegs(){
     pegs=[];
-    const rows=12, cols=9, dx=42, dy=39;
+    // Keep the outer peg columns safely inside the side rails. The old 23px
+    // edge offset left almost no clearance for a ball between an outer peg
+    // and the wall, which could trap balls in a repeating side collision.
+    const rows=12, cols=9, dx=40, dy=39, sideClearance=35;
     for(let row=0;row<rows;row++){
       for(let col=0;col<cols;col++){
         const offset=(row%2)*dx/2;
-        let x=23+col*dx+offset;
-        if(x>W-17)continue;
+        let x=sideClearance+col*dx+offset;
+        if(x>W-sideClearance)continue;
         // Each chamber has a distinct, readable flow pattern.
         if(state.currentChamber===1 && row%4===2 && col===4)continue;
         if(state.currentChamber===1 && ((row+col)%6===0))continue;
@@ -489,6 +492,19 @@
     }
   }
 
+  // Resolve the side rails with a clear inward impulse. This is intentionally
+  // used both before and after peg collisions so a ball cannot be pushed back
+  // into the wall and remain wedged against an outer peg.
+  function resolveSideRail(ball){
+    const edge=ball.r+10;
+    if(ball.x<edge){
+      ball.x=edge;
+      ball.vx=Math.max(52,Math.abs(ball.vx)*.82);
+    }else if(ball.x>W-edge){
+      ball.x=W-edge;
+      ball.vx=-Math.max(52,Math.abs(ball.vx)*.82);
+    }
+  }
   function physics(dt){
     accrueParallelMaps(dt);
     const mapIndex=state.currentChamber,u=mapUpgrades(mapIndex),ms=mapState(mapIndex);
@@ -502,10 +518,12 @@
         const b=state.balls[i];b.vy+=560*sub;
         if(u.magnet>0){const target=W*(.5+Math.sin((b.y+ms.drops*8)/95)*.22);b.vx+=(target-b.x)*(.014*u.magnet)*sub;}
         b.x+=b.vx*sub;b.y+=b.vy*sub;b.vx*=Math.pow(.998,sub*60);
-        if(b.x<b.r+5){b.x=b.r+5;b.vx=Math.abs(b.vx)*.74;}
-        if(b.x>W-b.r-5){b.x=W-b.r-5;b.vx=-Math.abs(b.vx)*.74;}
+        resolveSideRail(b);
         if(b.y<23){b.y=23;b.vy=Math.abs(b.vy)*.55;}
         for(const p of pegs){const dx=b.x-p.x,dy=b.y-p.y,min=b.r+p.r,d2=dx*dx+dy*dy;if(d2<min*min&&d2>.0001){const d=Math.sqrt(d2),nx=dx/d,ny=dy/d;b.x=p.x+nx*(min+.35);b.y=p.y+ny*(min+.35);const dot=b.vx*nx+b.vy*ny;if(dot<0){b.vx-=1.78*dot*nx;b.vy-=1.78*dot*ny;}b.vx+=nx*8;}}
+        // A peg impact can move a ball back across the rail limit in this same
+        // substep. Correct it immediately and send it back into the playfield.
+        resolveSideRail(b);
         if(b.y>575&&b.y<637){const bw=W/5;for(let wall=1;wall<5;wall++){const wx=wall*bw;if(Math.abs(b.x-wx)<b.r+1&&b.y>582){const side=b.x<wx?-1:1;b.x=wx+side*(b.r+1);b.vx=side*Math.max(20,Math.abs(b.vx)*.58);}}}
         b.trail.push({x:b.x,y:b.y});if(b.trail.length>6)b.trail.shift();
         if(b.y>H-8){payout(b);state.balls.splice(i,1);}

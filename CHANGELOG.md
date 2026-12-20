@@ -1,5 +1,13 @@
 # Changelog
 
+## Version 1.9.3 — Side-rail physics fix
+- Fixed a geometry issue that could trap balls between the outer peg columns and the left/right boundaries.
+- Moved outer peg columns inward with safe clearance on both maps.
+- Added a robust side-rail resolver before and after peg collisions, with a reliable inward rebound.
+- Kept the economy, upgrades, Prestige, offline income, map progression and manual `UPDATE NOW` behavior unchanged.
+
+# Changelog
+
 ## Version 1.9.2 — Automatic PWA Updates
 - Added automatic service-worker update checks when the app launches, returns from another app, receives focus, and periodically while visible.
 - New service workers activate immediately; existing app sessions reload once under the new worker after saving the current game state.

@@ -1,4 +1,4 @@
-# Zen Idle — Orbital (Version 1.9.2)
+# Zen Idle — Orbital (Version 1.9.3)
 
 A calm, self-contained gravity idle game. Balls fall through peg fields, bounce through payout zones and generate currency that can be reinvested into map-specific upgrades.
 
@@ -53,3 +53,8 @@ Use **Export Save** to create a JSON backup. Import it from Settings. Saves are 
 
 ## Update behavior (v1.9.2)
 The app checks for a new service worker on launch, when returning to the foreground, and every 30 seconds while visible. A new version displays an in-app **UPDATE NOW** prompt. The update is activated and the page reloads only after the player taps the button.
+
+## Physics fix (v1.9.3)
+- Moved the outer peg columns inward on both Obsidian Garden and Aurora Foundry, leaving safe clearance between the pegs and side rails.
+- Added a side-rail collision resolver before and after peg collisions. Balls are pushed back into the playable area with a reliable inward rebound instead of being squeezed against an outer peg.
+- Economy, upgrade levels, Prestige, saves, offline income and the manual `UPDATE NOW` flow are unchanged.
