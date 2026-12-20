@@ -1,3 +1,9 @@
+## Version 1.9.7 — Cleaner arena statistics
+- Removed the redundant AUTO DOUBLE / READY TO BUY status tile from the arena footer.
+- Kept the Auto Double upgrade, its purchase flow and its automatic bonus-ball behavior unchanged.
+- Reflowed the remaining three statistics into a three-column desktop layout.
+- Updated the service-worker cache version so the app can detect and install this release.
+
 # Changelog
 
 ## Version 1.9.6 — Cleaner map header

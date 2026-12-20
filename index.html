@@ -56,7 +56,7 @@
     .canvas-wrap{padding:0 10px 10px;position:relative}
     canvas{display:block;width:100%;height:auto;aspect-ratio:390/650;border:1px solid #43505b;border-radius:14px;background:#29343c;touch-action:manipulation}
     .drop-overlay{position:absolute;left:50%;top:43%;bottom:auto;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;pointer-events:auto;color:#fff0f0;background:linear-gradient(180deg,#29181dcc,#17151bdc);border:1.5px solid #ff6872;padding:9px 16px 8px;border-radius:13px;font-size:10px;font-weight:950;letter-spacing:.13em;white-space:nowrap;backdrop-filter:blur(8px);box-shadow:0 0 0 0 #ff596a55,0 5px 20px #0007;animation:doubleTapPulse 1.8s ease-in-out infinite;touch-action:manipulation}.drop-overlay strong{font-size:12px;line-height:1.1}.drop-overlay small{font-size:7px;letter-spacing:.09em;color:#ffc4c7;font-weight:800}@keyframes doubleTapPulse{0%,100%{border-color:#ff596a;box-shadow:0 0 0 0 #ff596a22,0 4px 16px #0006}50%{border-color:#ff9a9e;box-shadow:0 0 0 5px #ff596a20,0 0 19px #ff596a66,0 4px 16px #0006}}@media(prefers-reduced-motion:reduce){.drop-overlay{animation:none}}
-    .arena-foot{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:0 12px 12px}
+    .arena-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:0 12px 12px}
     .arena-stat{background:#0d151c;border:1px solid #293844;border-radius:11px;padding:8px 9px;min-width:0}
     .arena-stat span{display:block;color:#8da0af;font-size:8px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;white-space:nowrap}
     .arena-stat strong{display:block;margin-top:3px;font-size:13px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
@@ -97,7 +97,7 @@
     .prestige-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 8px}.prestige-meta div{padding:8px 9px;border:1px solid #3b354e;border-radius:9px;background:#171625}.prestige-meta span{display:block;color:#9e96b8;font-size:8px;font-weight:850;letter-spacing:.11em}.prestige-meta strong{display:block;margin-top:3px;color:#e3d8ff;font-size:11px;font-variant-numeric:tabular-nums}.prestige-track{height:8px;border:1px solid #4a3e62;background:#0d1018;border-radius:99px;overflow:hidden}.prestige-fill{height:100%;width:0;background:linear-gradient(90deg,#8c72c7,#d1b7ff);border-radius:99px;transition:width .25s ease}.prestige-progress-label{margin:6px 1px 10px;color:#aaa1c1;font-size:8px;font-weight:800;letter-spacing:.04em}
     .prestige button{width:100%;padding:10px;border:1px solid #62527f;border-radius:10px;background:linear-gradient(180deg,#3b3155,#29233c);color:#e0d2ff;font-size:10px;font-weight:900}
     .prestige button:disabled{opacity:.45;cursor:not-allowed}
-    .help-modal{max-height:min(82vh,760px);overflow:hidden}.help-content{overflow:auto;max-height:58vh;padding-right:4px}.help-content section{padding:10px 0;border-bottom:1px solid #293945}.help-content h3{margin:0 0 5px;font-size:12px;color:#c9e8dd}.help-content p{margin:5px 0;color:#aab9c5;font-size:10px;line-height:1.55}.icon-button#helpBtn{font-weight:950;color:#a9efcf}.arena-stat strong#doubleStatus{font-size:10px;color:#a8e8c8}.bottom-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:13px 3px 0;color:#718291;font-size:8px;letter-spacing:.08em;font-weight:750}
+    .help-modal{max-height:min(82vh,760px);overflow:hidden}.help-content{overflow:auto;max-height:58vh;padding-right:4px}.help-content section{padding:10px 0;border-bottom:1px solid #293945}.help-content h3{margin:0 0 5px;font-size:12px;color:#c9e8dd}.help-content p{margin:5px 0;color:#aab9c5;font-size:10px;line-height:1.55}.icon-button#helpBtn{font-weight:950;color:#a9efcf}.bottom-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:13px 3px 0;color:#718291;font-size:8px;letter-spacing:.08em;font-weight:750}
     .bottom-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
     .text-btn{background:#111a22;border:1px solid #2c3c49;border-radius:9px;color:#a9bac5;padding:7px 9px;font-size:8px;font-weight:850}
     .update-banner{position:fixed;z-index:60;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-18px);opacity:0;pointer-events:none;width:min(440px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid #8be4c2;border-radius:15px;background:linear-gradient(135deg,#1d342e,#14232b);box-shadow:0 14px 40px #000b;transition:opacity .2s ease,transform .2s ease}
@@ -131,7 +131,7 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#9be8c7" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="10.8" ry="4.2" transform="rotate(-34 12 12)" stroke="#9be8c7" stroke-width="1.05" opacity=".8"/><circle cx="12" cy="12" r="2.9" fill="#9be8c7"/><circle cx="20.4" cy="6.1" r="1.35" fill="#b9f4dc"/><path d="M12 1.5v2.1M12 20.4v2.1" stroke="#9be8c7" stroke-width="1.15" stroke-linecap="round"/></svg></div>
       <div class="brand-copy"><h1>ZEN IDLE</h1><small><span class="edition-dash">—</span> ORBITAL</small></div>
-      <span class="version">V 1.9.6</span>
+      <span class="version">V 1.9.7</span>
     </div>
     <div class="top-right">
       <button class="icon-button" id="helpBtn" aria-label="Help and FAQ" title="Help and FAQ">?</button><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -153,7 +153,7 @@
       <div class="arena-foot">
         <div class="arena-stat"><span>BALLS IN PLAY</span><strong id="activeBalls">0</strong></div>
         <div class="arena-stat"><span>VALUE PER BALL</span><strong id="ballValue">1 ◈</strong></div>
-        <div class="arena-stat"><span>TOTAL DROPS</span><strong id="dropCount">0</strong></div><div class="arena-stat"><span>AUTO DOUBLE</span><strong id="doubleStatus">LOCKED</strong></div>
+        <div class="arena-stat"><span>TOTAL DROPS</span><strong id="dropCount">0</strong></div>
       </div>
     </section>
 
@@ -185,7 +185,7 @@
     </aside>
   </div>
 
-  <footer class="bottom-row"><span>ZEN IDLE · ORBITAL · V 1.9.6</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
+  <footer class="bottom-row"><span>ZEN IDLE · ORBITAL · V 1.9.7</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
 </main>
 <div class="update-banner" id="updateBanner" role="status" aria-live="polite"><div class="update-copy"><strong>NEW UPDATE AVAILABLE</strong><span>A new version of Zen Idle is ready.</span></div><button id="updateNowBtn" type="button">UPDATE NOW</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -452,7 +452,6 @@
     $('prestigeFill').style.width=prestigeInfo.progress.toFixed(1)+'%';
     $('prestigeProgressLabel').textContent=canPrestige?`${prestigeInfo.progress.toFixed(0)}% · Progress toward ${gain+1} Gravity Cores`:`${prestigeInfo.progress.toFixed(0)}% · First Gravity Core`;
     $('prestigeBtn').disabled=!canPrestige;$('prestigeBtn').textContent=canPrestige?`PRESTIGE NOW · +${gain} CORES`:`${fmt(prestigeAt-state.runEarned)} ◈ until first Core`;
-    const autoReady=upgradeUnlocked(upgradeDefs.find(d=>d.id==='autoTap'));$('doubleStatus').textContent=u.autoTap?'ACTIVE · 2 SEC':autoReady?'READY TO BUY':'LOCKED';
     if(force)renderUpgrades();else updateUpgradeButtons();
     updateChamberCards();
   }

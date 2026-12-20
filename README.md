@@ -1,6 +1,9 @@
-# Zen Idle — Orbital (Version 1.9.6)
+# Zen Idle — Orbital (Version 1.9.7)
 
 A calm gravity idle game with two independent maps, map-specific upgrades, offline progress and permanent Gravity Core Prestige.
+
+## Version 1.9.7
+The redundant AUTO DOUBLE / READY TO BUY status tile has been removed from the arena statistics. The Auto Double upgrade itself remains available in the Upgrades panel and its gameplay behavior is unchanged.
 
 ## Publish with GitHub Pages
 Upload all files from this package to the repository root, replacing the previous versions. Keep the same Pages URL and repository path. Keep the same Pages URL and repository path.
