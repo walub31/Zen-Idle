@@ -1,3 +1,9 @@
+## Version 1.10.4 — Clean brand subtitle
+- Removed the small decorative dash before ORBITAL in the top-left brand lockup.
+- Kept the ZEN IDLE and ORBITAL typography, spacing, app emblem and header controls otherwise unchanged.
+- Updated the visible version badge and service-worker cache to 1.10.4.
+- No gameplay, save data, icon assets or economy changes.
+
 ## Version 1.10.3 — Unified app icon
 - Replaced the legacy circular target icon with a static version of the exact Orbital emblem used in the in-game top-left brand mark.
 - Applied the same mint orbital ring, central core, satellite and dark teal glass-style tile to the SVG favicon, Apple touch icon, Android/PWA 192px icon and 512px icon.

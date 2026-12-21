@@ -1,5 +1,8 @@
-# Zen Idle — Orbital (Version 1.10.3)
+# Zen Idle — Orbital (Version 1.10.4)
 A calm gravity idle game with two independent maps, map-specific upgrades, offline progress and permanent Gravity Core Prestige.
+
+## Version 1.10.4
+Removed the small dash before ORBITAL in the top-left brand subtitle. The rest of the header and app icon remain unchanged.
 
 ## Version 1.10.3
 The app icons now use the same Orbital emblem as the top-left in-game brand mark, rendered as a static icon for iOS, Android and browser/PWA shortcuts. The animated in-game logo is unchanged.
