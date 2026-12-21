@@ -1,3 +1,11 @@
+## Version 1.10.0 — Touch protection, portrait play and copyright
+- Disabled text selection, iOS copy/look-up callouts, context menus and dragging throughout the game interface while keeping regular taps and controls functional.
+- Strengthened gesture handling against pinch zoom and double-tap zoom; the arena continues to support vertical page scrolling.
+- Enforced portrait-only play on touch devices with a dedicated landscape blocking screen, and retained the portrait orientation preference in the PWA manifest.
+- Added a subtle copyright footer: © 2026 ZEN IDLE · ORBITAL · ALL RIGHTS RESERVED.
+- Kept the version badge in the top header and removed the duplicate version number from the footer.
+- No changes to game economy, maps, upgrades, offline progress, prestige or saved data.
+
 ## Version 1.9.9 — Minimal arena backgrounds
 - Removed all decorative gear/cog drawings from the background of both maps.
 - Preserved the arena grid, pegs, balls, payout chambers, map colors and gameplay effects.

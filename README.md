@@ -1,6 +1,9 @@
-# Zen Idle — Orbital (Version 1.9.9)
+# Zen Idle — Orbital (Version 1.10.0)
 
 A calm gravity idle game with two independent maps, map-specific upgrades, offline progress and permanent Gravity Core Prestige.
+
+## Version 1.10.0
+The game interface now blocks text selection, iOS copy/look-up callouts, context menus and browser zoom gestures. Touch devices are restricted to portrait play with a landscape blocking screen as an iOS-compatible fallback. A subtle copyright notice appears at the bottom; the version badge remains only in the top header. Gameplay and save data are unchanged.
 
 ## Version 1.9.9
 All decorative gear/cog graphics have been removed from the backgrounds of both maps for a cleaner arena. The grid, pegs, balls, payout chambers, map colors, ball trails and particles remain unchanged. No gameplay or save-data behavior changed.

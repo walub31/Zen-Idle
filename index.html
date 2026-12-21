@@ -21,10 +21,11 @@
       --mint:#8be4c2; --mint2:#57cfa2; --gold:#f2d18a; --blue:#91c7ef;
       --violet:#c3a9f6; --pink:#f3a5bd; --shadow:0 18px 48px #0005;
     }
-    *{box-sizing:border-box}
+    *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+    input,textarea,select{ -webkit-user-select:text; user-select:text; }
     html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;touch-action:pan-y;overscroll-behavior-x:none;-webkit-text-size-adjust:100%;overflow-x:hidden}
     body{padding:max(12px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% -18%,#324b613c,transparent 52%),linear-gradient(180deg,#0d131b 0%,#090d12 62%)}
-    button{font:inherit;cursor:pointer} button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+    button{font:inherit;cursor:pointer;touch-action:pan-y} button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
     .app{max-width:1120px;margin:0 auto}
     .topbar{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,1.8vw,16px);margin:3px 2px 15px;padding:9px 10px 9px 11px;border:1px solid #2b3d4a;border-radius:18px;background:linear-gradient(112deg,#17232ddd 0%,#121c26e8 58%,#101922e8 100%);box-shadow:inset 0 1px #ffffff0b,0 10px 28px #0003;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
     .brand{display:flex;align-items:center;gap:10px;min-width:0}
@@ -54,8 +55,8 @@
     .live{display:flex;align-items:center;gap:6px;color:#a8c0bc;font-size:9px;font-weight:800;white-space:nowrap}
     .live i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px #8be4c2a8;display:block}
     .canvas-wrap{padding:0 10px 10px;position:relative}
-    canvas{display:block;width:100%;height:auto;aspect-ratio:390/650;border:1px solid #43505b;border-radius:14px;background:#29343c;touch-action:manipulation}
-    .drop-overlay{position:absolute;left:50%;top:43%;bottom:auto;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;pointer-events:auto;color:#fff0f0;background:linear-gradient(180deg,#29181dcc,#17151bdc);border:1.5px solid #ff6872;padding:9px 16px 8px;border-radius:13px;font-size:10px;font-weight:950;letter-spacing:.13em;white-space:nowrap;backdrop-filter:blur(8px);box-shadow:0 0 0 0 #ff596a55,0 5px 20px #0007;animation:doubleTapPulse 1.8s ease-in-out infinite;touch-action:manipulation}.drop-overlay strong{font-size:12px;line-height:1.1}.drop-overlay small{font-size:7px;letter-spacing:.09em;color:#ffc4c7;font-weight:800}@keyframes doubleTapPulse{0%,100%{border-color:#ff596a;box-shadow:0 0 0 0 #ff596a22,0 4px 16px #0006}50%{border-color:#ff9a9e;box-shadow:0 0 0 5px #ff596a20,0 0 19px #ff596a66,0 4px 16px #0006}}@media(prefers-reduced-motion:reduce){.drop-overlay{animation:none}}
+    canvas{display:block;width:100%;height:auto;aspect-ratio:390/650;border:1px solid #43505b;border-radius:14px;background:#29343c;touch-action:pan-y}
+    .drop-overlay{position:absolute;left:50%;top:43%;bottom:auto;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;pointer-events:auto;color:#fff0f0;background:linear-gradient(180deg,#29181dcc,#17151bdc);border:1.5px solid #ff6872;padding:9px 16px 8px;border-radius:13px;font-size:10px;font-weight:950;letter-spacing:.13em;white-space:nowrap;backdrop-filter:blur(8px);box-shadow:0 0 0 0 #ff596a55,0 5px 20px #0007;animation:doubleTapPulse 1.8s ease-in-out infinite;touch-action:pan-y}.drop-overlay strong{font-size:12px;line-height:1.1}.drop-overlay small{font-size:7px;letter-spacing:.09em;color:#ffc4c7;font-weight:800}@keyframes doubleTapPulse{0%,100%{border-color:#ff596a;box-shadow:0 0 0 0 #ff596a22,0 4px 16px #0006}50%{border-color:#ff9a9e;box-shadow:0 0 0 5px #ff596a20,0 0 19px #ff596a66,0 4px 16px #0006}}@media(prefers-reduced-motion:reduce){.drop-overlay{animation:none}}
     .arena-foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 12px 12px}
     .arena-stat{background:#0d151c;border:1px solid #293844;border-radius:11px;padding:8px 9px;min-width:0}
     .arena-stat span{display:block;color:#8da0af;font-size:8px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;white-space:nowrap}
@@ -98,6 +99,15 @@
     .prestige button{width:100%;padding:10px;border:1px solid #62527f;border-radius:10px;background:linear-gradient(180deg,#3b3155,#29233c);color:#e0d2ff;font-size:10px;font-weight:900}
     .prestige button:disabled{opacity:.45;cursor:not-allowed}
     .help-modal{max-height:min(82vh,760px);overflow:hidden}.help-content{overflow:auto;max-height:58vh;padding-right:4px}.help-content section{padding:10px 0;border-bottom:1px solid #293945}.help-content h3{margin:0 0 5px;font-size:12px;color:#c9e8dd}.help-content p{margin:5px 0;color:#aab9c5;font-size:10px;line-height:1.55}.icon-button#helpBtn{font-weight:950;color:#a9efcf}.bottom-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:13px 3px 0;color:#718291;font-size:8px;letter-spacing:.08em;font-weight:750}
+    .bottom-row .copyright{color:#647584;font-size:7px;letter-spacing:.075em;font-weight:750;text-transform:uppercase;white-space:nowrap}
+    .orientation-notice{display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;padding:26px;background:radial-gradient(ellipse at 50% 35%,#263d48 0%,#101922 48%,#080c11 100%);text-align:center}
+    .orientation-notice-card{width:min(100%,340px);padding:28px 24px;border:1px solid #405461;border-radius:22px;background:linear-gradient(180deg,#1b2933f5,#101820f5);box-shadow:0 24px 70px #000b}
+    .orientation-icon{font-size:42px;line-height:1;color:#9be8c7;margin-bottom:16px;text-shadow:0 0 22px #8be4c255}
+    .orientation-notice strong{display:block;color:#edf4f7;font-size:14px;letter-spacing:.13em;font-weight:950}
+    .orientation-notice span{display:block;color:#a8bac5;font-size:11px;line-height:1.55;margin-top:9px}
+    html.orientation-landscape,html.orientation-landscape body{overflow:hidden!important}
+    html.orientation-landscape .orientation-notice{display:flex}
+
     .bottom-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
     .text-btn{background:#111a22;border:1px solid #2c3c49;border-radius:9px;color:#a9bac5;padding:7px 9px;font-size:8px;font-weight:850}
     .update-banner{position:fixed;z-index:60;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-18px);opacity:0;pointer-events:none;width:min(440px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid #8be4c2;border-radius:15px;background:linear-gradient(135deg,#1d342e,#14232b);box-shadow:0 14px 40px #000b;transition:opacity .2s ease,transform .2s ease}
@@ -131,7 +141,7 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#9be8c7" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="10.8" ry="4.2" transform="rotate(-34 12 12)" stroke="#9be8c7" stroke-width="1.05" opacity=".8"/><circle cx="12" cy="12" r="2.9" fill="#9be8c7"/><circle cx="20.4" cy="6.1" r="1.35" fill="#b9f4dc"/><path d="M12 1.5v2.1M12 20.4v2.1" stroke="#9be8c7" stroke-width="1.15" stroke-linecap="round"/></svg></div>
       <div class="brand-copy"><h1>ZEN IDLE</h1><small><span class="edition-dash">—</span> ORBITAL</small></div>
-      <span class="version">V 1.9.9</span>
+      <span class="version">V 1.10.0</span>
     </div>
     <div class="top-right">
       <button class="icon-button" id="helpBtn" aria-label="Help and FAQ" title="Help and FAQ">?</button><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -186,8 +196,15 @@
     </aside>
   </div>
 
-  <footer class="bottom-row"><span>ZEN IDLE · ORBITAL · V 1.9.9</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
+  <footer class="bottom-row"><span class="copyright">© 2026 ZEN IDLE · ORBITAL · ALL RIGHTS RESERVED</span><div class="bottom-actions"><button class="text-btn" id="saveBtn">SAVE NOW</button><button class="text-btn" id="exportBtn">EXPORT SAVE</button></div></footer>
 </main>
+<div class="orientation-notice" id="orientationNotice" role="alertdialog" aria-modal="true" aria-label="Portrait mode required">
+  <div class="orientation-notice-card">
+    <div class="orientation-icon" aria-hidden="true">↻</div>
+    <strong>PORTRAIT MODE ONLY</strong>
+    <span>Zen Idle is designed for portrait play. Rotate your device back to portrait to continue.</span>
+  </div>
+</div>
 <div class="update-banner" id="updateBanner" role="status" aria-live="polite"><div class="update-copy"><strong>NEW UPDATE AVAILABLE</strong><span>A new version of Zen Idle is ready.</span></div><button id="updateNowBtn" type="button">UPDATE NOW</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
@@ -677,15 +694,39 @@
   document.querySelectorAll('.mode').forEach(btn=>btn.addEventListener('click',()=>{state.buyMode=btn.dataset.mode;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b===btn));renderUpgrades();saveGame(false);}));
   canvas.addEventListener('pointerdown',event=>{const rect=canvas.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width*W;spawnBall(clamp(x,18,W-18));showToast('Bonus ball launched.');});
   $('tapPrompt').addEventListener('click',event=>{event.stopPropagation();spawnBall(W/2);showToast('Bonus ball launched.');});
-  // Keep the game locked to its designed viewport on touch devices. Normal taps still work.
-  const preventBrowserZoom = event => event.preventDefault();
-  ['gesturestart','gesturechange','gestureend'].forEach(type => document.addEventListener(type, preventBrowserZoom, {passive:false}));
+  // Prevent iOS text selection/copy callouts and browser zoom while preserving normal taps and page scrolling.
+  const preventBrowserGesture = event => event.preventDefault();
+  ['gesturestart','gesturechange','gestureend'].forEach(type => document.addEventListener(type, preventBrowserGesture, {passive:false}));
   document.addEventListener('touchmove', event => {
     if (event.touches && event.touches.length > 1) event.preventDefault();
   }, {passive:false});
   document.addEventListener('dblclick', event => {
     if (!event.target.closest('input, textarea, select')) event.preventDefault();
   }, {passive:false});
+  document.addEventListener('contextmenu', event => {
+    if (!event.target.closest('input, textarea, select')) event.preventDefault();
+  });
+  document.addEventListener('selectstart', event => {
+    if (!event.target.closest('input, textarea, select')) event.preventDefault();
+  });
+  document.addEventListener('dragstart', event => event.preventDefault());
+
+  // Keep touch devices in portrait. iOS PWAs do not expose a reliable orientation lock,
+  // so a dedicated portrait screen blocks play if the device is turned sideways.
+  const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window);
+  function updateOrientationGuard() {
+    const isLandscape = window.matchMedia('(orientation: landscape)').matches || window.innerWidth > window.innerHeight;
+    document.documentElement.classList.toggle('orientation-landscape', isTouchDevice && isLandscape);
+  }
+  updateOrientationGuard();
+  window.addEventListener('resize', updateOrientationGuard, {passive:true});
+  window.addEventListener('orientationchange', () => window.setTimeout(updateOrientationGuard, 120), {passive:true});
+  // On platforms that support the Screen Orientation API, request portrait after the first real touch.
+  document.addEventListener('pointerdown', () => {
+    if (screen.orientation && typeof screen.orientation.lock === 'function') {
+      screen.orientation.lock('portrait').catch(() => {});
+    }
+  }, {once:true, passive:true});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('settingsModal').classList.remove('open');$('prestigeModal').classList.remove('open');$('helpModal').classList.remove('open');$('mapReturnModal').classList.remove('open');}});
   // iOS pauses an installed web app when the player switches to another app.
   // Checkpoint on the way out, then calculate both maps immediately when the app becomes visible again.
