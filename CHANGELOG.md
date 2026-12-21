@@ -1,3 +1,11 @@
+## Version 1.10.5 — Unified brand name
+- Standardized the public-facing product name as “ZEN IDLE ORBITAL” without a dash or dot between IDLE and ORBITAL.
+- Updated the Help & FAQ kicker to “ZEN IDLE ORBITAL · PLAYER GUIDE”.
+- Updated the footer to “© 2026 ZEN IDLE ORBITAL · ALL RIGHTS RESERVED”.
+- Updated the HTML title, iPhone web-app title, PWA name, orientation notice, update messages and in-game save/error messages.
+- Kept the header lockup visually unchanged: “ZEN IDLE” above “ORBITAL”. The PWA short name remains “ZEN IDLE” to fit Home Screen labels.
+- Preserved the existing localStorage save key, icons, maps, gameplay, economy and upgrade data.
+
 ## Version 1.10.4 — Clean brand subtitle
 - Removed the small decorative dash before ORBITAL in the top-left brand lockup.
 - Kept the ZEN IDLE and ORBITAL typography, spacing, app emblem and header controls otherwise unchanged.

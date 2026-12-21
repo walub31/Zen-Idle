@@ -1,9 +1,9 @@
-/* Zen Idle — Orbital PWA service worker (v1.10.4)
+/* ZEN IDLE ORBITAL PWA service worker (v1.10.5)
  * Network-first app shell, offline cache fallback, and player-confirmed updates.
  * Activation never navigates clients from inside the activate event; the page
  * reloads itself after controllerchange, avoiding an iOS Home Screen deadlock.
  */
-const CACHE_NAME = 'zen-idle-orbital-v1-10-4';
+const CACHE_NAME = 'zen-idle-orbital-v1-10-5';
 const CACHE_PREFIX = 'zen-idle-orbital-';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 

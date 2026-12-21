@@ -1,5 +1,8 @@
-# Zen Idle — Orbital (Version 1.10.4)
+# ZEN IDLE ORBITAL (Version 1.10.5)
 A calm gravity idle game with two independent maps, map-specific upgrades, offline progress and permanent Gravity Core Prestige.
+
+## Version 1.10.5
+Standardized the public-facing name as ZEN IDLE ORBITAL, with no separator between IDLE and ORBITAL. The Help & FAQ heading, copyright footer, HTML title, iPhone web-app title, PWA name and in-game product references now use the same name. The compact PWA short name remains ZEN IDLE. Existing saves and gameplay are unchanged.
 
 ## Version 1.10.4
 Removed the small dash before ORBITAL in the top-left brand subtitle. The rest of the header and app icon remain unchanged.
