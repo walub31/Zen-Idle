@@ -1,5 +1,8 @@
-# Zen Idle — Orbital (Version 1.10.1)
+# Zen Idle — Orbital (Version 1.10.2)
 A calm gravity idle game with two independent maps, map-specific upgrades, offline progress and permanent Gravity Core Prestige.
+
+## Version 1.10.2
+Large values now use compact short-scale suffixes, and the mobile header has fixed responsive sizing so the balance cannot overlap the game title, version badge, help button or settings button. All saved progress and game-economy logic are preserved.
 
 ## Version 1.10.1
 INCOME / MIN now shows a rolling average of credited income over up to five minutes. Active-map data comes from actual ball payouts; inactive and offline maps use the simulated accrual credited to the wallet. The total adds the measured rates of every unlocked map. The stat displays CALCULATING until one minute of measurement is available. The highest payout-zone caption is now MAX on both maps. Existing saves, payout values, upgrades and the economy are preserved.

@@ -1,3 +1,10 @@
+## Version 1.10.2 — Compact balance and stable mobile header
+- Added compact short-scale number suffixes for large values (K, M, B, T, Qa, Qi, Sx, Sp, Oc, No and Dc) so late-game balances and statistics remain readable.
+- Reworked the top header into a constrained responsive layout; the balance has a fixed responsive width and cannot push the version, help or settings controls out of position.
+- Added safe overflow handling and a narrow-screen fallback while retaining the existing brand, version badge and controls.
+- Preserved all game logic, balances, upgrades, maps, payout values, measured-income tracking and saved progress.
+- Updated the service-worker cache version for the player-confirmed update flow.
+
 ## Version 1.10.1 — Measured income statistics and payout labels
 - Replaced the theoretical equal-probability INCOME / MIN figures with rolling, credited-income averages over up to five minutes.
 - Active-map measurements use actual ball payouts and their landed payout-zone multipliers.

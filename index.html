@@ -27,20 +27,20 @@
     body{padding:max(12px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% -18%,#324b613c,transparent 52%),linear-gradient(180deg,#0d131b 0%,#090d12 62%)}
     button{font:inherit;cursor:pointer;touch-action:pan-y} button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
     .app{max-width:1120px;margin:0 auto}
-    .topbar{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,1.8vw,16px);margin:3px 2px 15px;padding:9px 10px 9px 11px;border:1px solid #2b3d4a;border-radius:18px;background:linear-gradient(112deg,#17232ddd 0%,#121c26e8 58%,#101922e8 100%);box-shadow:inset 0 1px #ffffff0b,0 10px 28px #0003;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-    .brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(6px,1.5vw,14px);margin:3px 2px 15px;padding:9px 10px 9px 11px;border:1px solid #2b3d4a;border-radius:18px;background:linear-gradient(112deg,#17232ddd 0%,#121c26e8 58%,#101922e8 100%);box-shadow:inset 0 1px #ffffff0b,0 10px 28px #0003;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0;overflow:hidden}
     .brand-mark{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:radial-gradient(circle at 30% 22%,#36535c,#1b2b35 72%);border:1px solid #526b73;box-shadow:inset 0 1px #ffffff20,0 7px 19px #0004;flex:none}
     .brand-mark svg{width:27px;height:27px;filter:drop-shadow(0 0 5px #8be4c244);animation:orbitalMarkDrift 28s linear infinite;transform-origin:center}
     @keyframes orbitalMarkDrift{to{transform:rotate(360deg)}}
-    .brand-copy{display:flex;flex-direction:column;justify-content:center;min-width:0}
+    .brand-copy{display:flex;flex:0 1 auto;flex-direction:column;justify-content:center;min-width:0;overflow:hidden}
     .brand h1{font-size:clamp(17px,2vw,21px);letter-spacing:.085em;font-weight:900;margin:0;line-height:1.02;white-space:nowrap}
     .brand small{display:block;color:#a6bbc5;font-size:9px;letter-spacing:.24em;font-weight:850;margin-top:5px;line-height:1;white-space:nowrap}
     .brand small .edition-dash{color:#607987;margin-right:4px}
-    .version{border:1px solid #405b65;color:#c0d8d9;background:linear-gradient(180deg,#1b3038,#15252d);border-radius:50px;padding:6px 9px;font-size:9px;letter-spacing:.14em;font-weight:900;margin-left:4px;white-space:nowrap;box-shadow:inset 0 1px #ffffff0b}
-    .top-right{display:flex;align-items:center;gap:9px;flex:none}
-    .wallet{background:linear-gradient(180deg,#1d2a32,#141e26);border:1px solid #40525c;border-radius:13px;padding:8px 12px;text-align:right;min-width:110px;box-shadow:0 7px 20px #0003}
+    .version{flex:none;border:1px solid #405b65;color:#c0d8d9;background:linear-gradient(180deg,#1b3038,#15252d);border-radius:50px;padding:6px 9px;font-size:9px;letter-spacing:.14em;font-weight:900;margin-left:2px;white-space:nowrap;box-shadow:inset 0 1px #ffffff0b}
+    .top-right{display:flex;align-items:center;gap:9px;flex:0 0 auto;min-width:0}
+    .wallet{width:clamp(120px,20vw,220px);min-width:0;max-width:220px;flex:0 1 auto;background:linear-gradient(180deg,#1d2a32,#141e26);border:1px solid #40525c;border-radius:13px;padding:8px 12px;text-align:right;box-shadow:0 7px 20px #0003;overflow:hidden}
     .wallet-label{color:var(--muted);font-size:8px;text-transform:uppercase;letter-spacing:.16em;font-weight:850}
-    .wallet-value{font-size:18px;color:var(--gold);font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+    .wallet-value{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(12px,1.7vw,18px);color:var(--gold);font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
     .icon-button{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:12px;background:#17222b;color:#b8cbd5;font-size:16px}
     .stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 13px}
     .stat{padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:#111923b8;min-width:0}
@@ -125,12 +125,12 @@
     .setting-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:#111a22;border:1px solid #2c3c49;border-radius:11px;font-size:10px}
     .setting-row button{border:1px solid #4d7e6a;background:#1a3028;color:#a8edca;border-radius:8px;padding:6px 10px;font-size:9px;font-weight:850}
     .setting-row input{accent-color:#8be4c2}
-    @media(max-width:480px){.topbar{padding:7px 7px 7px 8px;gap:6px;border-radius:15px}.brand{gap:7px}.brand-mark{width:37px;height:37px;border-radius:12px}.brand-mark svg{width:22px;height:22px}.brand h1{font-size:14px;letter-spacing:.065em}.brand small{font-size:7px;letter-spacing:.21em;margin-top:4px}.version{font-size:7px;padding:5px 6px;letter-spacing:.1em;margin-left:0}.top-right{gap:5px}.icon-button{width:32px;height:32px;border-radius:10px;font-size:14px}.wallet{min-width:78px;padding:6px 8px;border-radius:11px}.wallet-label{font-size:7px}.wallet-value{font-size:14px}}
-    @media(max-width:360px){.brand-mark{width:34px;height:34px}.brand{gap:6px}.brand h1{font-size:13px}.brand small{font-size:6.5px}.version{padding:4px 5px}.top-right{gap:4px}.icon-button{width:29px;height:29px}.wallet{min-width:72px;padding:5px 6px}.wallet-value{font-size:13px}}
+    @media(max-width:480px){.topbar{grid-template-columns:minmax(0,1fr) auto;padding:7px 7px 7px 8px;gap:5px;border-radius:15px}.brand{gap:6px;min-width:0}.brand-mark{width:37px;height:37px;border-radius:12px}.brand-mark svg{width:22px;height:22px}.brand h1{font-size:13px;letter-spacing:.055em}.brand small{font-size:7px;letter-spacing:.19em;margin-top:4px}.version{font-size:7px;padding:5px 6px;letter-spacing:.08em;margin-left:0}.top-right{gap:4px}.icon-button{width:31px;height:31px;border-radius:10px;font-size:14px}.wallet{width:clamp(92px,27vw,122px);min-width:0;max-width:122px;padding:6px 8px;border-radius:11px}.wallet-label{font-size:7px}.wallet-value{font-size:clamp(11px,3vw,13px)}}
+    @media(max-width:390px){body{padding-left:8px;padding-right:8px}.brand-mark{width:34px;height:34px}.brand{gap:5px}.brand h1{font-size:12.5px;letter-spacing:.045em}.brand small{font-size:6.5px;letter-spacing:.16em}.version{font-size:6.5px;padding:4px 5px;letter-spacing:.06em}.top-right{gap:4px}.icon-button{width:29px;height:29px}.wallet{width:clamp(82px,24vw,96px);min-width:0;padding:5px 6px}.wallet-label{font-size:6.5px}.wallet-value{font-size:clamp(10px,3.1vw,12px)}}
     @media(prefers-reduced-motion:reduce){.brand-mark svg{animation:none}}
+    @media(max-width:350px){.topbar{grid-template-columns:minmax(0,1fr);row-gap:6px}.top-right{justify-content:flex-end}.wallet{width:104px;max-width:104px}}
     @media(max-width:780px){.arena-foot{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.side{gap:10px}.arena-panel{position:relative}.lower-grid{grid-template-columns:1fr}.upgrade-list{display:grid;grid-template-columns:1fr 1fr}.upgrade{grid-template-columns:34px minmax(0,1fr);align-items:start;gap:7px}.upgrade-icon{width:32px;height:32px;font-size:15px}.upgrade-copy{min-height:67px}.buy{grid-column:1/-1;width:100%;display:flex;align-items:center;justify-content:center;gap:5px;padding:8px}.buy small{display:inline;margin:0}.stats-strip{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:390px){body{padding-left:8px;padding-right:8px}.brand h1{font-size:17px}.version{font-size:8px;padding:5px 6px}.wallet{min-width:93px;padding:7px 9px}.wallet-value{font-size:16px}.upgrade-list{grid-template-columns:1fr}.upgrade{grid-template-columns:37px minmax(0,1fr) auto;align-items:center}.upgrade-icon{width:35px;height:35px}.upgrade-copy{min-height:0}.buy{grid-column:auto;width:auto;display:block;min-width:78px}.buy small{display:block;margin-top:2px}}
-    @media(max-width:390px){.topbar{padding:7px 7px 7px 8px;gap:5px}.brand{gap:7px}.brand-mark{width:36px;height:36px}.brand-mark svg{width:21px;height:21px}.brand h1{font-size:14px;letter-spacing:.055em}.brand small{font-size:7px;letter-spacing:.19em}.version{font-size:7px;padding:5px 6px;margin-left:0}.top-right{gap:5px}.icon-button{width:31px;height:31px}.wallet{min-width:78px;padding:6px 7px}.wallet-label{font-size:7px}.wallet-value{font-size:14px}}
+    @media(max-width:390px){.upgrade-list{grid-template-columns:1fr}.upgrade{grid-template-columns:37px minmax(0,1fr) auto;align-items:center}.upgrade-icon{width:35px;height:35px}.upgrade-copy{min-height:0}.buy{grid-column:auto;width:auto;display:block;min-width:78px}.buy small{display:block;margin-top:2px}}
     @media(min-width:781px){.arena-panel{position:sticky;top:12px}.side{padding-bottom:10px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
@@ -141,7 +141,7 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#9be8c7" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="10.8" ry="4.2" transform="rotate(-34 12 12)" stroke="#9be8c7" stroke-width="1.05" opacity=".8"/><circle cx="12" cy="12" r="2.9" fill="#9be8c7"/><circle cx="20.4" cy="6.1" r="1.35" fill="#b9f4dc"/><path d="M12 1.5v2.1M12 20.4v2.1" stroke="#9be8c7" stroke-width="1.15" stroke-linecap="round"/></svg></div>
       <div class="brand-copy"><h1>ZEN IDLE</h1><small><span class="edition-dash">—</span> ORBITAL</small></div>
-      <span class="version">V 1.10.1</span>
+      <span class="version">V 1.10.2</span>
     </div>
     <div class="top-right">
       <button class="icon-button" id="helpBtn" aria-label="Help and FAQ" title="Help and FAQ">?</button><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -213,6 +213,7 @@
     <h2 id="helpTitle">Help & FAQ</h2>
     <div class="help-content">
       <section><h3>How to play</h3><p>Balls fall through the peg field and land in one of five payout zones. Each zone has its own multiplier. Tap the arena or the DOUBLE TAP button to launch an extra bonus ball.</p></section>
+      <section><h3>Large numbers</h3><p>Very large values use compact short-scale suffixes: K = thousand, M = million, B = billion, T = trillion, Qa = quadrillion, Qi = quintillion, Sx = sextillion, Sp = septillion, Oc = octillion, No = nonillion and Dc = decillion.</p></section>
       <section><h3>Independent map upgrades</h3><p>Each map has its own upgrade levels, production speed, ball value, multipliers, Dream Flow and Auto Double. Upgrading Obsidian Garden does not upgrade Aurora Foundry. Your ◈ balance is shared, but every map must be upgraded separately.</p><p>Use ×1, ×10 or MAX to choose how many levels to buy for the currently selected map.</p></section>
       <section><h3>Two maps, two economies</h3><p><strong>Obsidian Garden</strong> is the starting map. <strong>Aurora Foundry</strong> unlocks at 25,000 ◈ lifetime earnings. Each map has a different peg layout and payout multipliers.</p><p>Every unlocked map continues producing income while you play on the other one. When you return to a map, its personal return summary shows how much it earned while you were away. The amount is already included in your shared balance.</p></section>
       <section><h3>Dream Flow — offline earnings</h3><p>Dream Flow is upgraded separately on each map. Level 0 starts at 50%. Levels 1–5 provide 60%, 70%, 80%, 90% and 100% offline efficiency. The offline time cap grows from 8 to 26 hours: 8, 12, 16, 20, 24 and 26 hours.</p><p>When you return from another app or reopen the game, you receive one Welcome Back summary with the combined earnings from every unlocked map. Each map uses its own production rate, Dream Flow level and time cap.</p></section>
@@ -272,10 +273,18 @@
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
   const fmt = n => {
     if (!Number.isFinite(n)) return '0';
-    if (Math.abs(n) < 1000) return n.toLocaleString('en-US',{maximumFractionDigits:n<100?1:0});
-    const units = [['T',1e12],['B',1e9],['M',1e6],['K',1e3]];
-    for (const [label,scale] of units) if (n >= scale) return (n/scale).toLocaleString('en-US',{maximumFractionDigits:2}) + label;
-    return '0';
+    const value = Math.abs(n);
+    if (value < 1000) return n.toLocaleString('en-US',{maximumFractionDigits:value<100?1:0});
+    // Short-scale suffixes keep late-game values readable without stretching the UI.
+    const units = [['Dc',1e33],['No',1e30],['Oc',1e27],['Sp',1e24],['Sx',1e21],['Qi',1e18],['Qa',1e15],['T',1e12],['B',1e9],['M',1e6],['K',1e3]];
+    let index = units.findIndex(([,scale]) => value >= scale);
+    if (index < 0) return n.toLocaleString('en-US',{maximumFractionDigits:2});
+    let scaled = value / units[index][1];
+    // Avoid awkward rounded values such as 1,000K when the next suffix is clearer.
+    if (scaled >= 999.995 && index > 0) { index -= 1; scaled = value / units[index][1]; }
+    if (scaled >= 999.995 && index === 0) return n.toExponential(2).replace('e+','e');
+    const sign = n < 0 ? '-' : '';
+    return sign + scaled.toLocaleString('en-US',{maximumFractionDigits:2}) + units[index][0];
   };
   const defaultUpgrades = () => ({value:0,tempo:0,luck:0,mult:0,duo:0,offline:0,magnet:0,autoTap:0});
   const upgradeDefs = [
