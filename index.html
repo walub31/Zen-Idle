@@ -141,7 +141,7 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#9be8c7" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="10.8" ry="4.2" transform="rotate(-34 12 12)" stroke="#9be8c7" stroke-width="1.05" opacity=".8"/><circle cx="12" cy="12" r="2.9" fill="#9be8c7"/><circle cx="20.4" cy="6.1" r="1.35" fill="#b9f4dc"/><path d="M12 1.5v2.1M12 20.4v2.1" stroke="#9be8c7" stroke-width="1.15" stroke-linecap="round"/></svg></div>
       <div class="brand-copy"><h1>ZEN IDLE</h1><small><span class="edition-dash">—</span> ORBITAL</small></div>
-      <span class="version">V 1.10.0</span>
+      <span class="version">V 1.10.1</span>
     </div>
     <div class="top-right">
       <button class="icon-button" id="helpBtn" aria-label="Help and FAQ" title="Help and FAQ">?</button><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -217,6 +217,7 @@
       <section><h3>Two maps, two economies</h3><p><strong>Obsidian Garden</strong> is the starting map. <strong>Aurora Foundry</strong> unlocks at 25,000 ◈ lifetime earnings. Each map has a different peg layout and payout multipliers.</p><p>Every unlocked map continues producing income while you play on the other one. When you return to a map, its personal return summary shows how much it earned while you were away. The amount is already included in your shared balance.</p></section>
       <section><h3>Dream Flow — offline earnings</h3><p>Dream Flow is upgraded separately on each map. Level 0 starts at 50%. Levels 1–5 provide 60%, 70%, 80%, 90% and 100% offline efficiency. The offline time cap grows from 8 to 26 hours: 8, 12, 16, 20, 24 and 26 hours.</p><p>When you return from another app or reopen the game, you receive one Welcome Back summary with the combined earnings from every unlocked map. Each map uses its own production rate, Dream Flow level and time cap.</p></section>
       <section><h3>Auto Double</h3><p>Auto Double is a late-game upgrade that costs 10,000,000 ◈ on each map. It automatically launches a two-ball bonus burst every 2 seconds on that map. It does not permanently double every regular drop. Auto Double remains unlocked through Prestige on each map where it was purchased.</p></section>
+      <section><h3>Income / Min</h3><p>Income / Min is a rolling average of credited income over up to the last five minutes. For the map currently on screen, it uses the real payouts from balls landing in the payout zones. The map running in the background and offline periods use the simulated income that is actually credited to your balance. After an update or a map unlock, the value may show CALCULATING until at least one minute of measurement is available. The total at the top adds the measured rates of all unlocked maps.</p></section>
       <section><h3>Balanced progression</h3><p>Early Ball Energy levels are intentionally affordable and give a clear increase to each payout. Gentle Current improves the number of balls launched, while Lucky Orbs, Resonance, Double Impulse and Gravity Field add smaller gains that become valuable together. Upgrade prices rise with each level, so the early game feels rewarding while later levels remain long-term goals. Each map has its own upgrade levels and income rate.</p></section>
       <section><h3>Prestige</h3><p>Prestige unlocks at 100,000 ◈ earned in the current run. Gravity Core rewards use a slightly progressive formula: floor((run earnings ÷ 100,000)^1.05). For example, 100,000 ◈ grants 1 Core, 400,000 ◈ grants 4 Cores and 1,000,000 ◈ grants 11 Cores. The Prestige panel shows your current run earnings, available reward and progress toward the next Core. Each Core adds 10% income. Your map unlocks and purchased Auto Double upgrades remain, while the other upgrade levels reset separately on each map.</p></section>
       <section><h3>Saving & offline progress</h3><p>Your progress is saved automatically about every 12 seconds and immediately when the app goes into the background. When you return from another app (for example, WhatsApp), Zen Idle calculates the time away and shows a Welcome Back summary without requiring you to close and reopen the game. The same calculation also works after closing the app or restarting your phone.</p><p>Offline earnings are calculated separately for every unlocked map using its saved production rate, Dream Flow level and offline time cap. Use Export Save to create a backup. Import it from Settings to restore progress on this or another device. Browser data is local, so keep a backup before clearing it.</p></section>
@@ -339,6 +340,86 @@
   }
   function totalBallsPerMinute(){let total=0;for(let i=0;i<state.unlockedChambers;i++)total+=baseBpm(i);return total;}
   function incomePerMinute(){let total=0;for(let i=0;i<state.unlockedChambers;i++)total+=mapIncomePerMinute(i);return total;}
+
+  // Statistics use credited income, not the theoretical equal-probability estimate.
+  // Active-map entries are actual ball payouts; inactive/offline entries are intervals
+  // matching the simulated earnings credited to the player's balance.
+  const INCOME_WINDOW_MS = 5 * 60 * 1000;
+  const INCOME_MIN_SAMPLE_MS = 60 * 1000;
+  let incomeHistory = [[], []];
+  let incomeTrackingStartedAt = [null, null];
+
+  function ensureIncomeTracking(mapIndex, startAt = Date.now()) {
+    if (!Number.isFinite(incomeTrackingStartedAt[mapIndex])) {
+      incomeTrackingStartedAt[mapIndex] = startAt;
+    }
+  }
+  function pruneIncomeHistory(now = Date.now()) {
+    const cutoff = now - INCOME_WINDOW_MS - 1000;
+    for (let map = 0; map < incomeHistory.length; map++) {
+      const entries = incomeHistory[map];
+      incomeHistory[map] = entries.filter(entry => entry.end >= cutoff);
+      if (incomeHistory[map].length > 2500) {
+        incomeHistory[map] = incomeHistory[map].slice(-2500);
+      }
+    }
+  }
+  function recordIncomeEvent(mapIndex, amount, at = Date.now()) {
+    if (!(amount > 0) || !Number.isFinite(amount) || !Number.isFinite(at)) return;
+    ensureIncomeTracking(mapIndex, at);
+    incomeHistory[mapIndex].push({ kind: 'event', start: at, end: at, amount });
+    pruneIncomeHistory(at);
+  }
+  function recordIncomeInterval(mapIndex, start, end, amount) {
+    if (!(amount > 0) || !Number.isFinite(amount) || !Number.isFinite(start) || !Number.isFinite(end) || end <= start) return;
+    ensureIncomeTracking(mapIndex, start);
+    const entries = incomeHistory[mapIndex];
+    const previous = entries[entries.length - 1];
+    const newRate = amount / (end - start);
+    if (previous && previous.kind === 'interval' && start >= previous.end - 250 && start <= previous.end + 250) {
+      const previousDuration = Math.max(1, previous.end - previous.start);
+      const previousRate = previous.amount / previousDuration;
+      const relativeDifference = Math.abs(newRate - previousRate) / Math.max(Math.abs(newRate), Math.abs(previousRate), 1e-12);
+      if (relativeDifference <= 0.005) {
+        previous.amount += amount;
+        previous.end = Math.max(previous.end, end);
+        pruneIncomeHistory(end);
+        return;
+      }
+    }
+    entries.push({ kind: 'interval', start, end, amount });
+    pruneIncomeHistory(end);
+  }
+  function measuredIncomePerMinute(mapIndex, now = Date.now()) {
+    if (mapIndex >= state.unlockedChambers) return 0;
+    const trackingStart = incomeTrackingStartedAt[mapIndex];
+    if (!Number.isFinite(trackingStart)) return null;
+    const windowStart = Math.max(now - INCOME_WINDOW_MS, trackingStart);
+    const elapsed = now - windowStart;
+    if (elapsed < INCOME_MIN_SAMPLE_MS) return null;
+    let earned = 0;
+    for (const entry of incomeHistory[mapIndex]) {
+      if (entry.kind === 'event') {
+        if (entry.start >= windowStart && entry.start <= now) earned += entry.amount;
+      } else {
+        const overlap = Math.max(0, Math.min(entry.end, now) - Math.max(entry.start, windowStart));
+        if (overlap > 0) earned += entry.amount * (overlap / Math.max(1, entry.end - entry.start));
+      }
+    }
+    return earned / (elapsed / 60000);
+  }
+  function measuredTotalIncomePerMinute(now = Date.now()) {
+    let total = 0;
+    for (let map = 0; map < state.unlockedChambers; map++) {
+      const rate = measuredIncomePerMinute(map, now);
+      if (rate === null) return null;
+      total += rate;
+    }
+    return total;
+  }
+  function incomeRateText(rate) {
+    return rate === null ? 'CALCULATING…' : `${fmt(rate)} ◈`;
+  }
   function nextCost(def,level=mapUpgrades()[def.id]){return Math.floor(def.base*Math.pow(def.growth,level));}
   function bulkCost(def,count,index=state.currentChamber){let sum=0;for(let i=0;i<count;i++)sum+=nextCost(def,mapUpgrades(index)[def.id]+i);return sum;}
   function maxAffordable(def,index=state.currentChamber){let n=0,cost=0,level=mapUpgrades(index)[def.id];while(level+n<def.max){const next=nextCost(def,level+n);if(cost+next>state.cash)break;cost+=next;n++;}return {n,cost};}
@@ -434,7 +515,7 @@
       const status=document.querySelector(`[data-map-status="${c.id}"]`),rate=document.querySelector(`[data-map-rate="${c.id}"]`),pending=document.querySelector(`[data-map-pending="${c.id}"]`);
       if(!status||!rate||!pending)return;
       status.textContent=active?'● ACTIVE · LIVE':unlocked?'● RUNNING IN BACKGROUND':`UNLOCK AT ${fmt(c.unlock)} ◈`;
-      rate.textContent=unlocked?`${fmt(mapIncomePerMinute(c.id))} ◈ / MIN`:'';
+      rate.textContent=unlocked?`${incomeRateText(measuredIncomePerMinute(c.id))} / MIN`:'';
       pending.textContent=unlocked&&!active&&ms.pendingEarnings>0?`AWAY EARNINGS · +${fmt(ms.pendingEarnings)} ◈`:'';
     });
   }
@@ -459,10 +540,10 @@
     return {level,prev,next,progress:clamp((state.runEarned-prev)/(next-prev)*100,0,100)};
   }
   function updateUI(force=false){
-    $('cash').textContent=fmt(state.cash)+' ◈';$('incomeMinute').textContent=fmt(incomePerMinute())+' ◈';$('lifetime').textContent=fmt(state.totalEarned)+' ◈';$('coreCount').textContent=fmt(state.cores)+' ✦';
+    $('cash').textContent=fmt(state.cash)+' ◈';$('incomeMinute').textContent=incomeRateText(measuredTotalIncomePerMinute());$('lifetime').textContent=fmt(state.totalEarned)+' ◈';$('coreCount').textContent=fmt(state.cores)+' ✦';
     const info=levelInfo();$('level').textContent=`Level ${info.level}`;$('progressText').textContent=`Level ${info.level} · ${fmt(state.runEarned-info.prev)} / ${fmt(info.next-info.prev)}`;$('progressFill').style.width=info.progress+'%';
     const u=mapUpgrades(),ms=mapState();
-    $('activeBalls').textContent=state.balls.length;$('ballValue').textContent=fmt(valuePerBall()*(1+state.cores*.1))+' ◈';$('dropCount').textContent=fmt(ms.drops);$('mapIncomeMinute').textContent=fmt(mapIncomePerMinute(state.currentChamber))+' ◈';
+    $('activeBalls').textContent=state.balls.length;$('ballValue').textContent=fmt(valuePerBall()*(1+state.cores*.1))+' ◈';$('dropCount').textContent=fmt(ms.drops);$('mapIncomeMinute').textContent=incomeRateText(measuredIncomePerMinute(state.currentChamber));
     $('chamberTitle').textContent=currentChamber().name;$('upgradeMapKicker').textContent=`${currentChamber().name.toUpperCase()} · UPGRADES`;
     const prestigeAt=PRESTIGE_THRESHOLD,canPrestige=state.runEarned>=prestigeAt,prestigeInfo=prestigeProgressInfo(state.runEarned),gain=prestigeInfo.gain;
     $('prestigeRunValue').textContent=`${fmt(state.runEarned)} ◈`;
@@ -474,10 +555,12 @@
     updateChamberCards();
   }
 
-  function addIncome(amount,mapIndex,unseen=false){
+  function addIncome(amount,mapIndex,unseen=false,timing=null){
     if(!(amount>0)||!Number.isFinite(amount))return;
     state.cash+=amount;state.runEarned+=amount;state.totalEarned+=amount;state.highestRun=Math.max(state.highestRun,state.runEarned);
     if(unseen)mapState(mapIndex).pendingEarnings+=amount;
+    if(timing && Number.isFinite(timing.start) && Number.isFinite(timing.end)) recordIncomeInterval(mapIndex,timing.start,timing.end,amount);
+    else recordIncomeEvent(mapIndex,amount);
   }
   function spawnBall(xOverride=null,mode='normal'){
     const mapIndex=state.currentChamber,u=mapUpgrades(mapIndex),autoDouble=mode==='autoDouble';
@@ -504,7 +587,8 @@
       if(map===state.currentChamber)continue;
       const ms=mapState(map);if(ms.upgrades.autoTap>0)ms.autoTapClock=(ms.autoTapClock+dt*1000)%2000;
       const earned=mapIncomePerMinute(map)*dt/60;
-      addIncome(earned,map,true);
+      const intervalEnd=Date.now(),intervalStart=intervalEnd-dt*1000;
+      addIncome(earned,map,true,{start:intervalStart,end:intervalEnd});
       ms.parallelDropFraction+=baseBpm(map)*dt/60;
       const completed=Math.floor(ms.parallelDropFraction);
       if(completed>0){ms.drops+=completed;ms.parallelDropFraction-=completed;}
@@ -564,7 +648,7 @@
     for(const p of pegs){ctx.beginPath();ctx.fillStyle='#0c141bcc';ctx.arc(p.x,p.y+1,p.r+2,0,Math.PI*2);ctx.fill();ctx.beginPath();const pg=ctx.createRadialGradient(p.x-1.6,p.y-2,1,p.x,p.y,p.r+1);pg.addColorStop(0,'#f1f7f8');pg.addColorStop(1,pegColor);ctx.fillStyle=pg;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}
     ctx.fillStyle='#0c151d';ctx.fillRect(0,575,W,75);ctx.strokeStyle='#a8bac2';ctx.globalAlpha=.45;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,575);ctx.lineTo(W,575);ctx.stroke();
     for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(i*W/5,579);ctx.lineTo(i*W/5,H);ctx.stroke();}ctx.globalAlpha=1;
-    currentChamber().bins.forEach((m,i)=>{const x=(i+.5)*W/5;ctx.textAlign='center';ctx.fillStyle=m>=1.8?'#a6ebc9':m>=1.2?'#b8d5e0':'#b8c4cc';ctx.font='900 12px system-ui';ctx.fillText(m.toFixed(2)+'×',x,610);ctx.fillStyle='#8294a0';ctx.font='800 8px system-ui';ctx.fillText(m>=1.8?'AURORA':m>=1.2?'BONUS':'FLOW',x,625);});
+    currentChamber().bins.forEach((m,i)=>{const x=(i+.5)*W/5;ctx.textAlign='center';ctx.fillStyle=m>=1.8?'#a6ebc9':m>=1.2?'#b8d5e0':'#b8c4cc';ctx.font='900 12px system-ui';ctx.fillText(m.toFixed(2)+'×',x,610);ctx.fillStyle='#8294a0';ctx.font='800 8px system-ui';ctx.fillText(m>=1.8?'MAX':m>=1.2?'BONUS':'FLOW',x,625);});
     ctx.strokeStyle='#d2e3e3';ctx.globalAlpha=.1;ctx.setLineDash([3,9]);ctx.beginPath();ctx.moveTo(W/2,43);ctx.lineTo(W/2,565);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
     for(const b of state.balls){if(state.settings.motion)b.trail.forEach((t,i)=>{ctx.globalAlpha=(i+1)/b.trail.length*.16;ctx.fillStyle=b.color;ctx.beginPath();ctx.arc(t.x,t.y,b.r*(i+1)/b.trail.length*.75,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;ctx.save();ctx.shadowBlur=b.lucky?20:12;ctx.shadowColor=b.color;const bg=ctx.createRadialGradient(b.x-b.r*.35,b.y-b.r*.42,1,b.x,b.y,b.r*1.35);bg.addColorStop(0,'#ffffff');bg.addColorStop(.22,b.color);bg.addColorStop(1,b.color+'99');ctx.fillStyle=bg;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();ctx.restore();ctx.strokeStyle='#ffffff88';ctx.lineWidth=1;ctx.beginPath();ctx.arc(b.x-b.r*.22,b.y-b.r*.22,b.r*.38,Math.PI*1.1,Math.PI*1.8);ctx.stroke();if(b.autoBonus){ctx.strokeStyle='#d3b5ff';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(b.x,b.y,b.r+2.2,0,Math.PI*2);ctx.stroke();}}
     if(state.settings.motion){for(const p of state.particles){ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,Math.PI*2);ctx.fill();}}ctx.globalAlpha=1;
@@ -573,7 +657,8 @@
   function saveGame(show=true){
     try{
       state.lastSave=Date.now();
-      const payload={...state,saveVersion:9,mapRates:chambers.map((_,i)=>i<state.unlockedChambers?mapIncomePerMinute(i):0),balls:state.balls.slice(0,100),particles:[]};
+      pruneIncomeHistory();
+      const payload={...state,saveVersion:10,mapRates:chambers.map((_,i)=>i<state.unlockedChambers?mapIncomePerMinute(i):0),incomeHistory:incomeHistory.map(entries=>entries.map(entry=>({...entry}))),incomeTrackingStartedAt:incomeTrackingStartedAt.slice(),balls:state.balls.slice(0,100),particles:[]};
       localStorage.setItem(SAVE_KEY,JSON.stringify(payload));if(show)showToast('Game saved successfully.');return true;
     }catch(e){if(show)showToast('Save failed. Check your browser storage.');return false;}
   }
@@ -591,7 +676,7 @@
       let rate=Number(savedRates?.[i]);
       if(!(Number.isFinite(rate)&&rate>0))rate=mapIncomePerMinute(i);
       const earned=rawAway>=1000&&away>0?rate/60*(away/1000)*efficiency:0;
-      if(earned>0){addIncome(earned,i,true);offlineTotal+=earned;}
+      if(earned>0){addIncome(earned,i,true,{start:now-away,end:now});offlineTotal+=earned;}
       rows.push({map:i,name:chambers[i].name,offlineEarned:earned,summaryEarned:mapState(i).pendingEarnings,efficiency,away,capHours,rate});
     }
     const totalPending=rows.reduce((sum,row)=>sum+row.summaryEarned,0);
@@ -650,6 +735,11 @@
       // current upgrades using the new formulas instead of applying stale v1.8 income rates.
       // v1.8 and earlier also need the historical Core-rate correction.
       const savedRates=savedVersion>=9?rawSavedRates:(savedVersion<8?rawSavedRates.map(rate=>Number(rate)>0?Number(rate)/(1+state.cores*.1):null):[null,null]);
+      incomeHistory = [[], []];
+      if(Array.isArray(d.incomeHistory)){
+        incomeHistory = [0,1].map(map=>Array.isArray(d.incomeHistory[map])?d.incomeHistory[map].filter(entry=>entry&&['event','interval'].includes(entry.kind)&&Number.isFinite(Number(entry.start))&&Number.isFinite(Number(entry.end))&&Number.isFinite(Number(entry.amount))&&Number(entry.amount)>0&&Number(entry.end)>=Number(entry.start)).slice(-2500).map(entry=>({kind:entry.kind,start:Number(entry.start),end:Number(entry.end),amount:Number(entry.amount)})):[]);
+      }
+      incomeTrackingStartedAt = [0,1].map(map=>Array.isArray(d.incomeTrackingStartedAt)&&Number.isFinite(Number(d.incomeTrackingStartedAt[map]))&&Number(d.incomeTrackingStartedAt[map])>0?Number(d.incomeTrackingStartedAt[map]):null);
       const oldSave=Number(d.lastSave)||Date.now();applyOffline(oldSave,savedRates);state.lastSave=Date.now();
     }catch(e){console.warn('Could not load saved game',e);showToast('The saved game could not be read.');}
   }
@@ -680,7 +770,7 @@
   }
   function resetGame(){
     if(!confirm('Are you sure you want to delete all Zen Idle progress? This cannot be undone.'))return;
-    localStorage.removeItem(SAVE_KEY);state=defaultState();makePegs();renderChambers();renderUpgrades();updateUI();$('settingsModal').classList.remove('open');showToast('A fresh save has been created.');
+    localStorage.removeItem(SAVE_KEY);state=defaultState();incomeHistory=[[],[]];incomeTrackingStartedAt=[null,null];makePegs();renderChambers();renderUpgrades();updateUI();$('settingsModal').classList.remove('open');showToast('A fresh save has been created.');
   }
 
   $('claimOffline').addEventListener('click',claimOffline);

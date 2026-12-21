@@ -1,3 +1,12 @@
+## Version 1.10.1 — Measured income statistics and payout labels
+- Replaced the theoretical equal-probability INCOME / MIN figures with rolling, credited-income averages over up to five minutes.
+- Active-map measurements use actual ball payouts and their landed payout-zone multipliers.
+- Background-map and offline measurements use the time-distributed simulated earnings actually credited to the shared balance.
+- The top TOTAL INCOME / MIN adds the measured rates of every unlocked map; the arena tile and map cards show the selected/individual map rate.
+- Shows CALCULATING… until at least one minute of measurement is available for a map.
+- Changed the highest payout-zone caption from AURORA to MAX on both maps; FLOW and BONUS remain unchanged.
+- Preserves existing saves and does not change payout multipliers, physics, upgrade prices, or the economy.
+
 ## Version 1.10.0 — Touch protection, portrait play and copyright
 - Disabled text selection, iOS copy/look-up callouts, context menus and dragging throughout the game interface while keeping regular taps and controls functional.
 - Strengthened gesture handling against pinch zoom and double-tap zoom; the arena continues to support vertical page scrolling.
