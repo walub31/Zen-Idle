@@ -1,3 +1,10 @@
+## Version 1.10.3 — Unified app icon
+- Replaced the legacy circular target icon with a static version of the exact Orbital emblem used in the in-game top-left brand mark.
+- Applied the same mint orbital ring, central core, satellite and dark teal glass-style tile to the SVG favicon, Apple touch icon, Android/PWA 192px icon and 512px icon.
+- Kept the emblem static for app icons; the in-game brand mark remains animated.
+- Updated the service-worker cache version so installed Home Screen apps can detect the new icon assets.
+- No gameplay, save data, income, upgrades, maps or economy changes.
+
 ## Version 1.10.2 — Compact balance and stable mobile header
 - Added compact short-scale number suffixes for large values (K, M, B, T, Qa, Qi, Sx, Sp, Oc, No and Dc) so late-game balances and statistics remain readable.
 - Reworked the top header into a constrained responsive layout; the balance has a fixed responsive width and cannot push the version, help or settings controls out of position.

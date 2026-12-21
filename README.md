@@ -1,8 +1,8 @@
-# Zen Idle — Orbital (Version 1.10.2)
+# Zen Idle — Orbital (Version 1.10.3)
 A calm gravity idle game with two independent maps, map-specific upgrades, offline progress and permanent Gravity Core Prestige.
 
-## Version 1.10.2
-Large values now use compact short-scale suffixes, and the mobile header has fixed responsive sizing so the balance cannot overlap the game title, version badge, help button or settings button. All saved progress and game-economy logic are preserved.
+## Version 1.10.3
+The app icons now use the same Orbital emblem as the top-left in-game brand mark, rendered as a static icon for iOS, Android and browser/PWA shortcuts. The animated in-game logo is unchanged.
 
 ## Version 1.10.1
 INCOME / MIN now shows a rolling average of credited income over up to five minutes. Active-map data comes from actual ball payouts; inactive and offline maps use the simulated accrual credited to the wallet. The total adds the measured rates of every unlocked map. The stat displays CALCULATING until one minute of measurement is available. The highest payout-zone caption is now MAX on both maps. Existing saves, payout values, upgrades and the economy are preserved.
@@ -27,5 +27,5 @@ The app checks for a new service worker on launch, foreground return and every 3
 
 Player progress remains in `localStorage` and is not deleted by an app update.
 
-## Home Screen icon (iPhone)
-The package includes `apple-touch-icon.png` (180×180), plus 192px and 512px PNG icons. Safari uses the Apple touch icon when the player adds the page to the Home Screen. After publishing, remove the old Home Screen shortcut and add it again from Safari to refresh its saved icon.
+## Home Screen icon (iPhone and Android)
+The package includes `apple-touch-icon.png` (180×180), `icon-192.png`, `icon-512.png` and `icon.svg`, all based on the same Orbital emblem used in the game header. iPhone: after publishing, remove the old Home Screen shortcut, open the GitHub Pages URL in Safari and use Share → Add to Home Screen again. Android: refresh the installed PWA or remove and add the shortcut again if its icon remains cached.
