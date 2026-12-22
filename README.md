@@ -1,7 +1,7 @@
-# ZEN IDLE ORBITAL (Version 1.11.2)
+# ZEN IDLE ORBITAL (Version 1.12.0)
 
-## Version 1.11.2
-Expanded the pressure gate's sweep so the opening reaches the full usable playfield, including the outer ball lanes. This avoids edge-side queues that could otherwise take too long to clear. Eclipse Nexus retains four gears and temporary ball queues; existing saves and the first two maps remain unchanged.
+## Version 1.12.0
+Added three swinging pendulum arms to Aurora Foundry. They sweep through the peg field and physically deflect balls with a small tangential impulse. The design is distinct from Eclipse Nexus's four gears and shifting pressure gate. Obsidian Garden remains a clean peg-only map. Existing saves and the map-specific economy are unchanged.
 A calm gravity idle game with three distinct maps, map-specific upgrades, rotating gear obstacles, offline progress and permanent Gravity Core Prestige.
 
 ## Version 1.10.5

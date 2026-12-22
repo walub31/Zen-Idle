@@ -1,3 +1,11 @@
+## Version 1.12.0 — Aurora Foundry pendulum sweepers
+- Added three moving pendulum obstacles to Aurora Foundry, with animated mint-metal arms, visible pivots and glowing tips.
+- Added capsule collision detection and transfer of the pendulums' tangential motion to balls, causing brief sideways deflections without a queue or full-width barrier.
+- Reserved clear swing arcs in Aurora's peg layout to prevent pegs from overlapping the moving arms.
+- Obsidian Garden remains peg-only; Eclipse Nexus keeps its four gears and moving SHIFT GATE.
+- Updated in-game Help & FAQ, app description, visible version, README and service-worker cache.
+- No changes to payouts, upgrades, unlock thresholds, Prestige, saved map state or the local save key.
+
 ## Version 1.11.2 — Pressure gate edge coverage
 - Widened the moving pressure gate's sweep so its 104px opening reaches both outer ball lanes.
 - Prevents balls near the side rails from becoming permanently held outside the gate's travel range.
