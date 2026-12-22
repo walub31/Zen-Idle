@@ -1,3 +1,15 @@
+## Version 1.11.0 — Eclipse Nexus and three-map progression
+- Added the third map, Eclipse Nexus, unlocked at 2,500,000 ◈ lifetime earnings, with its own map-specific upgrade track and payout profile.
+- Added three rotating physical gear obstacles to Eclipse Nexus. Their teeth deflect and slow balls briefly; they do not permanently trap balls. Obsidian Garden and Aurora Foundry retain their original peg-only arenas.
+- Added Eclipse Nexus payout zones (0.40×, 0.75×, 1.15×, 1.85×, 3.20×) and weighted probability estimates for background/offline production.
+- Introduced modest map-specific regular-upgrade cost scaling: Obsidian 1.00×, Aurora 1.08×, Eclipse 1.18×. Auto Double remains 10,000,000 ◈ per map and is available for new purchases after all three maps unlock.
+- Preserved previously purchased Auto Double upgrades through the new unlock requirement and through Prestige.
+- Fixed Gentle Current so levels above 16 continue to improve launch speed gradually instead of becoming ineffective at the old 480ms floor.
+- Aligned Double Impulse's actual chance with its description and production estimate: 5 percentage points per level, capped at 60%.
+- Changed Gravity Field steering to a gentle rightward bias, matching its higher-zone bonus.
+- Expanded map state, income history, save migration and Prestige reset handling from two maps to three. Kept the existing localStorage key so existing two-map saves migrate without deleting progress.
+- Bumped the visible app version, PWA cache and documentation to 1.11.0.
+
 ## Version 1.10.5 — Unified brand name
 - Standardized the public-facing product name as “ZEN IDLE ORBITAL” without a dash or dot between IDLE and ORBITAL.
 - Updated the Help & FAQ kicker to “ZEN IDLE ORBITAL · PLAYER GUIDE”.

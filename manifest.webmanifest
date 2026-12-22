@@ -1,7 +1,7 @@
 {
   "name": "ZEN IDLE ORBITAL",
   "short_name": "ZEN IDLE",
-  "description": "ZEN IDLE ORBITAL is a calm gravity idle game designed for portrait play, with two independent maps, upgrades and offline progress.",
+  "description": "ZEN IDLE ORBITAL is a calm gravity idle game designed for portrait play, with three distinct maps including rotating gear obstacles, upgrades and offline progress.",
   "lang": "en-US",
   "start_url": "./",
   "scope": "./",
