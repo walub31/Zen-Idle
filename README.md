@@ -1,7 +1,7 @@
+# ZEN IDLE ORBITAL (Version 1.11.0)
+
 ## Version 1.11.0
 Eclipse Nexus unlocks at 2,500,000 ◈ lifetime earnings and introduces three rotating gear obstacles that slow and redirect balls. Each of the three maps has its own upgrade track and payout profile. Regular upgrade costs scale modestly by map; existing saves and purchased Auto Double upgrades are preserved. Save schema migrated to support three maps.
-
-# ZEN IDLE ORBITAL (Version 1.11.0)
 A calm gravity idle game with three distinct maps, map-specific upgrades, rotating gear obstacles, offline progress and permanent Gravity Core Prestige.
 
 ## Version 1.10.5
