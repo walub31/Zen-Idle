@@ -1,3 +1,11 @@
+## Version 1.11.1 — Eclipse Nexus obstacle expansion
+- Expanded Eclipse Nexus from three to four rotating physical gear obstacles.
+- Added a moving pressure gate with a sweeping 104px opening. Balls can rest on the rail, form temporary queues through gentle ball-to-ball collisions, then pass when the gap moves underneath.
+- Added collision resolution for the gate and ball-to-ball contacts, with two correction passes and a permanent-clearance design to avoid wedging.
+- Reserved a clear lane around the gate and gear housings; Obsidian Garden and Aurora Foundry are unchanged.
+- Updated Help & FAQ, PWA description, visible version and service-worker cache to 1.11.1.
+- No changes to map unlock costs, payout multipliers, upgrade prices, Prestige or save schema.
+
 ## Version 1.11.0 — Eclipse Nexus and three-map progression
 - Added the third map, Eclipse Nexus, unlocked at 2,500,000 ◈ lifetime earnings, with its own map-specific upgrade track and payout profile.
 - Added three rotating physical gear obstacles to Eclipse Nexus. Their teeth deflect and slow balls briefly; they do not permanently trap balls. Obsidian Garden and Aurora Foundry retain their original peg-only arenas.

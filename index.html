@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0a0e13">
-  <meta name="description" content="ZEN IDLE ORBITAL is a calm gravity idle game with three distinct map economies, rotating gear obstacles, upgrades and offline progress.">
+  <meta name="description" content="ZEN IDLE ORBITAL is a calm gravity idle game with three map economies, four rotating gears and a shifting pressure gate on Eclipse Nexus.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ZEN IDLE ORBITAL">
@@ -140,7 +140,7 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#9be8c7" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="10.8" ry="4.2" transform="rotate(-34 12 12)" stroke="#9be8c7" stroke-width="1.05" opacity=".8"/><circle cx="12" cy="12" r="2.9" fill="#9be8c7"/><circle cx="20.4" cy="6.1" r="1.35" fill="#b9f4dc"/><path d="M12 1.5v2.1M12 20.4v2.1" stroke="#9be8c7" stroke-width="1.15" stroke-linecap="round"/></svg></div>
       <div class="brand-copy"><h1>ZEN IDLE</h1><small>ORBITAL</small></div>
-      <span class="version">V 1.11.0</span>
+      <span class="version">V 1.11.1</span>
     </div>
     <div class="top-right">
       <button class="icon-button" id="helpBtn" aria-label="Help and FAQ" title="Help and FAQ">?</button><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -214,7 +214,7 @@
       <section><h3>How to play</h3><p>Balls fall through the peg field and land in one of five payout zones. Each zone has its own multiplier. Tap the arena or the DOUBLE TAP button to launch an extra bonus ball. Eclipse Nexus adds rotating gears that slow and redirect balls.</p></section>
       <section><h3>Large numbers</h3><p>Very large values use compact short-scale suffixes: K = thousand, M = million, B = billion, T = trillion, Qa = quadrillion, Qi = quintillion, Sx = sextillion, Sp = septillion, Oc = octillion, No = nonillion and Dc = decillion.</p></section>
       <section><h3>Independent map upgrades</h3><p>Each map has its own upgrade levels, production speed, ball value, multipliers, Dream Flow and Auto Double. Upgrading one map never upgrades another. Your ◈ balance is shared, but all three maps must be upgraded separately. Upgrade prices rise slightly on later maps to match their stronger earning potential.</p><p>Use ×1, ×10 or MAX to choose how many levels to buy for the currently selected map.</p></section>
-      <section><h3>Three maps, three economies</h3><p><strong>Obsidian Garden</strong> is the starting map. <strong>Aurora Foundry</strong> unlocks at 25,000 ◈ lifetime earnings. <strong>Eclipse Nexus</strong> unlocks at 2,500,000 ◈ lifetime earnings. Each map has its own peg layout, payout multipliers and upgrade track.</p><p>Every unlocked map continues producing income while you play on another one. When you return to a map, its personal return summary shows how much it earned while you were away. The amount is already included in your shared balance.</p></section><section><h3>Eclipse Nexus — rotating gears</h3><p>Eclipse Nexus contains three physical rotating gear obstacles. Their teeth deflect balls and briefly reduce their speed, changing how they travel through the peg field. They are designed to delay and redirect balls, not trap them permanently. The other two maps keep their original clean peg fields.</p><p>Its five payout zones are 0.40×, 0.75×, 1.15×, 1.85× and 3.20×. The higher top payout is balanced by more challenging gear interactions and slightly higher upgrade costs.</p></section>
+      <section><h3>Three maps, three economies</h3><p><strong>Obsidian Garden</strong> is the starting map. <strong>Aurora Foundry</strong> unlocks at 25,000 ◈ lifetime earnings. <strong>Eclipse Nexus</strong> unlocks at 2,500,000 ◈ lifetime earnings. Each map has its own peg layout, payout multipliers and upgrade track.</p><p>Every unlocked map continues producing income while you play on another one. When you return to a map, its personal return summary shows how much it earned while you were away. The amount is already included in your shared balance.</p></section><section><h3>Eclipse Nexus — gears & pressure gate</h3><p>Eclipse Nexus contains four physical rotating gear obstacles and a shifting pressure gate. Gear teeth deflect balls and transfer a little rotational motion. The gate has a moving opening: balls can collect on its upper rail, gently bump into one another and form a temporary queue until the opening moves underneath them. The gap keeps sweeping across the field so balls are released rather than trapped permanently. The other two maps keep their original clean peg fields.</p><p>Its five payout zones are 0.40×, 0.75×, 1.15×, 1.85× and 3.20×. The higher top payout is balanced by the additional obstacle interactions and slightly higher upgrade costs.</p></section>
       <section><h3>Dream Flow — offline earnings</h3><p>Dream Flow is upgraded separately on each map. Level 0 starts at 50%. Levels 1–5 provide 60%, 70%, 80%, 90% and 100% offline efficiency. The offline time cap grows from 8 to 26 hours: 8, 12, 16, 20, 24 and 26 hours.</p><p>When you return from another app or reopen the game, you receive one Welcome Back summary with the combined earnings from every unlocked map. Each map uses its own production rate, Dream Flow level and time cap.</p></section>
       <section><h3>Auto Double</h3><p>Auto Double becomes available after all three maps are unlocked. It costs 10,000,000 ◈ per map and launches a two-ball bonus burst every 2 seconds on that map. It does not permanently double every regular drop. Purchased Auto Double upgrades remain unlocked through Prestige.</p></section>
       <section><h3>Income / Min</h3><p>Income / Min is a rolling average of credited income over up to the last five minutes. For the map currently on screen, it uses the real payouts from balls landing in the payout zones. The map running in the background and offline periods use the simulated income that is actually credited to your balance. After an update or a map unlock, the value may show CALCULATING until at least one minute of measurement is available. The total at the top adds the measured rates of all unlocked maps.</p></section>
@@ -299,11 +299,12 @@
   const chambers = [
     {id:0,name:'Obsidian Garden',short:'Obsidian',desc:'A quiet graphite starting field.',unlock:0,upgradeCostScale:1,bg:['#3b454d','#29343c','#111820'],peg:'#b9c9d0',bins:[.55,.8,1,1.25,1.8]},
     {id:1,name:'Aurora Foundry',short:'Aurora',desc:'A luminous mechanical garden.',unlock:25000,upgradeCostScale:1.08,bg:['#244a48','#203b42','#121c2c'],peg:'#a8e8d0',bins:[.45,.8,1.1,1.65,2.6]},
-    {id:2,name:'Eclipse Nexus',short:'Eclipse',desc:'A violet gravity field shaped by rotating gear obstacles.',unlock:2500000,upgradeCostScale:1.18,bg:['#403552','#29263e','#101622'],peg:'#d7c4ef',bins:[.40,.75,1.15,1.85,3.20],binWeights:[.18,.21,.23,.20,.18],gears:[
-      {x:108,y:225,radius:16,toothDepth:5,teeth:8,speed:.58,angle:.25},
-      {x:284,y:350,radius:20,toothDepth:6,teeth:10,speed:-.48,angle:1.15},
-      {x:154,y:472,radius:17,toothDepth:5.5,teeth:8,speed:.70,angle:2.05}
-    ]}
+    {id:2,name:'Eclipse Nexus',short:'Eclipse',desc:'A violet gravity field with rotating gears and a shifting pressure gate.',unlock:2500000,upgradeCostScale:1.18,bg:['#403552','#29263e','#101622'],peg:'#d7c4ef',bins:[.40,.75,1.15,1.85,3.20],binWeights:[.18,.21,.23,.20,.18],gears:[
+      {x:94,y:180,radius:16,toothDepth:5,teeth:8,speed:.58,angle:.25},
+      {x:296,y:238,radius:20,toothDepth:6,teeth:10,speed:-.48,angle:1.15},
+      {x:104,y:445,radius:17,toothDepth:5.5,teeth:8,speed:.70,angle:2.05},
+      {x:292,y:510,radius:17,toothDepth:5.5,teeth:8,speed:-.62,angle:.80}
+    ],gate:{y:332,gap:104,amplitude:126,speed:.80,phase:0,thickness:5}}
   ];
   const makeMapState = () => ({upgrades:defaultUpgrades(),pendingEarnings:0,drops:0,luckyDrops:0,parallelDropFraction:0,autoTapClock:0});
   const defaultState = () => ({cash:0,runEarned:0,totalEarned:0,cores:0,unlockedChambers:1,currentChamber:0,mapStates:chambers.map(()=>makeMapState()),lastSave:Date.now(),balls:[],particles:[],spawnClock:0,settings:{motion:true},buyMode:'1'});
@@ -315,6 +316,7 @@
   ctx.scale(canvas.width/W,canvas.height/H);
   let pegs = [];
   let gears = [];
+  let eclipseGate = null;
   const ballColors = ['#83e2c2','#8ec8f4','#f4d28a','#f0a3bc','#bda5ef','#f2a47e'];
 
   function currentChamber(){return chambers[state.currentChamber] || chambers[0];}
@@ -449,6 +451,7 @@
   function makePegs(){
     pegs=[];
     gears=(currentChamber().gears||[]).map(gear=>({...gear}));
+    eclipseGate=currentChamber().gate?({...currentChamber().gate}):null;
     // Keep the outer peg columns safely inside the side rails. The old 23px
     // edge offset left almost no clearance for a ball between an outer peg
     // and the wall, which could trap balls in a repeating side collision.
@@ -464,8 +467,10 @@
         if(state.currentChamber===1 && row%5===0 && col%3===1)continue;
         if(state.currentChamber===2 && ((row+col)%7===0 || (row%4===1 && col===4)))continue;
         const y=95+row*dy;
+        // Keep a clear lane around the shifting pressure gate.
+        if(eclipseGate && Math.abs(y-eclipseGate.y)<25)continue;
         // Gear housings need breathing room; no peg may overlap a moving tooth.
-        if(gears.some(gear=>Math.hypot(x-gear.x,y-gear.y)<gear.radius+gear.toothDepth+13))continue;
+        if(gears.some(gear=>Math.hypot(x-gear.x,y-gear.y)<gear.radius+gear.toothDepth+14))continue;
         pegs.push({x,y,r:row<2?5.3:5.7});
       }
     }
@@ -666,10 +671,63 @@
       ball.vy=relativeVy+surfaceVy;
     }
   }
+  function gateOpeningCenter(){
+    return W/2+Math.sin(eclipseGate.phase)*eclipseGate.amplitude;
+  }
+  function gateSegments(){
+    if(!eclipseGate)return [];
+    const center=gateOpeningCenter(),half=eclipseGate.gap/2,margin=15;
+    return [{x1:margin,x2:center-half},{x1:center+half,x2:W-margin}]
+      .filter(segment=>segment.x2>segment.x1+.5);
+  }
+  function resolveGateCollision(ball){
+    if(!eclipseGate)return;
+    const gate=eclipseGate,segments=gateSegments(),radius=ball.r+gate.thickness;
+    for(const segment of segments){
+      const closestX=clamp(ball.x,segment.x1,segment.x2),dx=ball.x-closestX,dy=ball.y-gate.y;
+      const distance=Math.hypot(dx,dy);
+      if(distance>=radius||distance<.001)continue;
+      const nx=dx/distance,ny=dy/distance;
+      ball.x=closestX+nx*(radius+.25);
+      ball.y=gate.y+ny*(radius+.25);
+      if(ny<-.55&&ball.vy>0){ball.vy=0;ball.vx*=.985;}
+      else{
+        const normalSpeed=ball.vx*nx+ball.vy*ny;
+        if(normalSpeed<0){ball.vx-=1.12*normalSpeed*nx;ball.vy-=1.12*normalSpeed*ny;ball.vx*=.985;}
+      }
+    }
+  }
+  function resolveBallCrowding(){
+    if(state.currentChamber!==2||state.balls.length<2)return;
+    for(let pass=0;pass<2;pass++){
+      for(let i=0;i<state.balls.length;i++){
+        const a=state.balls[i];
+        if(a.y<eclipseGate.y-100||a.y>eclipseGate.y+35)continue;
+        for(let j=i+1;j<state.balls.length;j++){
+          const b=state.balls[j];
+          if(b.y<eclipseGate.y-100||b.y>eclipseGate.y+35)continue;
+          const dx=b.x-a.x,dy=b.y-a.y,minDistance=a.r+b.r,distanceSquared=dx*dx+dy*dy;
+          if(distanceSquared>=minDistance*minDistance)continue;
+          const distance=Math.sqrt(Math.max(distanceSquared,.0001));
+          const nx=distanceSquared<.0001?0:dx/distance,ny=distanceSquared<.0001?-1:dy/distance;
+          const overlap=minDistance-distance+.08;
+          a.x-=nx*overlap*.5;a.y-=ny*overlap*.5;
+          b.x+=nx*overlap*.5;b.y+=ny*overlap*.5;
+          const relative=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+          if(relative<0){
+            const impulse=-(1.12*relative)*.5;
+            a.vx-=impulse*nx;a.vy-=impulse*ny;
+            b.vx+=impulse*nx;b.vy+=impulse*ny;
+          }
+        }
+      }
+    }
+  }
   function physics(dt){
     accrueParallelMaps(dt);
     const mapIndex=state.currentChamber,u=mapUpgrades(mapIndex),ms=mapState(mapIndex);
     if(state.settings.motion)gears.forEach(gear=>{gear.angle=(gear.angle+gear.speed*dt)%(Math.PI*2);});
+    if(eclipseGate)eclipseGate.phase+=eclipseGate.speed*dt;
     state.spawnClock+=dt*1000;
     const interval=spawnInterval(mapIndex);
     if(state.spawnClock>=interval){state.spawnClock%=interval;spawnBall();}
@@ -684,12 +742,17 @@
         if(b.y<23){b.y=23;b.vy=Math.abs(b.vy)*.55;}
         for(const p of pegs){const dx=b.x-p.x,dy=b.y-p.y,min=b.r+p.r,d2=dx*dx+dy*dy;if(d2<min*min&&d2>.0001){const d=Math.sqrt(d2),nx=dx/d,ny=dy/d;b.x=p.x+nx*(min+.35);b.y=p.y+ny*(min+.35);const dot=b.vx*nx+b.vy*ny;if(dot<0){b.vx-=1.78*dot*nx;b.vy-=1.78*dot*ny;}b.vx+=nx*8;}}
         for(const gear of gears)resolveGearCollision(b,gear);
-        // A peg or gear impact can move a ball back across the rail limit in this same
+        resolveGateCollision(b);
+        // A peg, gear or gate impact can move a ball back across the rail limit in this same
         // substep. Correct it immediately and send it back into the playfield.
         resolveSideRail(b);
         if(b.y>575&&b.y<637){const bw=W/5;for(let wall=1;wall<5;wall++){const wx=wall*bw;if(Math.abs(b.x-wx)<b.r+1&&b.y>582){const side=b.x<wx?-1:1;b.x=wx+side*(b.r+1);b.vx=side*Math.max(20,Math.abs(b.vx)*.58);}}}
         b.trail.push({x:b.x,y:b.y});if(b.trail.length>6)b.trail.shift();
         if(b.y>H-8){payout(b);state.balls.splice(i,1);}
+      }
+      if(state.currentChamber===2){
+        resolveBallCrowding();
+        for(const ball of state.balls){resolveGateCollision(ball);resolveSideRail(ball);}
       }
     }
     for(let i=state.particles.length-1;i>=0;i--){const p=state.particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=110*dt;p.life-=dt;if(p.life<=0)state.particles.splice(i,1);}
@@ -729,6 +792,28 @@
       ctx.restore();
     }
   }
+  function drawEclipseGate(){
+    if(!eclipseGate)return;
+    const y=eclipseGate.y,center=gateOpeningCenter(),half=eclipseGate.gap/2,segments=gateSegments();
+    ctx.save();ctx.lineCap='round';
+    for(const segment of segments){
+      const width=Math.max(0,segment.x2-segment.x1);if(width<2)continue;
+      const metal=ctx.createLinearGradient(0,y-7,0,y+7);
+      metal.addColorStop(0,'#e4d7f0');metal.addColorStop(.28,'#9b86ba');metal.addColorStop(.62,'#4d4264');metal.addColorStop(1,'#211d31');
+      ctx.shadowColor='#b89add';ctx.shadowBlur=7;ctx.fillStyle=metal;
+      ctx.beginPath();ctx.roundRect(segment.x1,y-6,width,12,5);ctx.fill();
+      ctx.shadowBlur=0;ctx.strokeStyle='#e2d4f1';ctx.globalAlpha=.72;ctx.lineWidth=1;ctx.stroke();
+      ctx.globalAlpha=.34;ctx.strokeStyle='#ffffff';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(segment.x1+5,y-3);ctx.lineTo(segment.x2-5,y-3);ctx.stroke();ctx.globalAlpha=1;
+      for(let x=segment.x1+10;x<segment.x2-5;x+=22){ctx.fillStyle='#d9c9e8';ctx.globalAlpha=.55;ctx.beginPath();ctx.arc(x,y,1.2,0,Math.PI*2);ctx.fill();}
+    }
+    const glow=ctx.createLinearGradient(center-half,y-12,center+half,y+12);
+    glow.addColorStop(0,'#a77ddb00');glow.addColorStop(.5,'#c7a6f255');glow.addColorStop(1,'#a77ddb00');
+    ctx.fillStyle=glow;ctx.fillRect(center-half,y-12,eclipseGate.gap,24);
+    ctx.strokeStyle='#d8c0f1';ctx.globalAlpha=.72;ctx.lineWidth=1.4;
+    for(const x of [center-half,center+half]){ctx.beginPath();ctx.moveTo(x,y-9);ctx.lineTo(x,y+9);ctx.stroke();}
+    ctx.globalAlpha=1;ctx.fillStyle='#cfbce6';ctx.font='800 7px system-ui';ctx.textAlign='center';ctx.fillText('SHIFT GATE',center,y-14);
+    ctx.restore();
+  }
   function draw(){
     ctx.clearRect(0,0,W,H);drawBackground();
     ctx.fillStyle='#101820';ctx.strokeStyle='#82939d';ctx.globalAlpha=.92;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(W/2-28,13,56,22,8);ctx.fill();ctx.stroke();ctx.globalAlpha=1;
@@ -736,6 +821,7 @@
     const pegColor=currentChamber().peg;
     for(const p of pegs){ctx.beginPath();ctx.fillStyle='#0c141bcc';ctx.arc(p.x,p.y+1,p.r+2,0,Math.PI*2);ctx.fill();ctx.beginPath();const pg=ctx.createRadialGradient(p.x-1.6,p.y-2,1,p.x,p.y,p.r+1);pg.addColorStop(0,'#f1f7f8');pg.addColorStop(1,pegColor);ctx.fillStyle=pg;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}
     drawGears();
+    drawEclipseGate();
     ctx.fillStyle='#0c151d';ctx.fillRect(0,575,W,75);ctx.strokeStyle='#a8bac2';ctx.globalAlpha=.45;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,575);ctx.lineTo(W,575);ctx.stroke();
     for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(i*W/5,579);ctx.lineTo(i*W/5,H);ctx.stroke();}ctx.globalAlpha=1;
     currentChamber().bins.forEach((m,i)=>{const x=(i+.5)*W/5;ctx.textAlign='center';ctx.fillStyle=m>=1.8?'#a6ebc9':m>=1.2?'#b8d5e0':'#b8c4cc';ctx.font='900 12px system-ui';ctx.fillText(m.toFixed(2)+'×',x,610);ctx.fillStyle='#8294a0';ctx.font='800 8px system-ui';ctx.fillText(m>=1.8?'MAX':m>=1.2?'BONUS':'FLOW',x,625);});
