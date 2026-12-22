@@ -1,3 +1,8 @@
+## Version 1.11.2 — Pressure gate edge coverage
+- Widened the moving pressure gate's sweep so its 104px opening reaches both outer ball lanes.
+- Prevents balls near the side rails from becoming permanently held outside the gate's travel range.
+- No changes to payout values, upgrades, map unlocks, Prestige or save data.
+
 ## Version 1.11.1 — Eclipse Nexus obstacle expansion
 - Expanded Eclipse Nexus from three to four rotating physical gear obstacles.
 - Added a moving pressure gate with a sweeping 104px opening. Balls can rest on the rail, form temporary queues through gentle ball-to-ball collisions, then pass when the gap moves underneath.

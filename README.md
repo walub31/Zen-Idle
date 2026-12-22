@@ -1,7 +1,7 @@
-# ZEN IDLE ORBITAL (Version 1.11.1)
+# ZEN IDLE ORBITAL (Version 1.11.2)
 
-## Version 1.11.1
-Eclipse Nexus now has four rotating gears and a moving pressure gate. Balls can slow, collect into temporary queues and pass when the opening sweeps underneath them. Gentle ball-to-ball collisions add visible clustering without permanent trapping. The first two maps, payout multipliers, upgrade prices and existing save data remain unchanged.
+## Version 1.11.2
+Expanded the pressure gate's sweep so the opening reaches the full usable playfield, including the outer ball lanes. This avoids edge-side queues that could otherwise take too long to clear. Eclipse Nexus retains four gears and temporary ball queues; existing saves and the first two maps remain unchanged.
 A calm gravity idle game with three distinct maps, map-specific upgrades, rotating gear obstacles, offline progress and permanent Gravity Core Prestige.
 
 ## Version 1.10.5

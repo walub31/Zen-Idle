@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0a0e13">
-  <meta name="description" content="ZEN IDLE ORBITAL is a calm gravity idle game with three map economies, four rotating gears and a shifting pressure gate on Eclipse Nexus.">
+  <meta name="description" content="ZEN IDLE ORBITAL is a calm gravity idle game with three map economies, four rotating gears and a sweeping pressure gate on Eclipse Nexus.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ZEN IDLE ORBITAL">
@@ -140,7 +140,7 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#9be8c7" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="10.8" ry="4.2" transform="rotate(-34 12 12)" stroke="#9be8c7" stroke-width="1.05" opacity=".8"/><circle cx="12" cy="12" r="2.9" fill="#9be8c7"/><circle cx="20.4" cy="6.1" r="1.35" fill="#b9f4dc"/><path d="M12 1.5v2.1M12 20.4v2.1" stroke="#9be8c7" stroke-width="1.15" stroke-linecap="round"/></svg></div>
       <div class="brand-copy"><h1>ZEN IDLE</h1><small>ORBITAL</small></div>
-      <span class="version">V 1.11.1</span>
+      <span class="version">V 1.11.2</span>
     </div>
     <div class="top-right">
       <button class="icon-button" id="helpBtn" aria-label="Help and FAQ" title="Help and FAQ">?</button><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -304,7 +304,7 @@
       {x:296,y:238,radius:20,toothDepth:6,teeth:10,speed:-.48,angle:1.15},
       {x:104,y:445,radius:17,toothDepth:5.5,teeth:8,speed:.70,angle:2.05},
       {x:292,y:510,radius:17,toothDepth:5.5,teeth:8,speed:-.62,angle:.80}
-    ],gate:{y:332,gap:104,amplitude:126,speed:.80,phase:0,thickness:5}}
+    ],gate:{y:332,gap:104,amplitude:138,speed:.80,phase:0,thickness:5}}
   ];
   const makeMapState = () => ({upgrades:defaultUpgrades(),pendingEarnings:0,drops:0,luckyDrops:0,parallelDropFraction:0,autoTapClock:0});
   const defaultState = () => ({cash:0,runEarned:0,totalEarned:0,cores:0,unlockedChambers:1,currentChamber:0,mapStates:chambers.map(()=>makeMapState()),lastSave:Date.now(),balls:[],particles:[],spawnClock:0,settings:{motion:true},buyMode:'1'});
