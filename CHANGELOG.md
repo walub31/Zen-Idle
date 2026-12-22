@@ -1,3 +1,10 @@
+## Version 1.16.0 — Quadruple Nova Ball Storm
+- Quadrupled the Hold Launch burst from 3 to 12 balls every 0.10 seconds: up to 120 balls per second while held.
+- Increased the simultaneous active-ball cap from 100 to 400 so the higher firing rate is not immediately throttled.
+- Updated normal spawning, burst spawning, save snapshots and save restoration to use the 400-ball cap; existing save key and schema remain unchanged.
+- Added a batched dense-swarm renderer above 120 active balls, reducing per-ball gradients, shadows and trails for smoother mobile rendering.
+- Updated the visible version, player guide, upgrade description and service-worker cache.
+
 ## Version 1.15.0 — Nova Crucible Ball Storm
 - Reworked Hold Launch from a single ball every 0.45 seconds into a three-ball burst every 0.10 seconds (up to 30 balls per second) while pressed and held.
 - Added randomized horizontal spawn spread and lateral velocity so the balls fan out into a dense swarm instead of stacking into one narrow column.

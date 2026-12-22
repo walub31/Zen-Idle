@@ -142,7 +142,7 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#9be8c7" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="10.8" ry="4.2" transform="rotate(-34 12 12)" stroke="#9be8c7" stroke-width="1.05" opacity=".8"/><circle cx="12" cy="12" r="2.9" fill="#9be8c7"/><circle cx="20.4" cy="6.1" r="1.35" fill="#b9f4dc"/><path d="M12 1.5v2.1M12 20.4v2.1" stroke="#9be8c7" stroke-width="1.15" stroke-linecap="round"/></svg></div>
       <div class="brand-copy"><h1>ZEN IDLE</h1><small>ORBITAL</small></div>
-      <span class="version">V 1.15.0</span>
+      <span class="version">V 1.16.0</span>
     </div>
     <div class="top-right">
       <button class="icon-button" id="helpBtn" aria-label="Help and FAQ" title="Help and FAQ">?</button><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -218,7 +218,7 @@
       <section><h3>Independent map upgrades</h3><p>Each map has its own upgrade levels, production speed, ball value, multipliers, Dream Flow and Auto Double. Upgrading one map never upgrades another. Your ◈ balance is shared, but all four maps must be upgraded separately. Upgrade prices rise slightly on later maps to match their stronger earning potential.</p><p>Use ×1, ×10 or MAX to choose how many levels to buy for the currently selected map.</p></section>
       <section><h3>Four maps, four economies</h3><p><strong>Obsidian Garden</strong> is the starting map. <strong>Aurora Foundry</strong> unlocks at 25,000 ◈ lifetime earnings. <strong>Eclipse Nexus</strong> unlocks at 2,500,000 ◈ lifetime earnings. <strong>Nova Crucible</strong> unlocks at 100,000,000 ◈ lifetime earnings. Each map has its own peg layout, payout multipliers and upgrade track.</p><p>Every unlocked map continues producing income while you play on another one. When you return to a map, its personal return summary shows how much it earned while you were away. The amount is already included in your shared balance.</p></section><section><h3>Aurora Foundry — pendulum sweepers</h3><p>Aurora Foundry has three moving pendulum arms. They swing through the peg field and transfer a small sideways impulse when a ball touches them. They redirect individual balls but do not create a full-width barrier or hold balls in a queue. Their sweep paths have clear space around them.</p></section><section><h3>Eclipse Nexus — gears & pressure gate</h3><p>Eclipse Nexus contains four physical rotating gear obstacles and a shifting pressure gate. Gear teeth deflect balls and transfer a little rotational motion. The gate has a moving opening: balls can collect on its upper rail, gently bump into one another and form a temporary queue until the opening moves underneath them. The gap keeps sweeping across the field so balls are released rather than trapped permanently. The other two maps keep their original clean peg fields.</p><p>Its five payout zones are 0.40×, 0.75×, 1.15×, 1.85× and 3.20×. The higher top payout is balanced by the additional obstacle interactions and slightly higher upgrade costs.</p></section>
       <section><h3>Nova Crucible — tri-rotor gauntlet</h3><p>Nova Crucible is the fourth and toughest map. Four high-speed rotor assemblies each have three rotating arms. Their broad sweep zones hit balls from several directions, redirecting them with strong but controlled impulses. The rotor fields are spaced apart so a ball can always continue down the board; they are dangerous detours, not permanent blockers. Nova's higher payouts and upgrade prices reflect the extra challenge.</p></section>
-      <section><h3>Nova Crucible — Hold Launch</h3><p>After purchasing the one-time Hold Launch upgrade on Nova Crucible, press and hold anywhere inside the arena to unleash a dense ball swarm. Three balls fire every 0.10 seconds (up to 30 balls per second), with randomized sideways spread. Move your finger to sweep the stream across the arena; release to stop. The arena keeps a 100-ball safety cap. Hold Launch is manual-only, does not generate offline earnings, and resets with regular map upgrades when you Prestige.</p></section>
+      <section><h3>Nova Crucible — Hold Launch</h3><p>After purchasing the one-time Hold Launch upgrade on Nova Crucible, press and hold anywhere inside the arena to unleash a dense ball swarm. Twelve balls fire every 0.10 seconds (up to 120 balls per second), with randomized sideways spread. Move your finger to sweep the stream across the arena; release to stop. Up to 400 balls can remain active at once. Hold Launch is manual-only, does not generate offline earnings, and resets with regular map upgrades when you Prestige.</p></section>
       <section><h3>Dream Flow — offline earnings</h3><p>Dream Flow is upgraded separately on each map. Level 0 starts at 50%. Levels 1–5 provide 60%, 70%, 80%, 90% and 100% offline efficiency. The offline time cap grows from 8 to 26 hours: 8, 12, 16, 20, 24 and 26 hours.</p><p>When you return from another app or reopen the game, you receive one Welcome Back summary with the combined earnings from every unlocked map. Each map uses its own production rate, Dream Flow level and time cap.</p></section>
       <section><h3>Auto Double</h3><p>Auto Double becomes available after all four maps are unlocked. It costs 10,000,000 ◈ per map and launches a two-ball bonus burst every 2 seconds on that map. It does not permanently double every regular drop. Purchased Auto Double upgrades remain unlocked through Prestige. Hold Launch is separate and only works while you actively press and hold inside Nova Crucible.</p></section>
       <section><h3>Income / Min</h3><p>Income / Min is a rolling average of credited income over up to the last five minutes. For the map currently on screen, it uses the real payouts from balls landing in the payout zones. The map running in the background and offline periods use the simulated income that is actually credited to your balance. After an update or a map unlock, the value may show CALCULATING until at least one minute of measurement is available. The total at the top adds the measured rates of all unlocked maps.</p></section>
@@ -299,7 +299,7 @@
     {id:'offline',icon:'◷',name:'Dream Flow',desc:'Raises this map’s offline efficiency from 50% to 100%.',base:250,growth:1.55,max:5},
     {id:'magnet',icon:'⌁',name:'Gravity Field',desc:'Gently guides balls toward higher-value zones.',base:320,growth:1.56,max:15},
     {id:'autoTap',icon:'⏱',name:'Auto Double',desc:'Launches a two-ball bonus burst every 2 seconds on this map. Purchase unlocks after all four maps are available.',base:10000000,growth:1,max:1,unlockChambers:4},
-    {id:'holdLaunch',icon:'⇣',name:'Hold Launch',desc:'Unleashes a dense ball swarm. Press and hold anywhere in Nova Crucible to fire three balls every 0.10 seconds, up to 30 balls per second. Move your finger to sweep the stream; release to stop.',base:25000000,growth:1,max:1,mapOnly:3}
+    {id:'holdLaunch',icon:'⇣',name:'Hold Launch',desc:'Unleashes a dense ball swarm. Press and hold anywhere in Nova Crucible to fire twelve balls every 0.10 seconds, up to 120 balls per second. Move your finger to sweep the stream; release to stop.',base:25000000,growth:1,max:1,mapOnly:3}
   ];
   const chambers = [
     {id:0,name:'Obsidian Garden',short:'Obsidian',desc:'A quiet graphite starting field.',unlock:0,upgradeCostScale:1,bg:['#3b454d','#29343c','#111820'],peg:'#b9c9d0',bins:[.55,.8,1,1.25,1.8]},
@@ -336,7 +336,8 @@
   let rotors = [];
   let holdLaunchActive = false, holdLaunchPointerId = null, holdLaunchX = W/2, holdLaunchClock = 0;
   const HOLD_LAUNCH_INTERVAL_MS = 100;
-  const HOLD_LAUNCH_BURST_SIZE = 3;
+  const HOLD_LAUNCH_BURST_SIZE = 12;
+  const MAX_ACTIVE_BALLS = 400;
   const ballColors = ['#83e2c2','#8ec8f4','#f4d28a','#f0a3bc','#bda5ef','#f2a47e'];
 
   function currentChamber(){return chambers[state.currentChamber] || chambers[0];}
@@ -469,7 +470,7 @@
   function activeBuyCount(def){if(!upgradeUnlocked(def))return 0;if(state.buyMode==='max')return maxAffordable(def).n;return Math.min(Number(state.buyMode),def.max-mapUpgrades()[def.id]);}
   function showToast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300);}
   function emitHoldLaunchBurst(){
-    for(let i=0;i<HOLD_LAUNCH_BURST_SIZE&&state.balls.length<100;i++)spawnBall(holdLaunchX,'holdLaunch');
+    for(let i=0;i<HOLD_LAUNCH_BURST_SIZE&&state.balls.length<MAX_ACTIVE_BALLS;i++)spawnBall(holdLaunchX,'holdLaunch');
   }
   function stopHoldLaunch(){
     if(!holdLaunchActive)return;
@@ -648,7 +649,7 @@
     const mapIndex=state.currentChamber,u=mapUpgrades(mapIndex),autoDouble=mode==='autoDouble',holdLaunch=mode==='holdLaunch';
     const extra=!autoDouble&&!holdLaunch&&u.duo>0&&Math.random()<Math.min(.60,u.duo*.05),count=autoDouble?2:(extra?2:1);
     for(let i=0;i<count;i++){
-      if(state.balls.length>=100)break;
+      if(state.balls.length>=MAX_ACTIVE_BALLS)break;
       const lucky=Math.random()<Math.min(.33,u.luck*.0135),color=lucky?'#fff0ad':ballColors[Math.floor(Math.random()*ballColors.length)];
       const x=xOverride===null?W/2+(Math.random()-.5)*24:(holdLaunch?xOverride+(Math.random()-.5)*68:xOverride+i*11);
       const vx=holdLaunch?(Math.random()-.5)*100:(Math.random()-.5)*35;
@@ -826,8 +827,8 @@
     if(state.spawnClock>=interval){state.spawnClock%=interval;spawnBall();}
     if(mapIndex===3&&holdLaunchActive&&u.holdLaunch>0){
       holdLaunchClock+=dt*1000;
-      while(holdLaunchClock>=HOLD_LAUNCH_INTERVAL_MS&&state.balls.length<100){holdLaunchClock-=HOLD_LAUNCH_INTERVAL_MS;emitHoldLaunchBurst();}
-      if(state.balls.length>=100)holdLaunchClock=Math.min(holdLaunchClock,HOLD_LAUNCH_INTERVAL_MS);
+      while(holdLaunchClock>=HOLD_LAUNCH_INTERVAL_MS&&state.balls.length<MAX_ACTIVE_BALLS){holdLaunchClock-=HOLD_LAUNCH_INTERVAL_MS;emitHoldLaunchBurst();}
+      if(state.balls.length>=MAX_ACTIVE_BALLS)holdLaunchClock=Math.min(holdLaunchClock,HOLD_LAUNCH_INTERVAL_MS);
     }else if(holdLaunchActive)stopHoldLaunch();
     if(u.autoTap>0){ms.autoTapClock+=dt*1000;while(ms.autoTapClock>=2000){ms.autoTapClock-=2000;spawnBall(null,'autoDouble');}}
     const substeps=3,sub=dt/substeps;
@@ -952,7 +953,21 @@
     for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(i*W/5,579);ctx.lineTo(i*W/5,H);ctx.stroke();}ctx.globalAlpha=1;
     currentChamber().bins.forEach((m,i)=>{const x=(i+.5)*W/5;ctx.textAlign='center';ctx.fillStyle=m>=1.8?'#a6ebc9':m>=1.2?'#b8d5e0':'#b8c4cc';ctx.font='900 12px system-ui';ctx.fillText(m.toFixed(2)+'×',x,610);ctx.fillStyle='#8294a0';ctx.font='800 8px system-ui';ctx.fillText(m>=1.8?'MAX':m>=1.2?'BONUS':'FLOW',x,625);});
     ctx.strokeStyle='#d2e3e3';ctx.globalAlpha=.1;ctx.setLineDash([3,9]);ctx.beginPath();ctx.moveTo(W/2,43);ctx.lineTo(W/2,565);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
-    for(const b of state.balls){if(state.settings.motion)b.trail.forEach((t,i)=>{ctx.globalAlpha=(i+1)/b.trail.length*.16;ctx.fillStyle=b.color;ctx.beginPath();ctx.arc(t.x,t.y,b.r*(i+1)/b.trail.length*.75,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;ctx.save();ctx.shadowBlur=b.lucky?20:12;ctx.shadowColor=b.color;const bg=ctx.createRadialGradient(b.x-b.r*.35,b.y-b.r*.42,1,b.x,b.y,b.r*1.35);bg.addColorStop(0,'#ffffff');bg.addColorStop(.22,b.color);bg.addColorStop(1,b.color+'99');ctx.fillStyle=bg;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();ctx.restore();ctx.strokeStyle='#ffffff88';ctx.lineWidth=1;ctx.beginPath();ctx.arc(b.x-b.r*.22,b.y-b.r*.22,b.r*.38,Math.PI*1.1,Math.PI*1.8);ctx.stroke();if(b.autoBonus){ctx.strokeStyle='#d3b5ff';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(b.x,b.y,b.r+2.2,0,Math.PI*2);ctx.stroke();}}
+    if(state.balls.length>120){
+      // Dense ball-storm mode: batch same-colour circles to keep 400 active balls smooth on mobile.
+      const colors=[...ballColors,'#fff0ad'];
+      for(const color of colors){
+        ctx.beginPath();
+        for(const b of state.balls){if(b.color===color){ctx.moveTo(b.x+b.r,b.y);ctx.arc(b.x,b.y,b.r,0,Math.PI*2);}}
+        ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=7;ctx.globalAlpha=.62;ctx.fill();
+        ctx.shadowBlur=0;ctx.globalAlpha=.98;ctx.fill();
+      }
+      ctx.beginPath();
+      for(const b of state.balls){ctx.moveTo(b.x-b.r*.05,b.y-b.r*.18);ctx.arc(b.x-b.r*.18,b.y-b.r*.18,b.r*.15,0,Math.PI*2);}
+      ctx.fillStyle='#ffffffb8';ctx.globalAlpha=.8;ctx.fill();ctx.globalAlpha=1;
+    }else{
+      for(const b of state.balls){if(state.settings.motion)b.trail.forEach((t,i)=>{ctx.globalAlpha=(i+1)/b.trail.length*.16;ctx.fillStyle=b.color;ctx.beginPath();ctx.arc(t.x,t.y,b.r*(i+1)/b.trail.length*.75,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;ctx.save();ctx.shadowBlur=b.lucky?20:12;ctx.shadowColor=b.color;const bg=ctx.createRadialGradient(b.x-b.r*.35,b.y-b.r*.42,1,b.x,b.y,b.r*1.35);bg.addColorStop(0,'#ffffff');bg.addColorStop(.22,b.color);bg.addColorStop(1,b.color+'99');ctx.fillStyle=bg;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();ctx.restore();ctx.strokeStyle='#ffffff88';ctx.lineWidth=1;ctx.beginPath();ctx.arc(b.x-b.r*.22,b.y-b.r*.22,b.r*.38,Math.PI*1.1,Math.PI*1.8);ctx.stroke();if(b.autoBonus){ctx.strokeStyle='#d3b5ff';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(b.x,b.y,b.r+2.2,0,Math.PI*2);ctx.stroke();}}
+    }
     if(state.settings.motion){for(const p of state.particles){ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,Math.PI*2);ctx.fill();}}ctx.globalAlpha=1;
   }
 
@@ -960,7 +975,7 @@
     try{
       state.lastSave=Date.now();
       pruneIncomeHistory();
-      const payload={...state,saveVersion:12,mapRates:chambers.map((_,i)=>i<state.unlockedChambers?mapIncomePerMinute(i):0),incomeHistory:incomeHistory.map(entries=>entries.map(entry=>({...entry}))),incomeTrackingStartedAt:incomeTrackingStartedAt.slice(),balls:state.balls.slice(0,100),particles:[]};
+      const payload={...state,saveVersion:12,mapRates:chambers.map((_,i)=>i<state.unlockedChambers?mapIncomePerMinute(i):0),incomeHistory:incomeHistory.map(entries=>entries.map(entry=>({...entry}))),incomeTrackingStartedAt:incomeTrackingStartedAt.slice(),balls:state.balls.slice(0,MAX_ACTIVE_BALLS),particles:[]};
       localStorage.setItem(SAVE_KEY,JSON.stringify(payload));if(show)showToast('Game saved successfully.');return true;
     }catch(e){if(show)showToast('Save failed. Check your browser storage.');return false;}
   }
@@ -1029,7 +1044,7 @@
       state.settings={motion:d.settings?.motion!==false};state.buyMode=['1','10','max'].includes(String(d.buyMode))?String(d.buyMode):'1';
       if(Array.isArray(d.balls)){
         const legacyCoreValueFactor=savedVersion<8?(1+state.cores*.1):1;
-        state.balls=d.balls.slice(0,100).filter(b=>[b.x,b.y,b.vx,b.vy,b.r,b.value].every(Number.isFinite)).map(b=>({...b,value:b.value/legacyCoreValueFactor,mapIndex:Number.isInteger(b.mapIndex)?clamp(b.mapIndex,0,state.unlockedChambers-1):state.currentChamber,autoBonus:b.autoBonus===true,trail:Array.isArray(b.trail)?b.trail.slice(-6):[]}));
+        state.balls=d.balls.slice(0,MAX_ACTIVE_BALLS).filter(b=>[b.x,b.y,b.vx,b.vy,b.r,b.value].every(Number.isFinite)).map(b=>({...b,value:b.value/legacyCoreValueFactor,mapIndex:Number.isInteger(b.mapIndex)?clamp(b.mapIndex,0,state.unlockedChambers-1):state.currentChamber,autoBonus:b.autoBonus===true,trail:Array.isArray(b.trail)?b.trail.slice(-6):[]}));
       }
       if(state.totalEarned>=chambers[1].unlock)state.unlockedChambers=Math.max(state.unlockedChambers,2);
       const rawSavedRates=Array.isArray(d.mapRates)?d.mapRates:chambers.map(()=>null);
