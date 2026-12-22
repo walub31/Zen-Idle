@@ -1,7 +1,7 @@
-# ZEN IDLE ORBITAL (Version 1.12.0)
+# ZEN IDLE ORBITAL (Version 1.13.0)
 
-## Version 1.12.0
-Added three swinging pendulum arms to Aurora Foundry. They sweep through the peg field and physically deflect balls with a small tangential impulse. The design is distinct from Eclipse Nexus's four gears and shifting pressure gate. Obsidian Garden remains a clean peg-only map. Existing saves and the map-specific economy are unchanged.
+## Version 1.13.0
+Added Nova Crucible as the fourth map, unlocked at 100,000,000 ◈ lifetime earnings. It features four high-speed tri-rotor assemblies with three physical rotating arms each. Nova upgrade costs scale at 1.34×, compared with 1.00× Obsidian, 1.08× Aurora and 1.18× Eclipse. Auto Double now unlocks after all four maps are available. Existing saves and map upgrades are preserved.
 A calm gravity idle game with three distinct maps, map-specific upgrades, rotating gear obstacles, offline progress and permanent Gravity Core Prestige.
 
 ## Version 1.10.5

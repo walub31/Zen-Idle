@@ -1,3 +1,12 @@
+## Version 1.13.0 — Nova Crucible, the fourth map
+- Added Nova Crucible, unlocked at 100,000,000 ◈ lifetime earnings.
+- Four high-speed tri-rotor assemblies (12 rotating blades total) physically redirect balls with rotational momentum.
+- Dedicated amber palette, open rotor sweep envelopes, distinct peg pattern and payout profile: 0.35×, 0.75×, 1.20×, 2.10×, 4.00×.
+- Map upgrade cost scales: 1.00× / 1.08× / 1.18× / 1.34× for Obsidian / Aurora / Eclipse / Nova.
+- Auto Double now unlocks after all four maps are available.
+- Updated FAQ, PWA cache, visible version, README and changelog.
+- Existing saves migrate by adding the fourth map state; first three map states and balances are preserved.
+
 ## Version 1.12.0 — Aurora Foundry pendulum sweepers
 - Added three moving pendulum obstacles to Aurora Foundry, with animated mint-metal arms, visible pivots and glowing tips.
 - Added capsule collision detection and transfer of the pendulums' tangential motion to balls, causing brief sideways deflections without a queue or full-width barrier.
