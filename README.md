@@ -1,4 +1,7 @@
-# ZEN IDLE ORBITAL (Version 1.16.0)
+# ZEN IDLE ORBITAL (Version 1.17.0)
+
+## Version 1.17.0
+Added a dedicated BALL STORM press-and-hold button below the Nova Crucible arena. The arena itself no longer triggers continuous Hold Launch; tapping the arena still launches only a regular single bonus ball. The button is visible on Nova Crucible, disabled until the Hold Launch upgrade is purchased, and stops firing immediately when released. Existing 120-ball-per-second rate, 400-ball cap, save key and save schema are preserved.
 
 ## Version 1.16.0
 Quadrupled the Nova Crucible Hold Launch storm: twelve balls fire every 0.10 seconds (up to 120 balls per second), and up to 400 balls may remain active. Dense swarms use a batched rendering path to reduce per-ball glow/trail work on mobile. Hold Launch still requires a press-and-hold and stops on release. Existing save key and schema are unchanged.

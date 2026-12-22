@@ -1,3 +1,10 @@
+## Version 1.17.0 — Dedicated Nova Ball Storm Button
+- Added a dedicated BALL STORM button directly below the Nova Crucible arena. It is visible while Nova is selected and remains disabled until its Hold Launch upgrade has been purchased.
+- Hold the button to run the existing 12-ball burst every 0.10 seconds (up to 120 balls per second); releasing the button, cancelling the pointer, losing focus, switching maps or entering Prestige stops the stream.
+- Removed continuous-launch activation from pointer presses on the arena. Tapping the arena continues to launch only the normal single bonus ball; the DOUBLE TAP overlay also remains a single bonus-ball action.
+- Preserved the 400-ball safety cap, save key, save schema and existing ball-storm rate.
+- Updated in-game instructions, upgrade text, version badge and service-worker cache.
+
 ## Version 1.16.0 — Quadruple Nova Ball Storm
 - Quadrupled the Hold Launch burst from 3 to 12 balls every 0.10 seconds: up to 120 balls per second while held.
 - Increased the simultaneous active-ball cap from 100 to 400 so the higher firing rate is not immediately throttled.
