@@ -1,8 +1,11 @@
-# ZEN IDLE ORBITAL (Version 1.14.0)
+# ZEN IDLE ORBITAL (Version 1.15.0)
+
+## Version 1.15.0
+Reworked Nova-only Hold Launch into a dense ball swarm. While pressed and held, it fires three balls every 0.10 seconds (up to 30 balls per second), with randomized sideways spread. Moving the finger sweeps the launch point; releasing stops the stream. The existing 100-ball arena safety cap remains in place. The existing save data and localStorage key are unchanged.
 
 ## Version 1.14.0
 Added a Nova-only Hold Launch upgrade. Once purchased, press and hold anywhere in the Nova Crucible arena to release an additional ball immediately and then every 0.45 seconds until release. It is manual-only and does not affect background or offline production. The upgrade uses Nova's 1.34× regular upgrade cost factor and resets with regular upgrades on Prestige. The existing save key is unchanged; save schema version 12 migrates old map upgrades safely.
-A calm gravity idle game with three distinct maps, map-specific upgrades, rotating gear obstacles, offline progress and permanent Gravity Core Prestige.
+A calm gravity idle game with four distinct maps, map-specific upgrades, rotating obstacles, offline progress, permanent Gravity Core Prestige and a rapid Nova Crucible ball-storm ability.
 
 ## Version 1.10.5
 Standardized the public-facing name as ZEN IDLE ORBITAL, with no separator between IDLE and ORBITAL. The Help & FAQ heading, copyright footer, HTML title, iPhone web-app title, PWA name and in-game product references now use the same name. The compact PWA short name remains ZEN IDLE. Existing saves and gameplay are unchanged.

@@ -1,3 +1,10 @@
+## Version 1.15.0 — Nova Crucible Ball Storm
+- Reworked Hold Launch from a single ball every 0.45 seconds into a three-ball burst every 0.10 seconds (up to 30 balls per second) while pressed and held.
+- Added randomized horizontal spawn spread and lateral velocity so the balls fan out into a dense swarm instead of stacking into one narrow column.
+- Moving the pointer/finger while holding sweeps the stream across the arena; releasing, pointer cancellation, focus loss, app backgrounding, map switching or Prestige still stops it.
+- Preserved the 100-ball active safety cap, normal ball value/payout logic, existing upgrade ID, save key and save schema.
+- Updated in-game instructions, visible version, PWA description and service-worker cache.
+
 ## Version 1.14.0 — Nova Crucible Hold Launch
 - Added a one-time, Nova-only upgrade named Hold Launch (base cost 25,000,000 ◈, scaled by Nova's 1.34× map factor to 33,500,000 ◈).
 - After purchase, pressing and holding anywhere on the Nova Crucible arena launches one ball immediately and another every 0.45 seconds. Releasing, pointer cancellation, focus loss, app backgrounding, map switching or Prestige stops the stream.
