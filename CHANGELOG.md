@@ -1,3 +1,11 @@
+## Version 1.14.0 — Nova Crucible Hold Launch
+- Added a one-time, Nova-only upgrade named Hold Launch (base cost 25,000,000 ◈, scaled by Nova's 1.34× map factor to 33,500,000 ◈).
+- After purchase, pressing and holding anywhere on the Nova Crucible arena launches one ball immediately and another every 0.45 seconds. Releasing, pointer cancellation, focus loss, app backgrounding, map switching or Prestige stops the stream.
+- Hold Launch uses the existing 100-ball arena safety cap and normal ball value, payout and collision systems. It does not run in the background or affect offline income estimates.
+- Added a visible active indicator and Help & FAQ instructions. Other maps do not show the upgrade or activate the hold behavior.
+- Updated save schema to version 12 while retaining the existing localStorage key; old saves default the new upgrade to level 0 without losing existing map progress.
+- Updated visible version, PWA cache, manifest, README and changelog.
+
 ## Version 1.13.0 — Nova Crucible, the fourth map
 - Added Nova Crucible, unlocked at 100,000,000 ◈ lifetime earnings.
 - Four high-speed tri-rotor assemblies (12 rotating blades total) physically redirect balls with rotational momentum.

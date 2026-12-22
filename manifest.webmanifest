@@ -1,7 +1,7 @@
 {
   "name": "ZEN IDLE ORBITAL",
   "short_name": "ZEN IDLE",
-  "description": "ZEN IDLE ORBITAL is a four-map gravity idle game with swinging pendulums, a shifting pressure gate and high-speed Nova tri-rotors.",
+  "description": "ZEN IDLE ORBITAL is a four-map gravity idle game with swinging pendulums, a shifting pressure gate, Nova tri-rotors and a manual Hold Launch ability.",
   "lang": "en-US",
   "start_url": "./",
   "scope": "./",

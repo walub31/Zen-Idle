@@ -1,7 +1,7 @@
-# ZEN IDLE ORBITAL (Version 1.13.0)
+# ZEN IDLE ORBITAL (Version 1.14.0)
 
-## Version 1.13.0
-Added Nova Crucible as the fourth map, unlocked at 100,000,000 ◈ lifetime earnings. It features four high-speed tri-rotor assemblies with three physical rotating arms each. Nova upgrade costs scale at 1.34×, compared with 1.00× Obsidian, 1.08× Aurora and 1.18× Eclipse. Auto Double now unlocks after all four maps are available. Existing saves and map upgrades are preserved.
+## Version 1.14.0
+Added a Nova-only Hold Launch upgrade. Once purchased, press and hold anywhere in the Nova Crucible arena to release an additional ball immediately and then every 0.45 seconds until release. It is manual-only and does not affect background or offline production. The upgrade uses Nova's 1.34× regular upgrade cost factor and resets with regular upgrades on Prestige. The existing save key is unchanged; save schema version 12 migrates old map upgrades safely.
 A calm gravity idle game with three distinct maps, map-specific upgrades, rotating gear obstacles, offline progress and permanent Gravity Core Prestige.
 
 ## Version 1.10.5
