@@ -1,4 +1,7 @@
-# ZEN IDLE ORBITAL (Version 1.17.0)
+# ZEN IDLE ORBITAL (Version 1.18.0)
+
+## Version 1.18.0
+Gave all four maps distinct upgrade-panel visuals, including map-specific card shapes, colors, icon treatments and purchase buttons. Replaced Nova Crucible's below-arena press-and-hold control with a glowing BALL STORM toggle in the arena's top-right corner: tap once to start the 120-ball-per-second storm, tap again to stop. Normal arena taps still launch one bonus ball. Existing save key, schema, upgrade ID and player progress are preserved.
 
 ## Version 1.17.0
 Added a dedicated BALL STORM press-and-hold button below the Nova Crucible arena. The arena itself no longer triggers continuous Hold Launch; tapping the arena still launches only a regular single bonus ball. The button is visible on Nova Crucible, disabled until the Hold Launch upgrade is purchased, and stops firing immediately when released. Existing 120-ball-per-second rate, 400-ball cap, save key and save schema are preserved.

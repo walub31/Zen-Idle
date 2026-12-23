@@ -1,3 +1,10 @@
+## Version 1.18.0 — Map-Specific Upgrade Designs & Nova Ball Storm Toggle
+- Gave Obsidian Garden, Aurora Foundry, Eclipse Nexus and Nova Crucible distinct upgrade-console styling, including map-specific panel treatments, upgrade-card shapes, icon styles and purchase-button colors.
+- Replaced the separate below-arena press-and-hold button with a glowing BALL STORM toggle in the top-right of Nova Crucible's arena.
+- Tap once to start the existing twelve-ball burst every 0.10 seconds (up to 120 balls per second); tap again to stop. Pointer release no longer interrupts the storm.
+- Preserved the normal single-ball arena tap, 400-ball cap, Hold Launch save ID, save key and save schema. The storm still stops on map change, app backgrounding, focus loss and Prestige.
+- Updated in-game instructions, visible version, README and service-worker cache.
+
 ## Version 1.17.0 — Dedicated Nova Ball Storm Button
 - Added a dedicated BALL STORM button directly below the Nova Crucible arena. It is visible while Nova is selected and remains disabled until its Hold Launch upgrade has been purchased.
 - Hold the button to run the existing 12-ball burst every 0.10 seconds (up to 120 balls per second); releasing the button, cancelling the pointer, losing focus, switching maps or entering Prestige stops the stream.
