@@ -1,3 +1,10 @@
+## Version 1.20.0 — Quiet Upgrade Purchases
+- Removed the centered toast shown after buying an upgrade, so the upgrade list is no longer covered by a temporary confirmation popup.
+- Upgrade levels, balance and purchase buttons still update immediately after a successful purchase.
+- Kept other important notifications, including map unlocks, map changes, save feedback, Prestige and Ball Storm status.
+- No changes to upgrade costs, gameplay, save key or save schema.
+- Updated the visible version, README and service-worker cache.
+
 ## Version 1.19.0 — Unified Upgrade Layout
 - Unified the upgrade panel, cards, icons and purchase buttons across Obsidian Garden, Aurora Foundry, Eclipse Nexus and Nova Crucible with the same slate-and-mint styling.
 - Removed map-specific upgrade card shapes and colors; map-specific arena visuals remain unchanged.

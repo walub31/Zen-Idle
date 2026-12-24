@@ -1,4 +1,7 @@
-# ZEN IDLE ORBITAL (Version 1.19.0)
+# ZEN IDLE ORBITAL (Version 1.20.0)
+
+## Version 1.20.0
+Removed the centered pop-up notification shown after every upgrade purchase. Upgrades now apply immediately and refresh the upgrade list and balance without covering the interface. Other useful notifications (map unlocks, map switching, saving, Prestige and Ball Storm) remain available. Player saves and gameplay are unchanged.
 
 ## Version 1.19.0
 Unified the upgrade interface across all four maps with one shared slate-and-mint color palette, consistent card shapes, icons and purchase buttons. Removed the two-column mobile upgrade layout so each upgrade appears as a full-width, consistently aligned row with its purchase button on the right. Map-specific arena colors and gameplay remain unchanged. Existing player saves, save key, schema, upgrade costs and mechanics are preserved.
