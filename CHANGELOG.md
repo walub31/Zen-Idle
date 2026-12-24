@@ -1,3 +1,10 @@
+## Version 1.21.0 — Restrict Manual Ball Launches
+- Removed the arena-wide pointer handler that spawned a bonus ball when tapping anywhere on the playfield.
+- Manual bonus-ball spawning is now triggered only by the DOUBLE TAP button.
+- Passive idle spawning, purchased Auto Double and Nova's dedicated BALL STORM toggle remain unchanged.
+- Preserved the save key, schema, player progress and existing game mechanics outside manual arena taps.
+- Updated visible version, README and service-worker cache.
+
 ## Version 1.20.0 — Quiet Upgrade Purchases
 - Removed the centered toast shown after buying an upgrade, so the upgrade list is no longer covered by a temporary confirmation popup.
 - Upgrade levels, balance and purchase buttons still update immediately after a successful purchase.

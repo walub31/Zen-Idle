@@ -1,4 +1,7 @@
-# ZEN IDLE ORBITAL (Version 1.20.0)
+# ZEN IDLE ORBITAL (Version 1.21.0)
+
+## Version 1.21.0
+Removed direct ball spawning from pointer taps anywhere on the arena. Manual bonus-ball launches now happen only through the DOUBLE TAP control; passive idle spawning, Auto Double and the dedicated Nova Ball Storm control remain unchanged. Existing saves and progression are preserved.
 
 ## Version 1.20.0
 Removed the centered pop-up notification shown after every upgrade purchase. Upgrades now apply immediately and refresh the upgrade list and balance without covering the interface. Other useful notifications (map unlocks, map switching, saving, Prestige and Ball Storm) remain available. Player saves and gameplay are unchanged.
