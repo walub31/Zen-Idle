@@ -1,4 +1,7 @@
-# ZEN IDLE ORBITAL (Version 1.18.0)
+# ZEN IDLE ORBITAL (Version 1.19.0)
+
+## Version 1.19.0
+Unified the upgrade interface across all four maps with one shared slate-and-mint color palette, consistent card shapes, icons and purchase buttons. Removed the two-column mobile upgrade layout so each upgrade appears as a full-width, consistently aligned row with its purchase button on the right. Map-specific arena colors and gameplay remain unchanged. Existing player saves, save key, schema, upgrade costs and mechanics are preserved.
 
 ## Version 1.18.0
 Gave all four maps distinct upgrade-panel visuals, including map-specific card shapes, colors, icon treatments and purchase buttons. Replaced Nova Crucible's below-arena press-and-hold control with a glowing BALL STORM toggle in the arena's top-right corner: tap once to start the 120-ball-per-second storm, tap again to stop. Normal arena taps still launch one bonus ball. Existing save key, schema, upgrade ID and player progress are preserved.

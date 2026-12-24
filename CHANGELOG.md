@@ -1,3 +1,10 @@
+## Version 1.19.0 — Unified Upgrade Layout
+- Unified the upgrade panel, cards, icons and purchase buttons across Obsidian Garden, Aurora Foundry, Eclipse Nexus and Nova Crucible with the same slate-and-mint styling.
+- Removed map-specific upgrade card shapes and colors; map-specific arena visuals remain unchanged.
+- Removed the two-column upgrade list on smaller screens. Upgrades now use one full-width vertical list, with icon, description and purchase button consistently aligned in each row.
+- Preserved upgrade prices, purchase logic, map-specific upgrade levels, player saves, save key and schema.
+- Updated the visible version, README and service-worker cache.
+
 ## Version 1.18.0 — Map-Specific Upgrade Designs & Nova Ball Storm Toggle
 - Gave Obsidian Garden, Aurora Foundry, Eclipse Nexus and Nova Crucible distinct upgrade-console styling, including map-specific panel treatments, upgrade-card shapes, icon styles and purchase-button colors.
 - Replaced the separate below-arena press-and-hold button with a glowing BALL STORM toggle in the top-right of Nova Crucible's arena.
